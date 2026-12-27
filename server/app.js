@@ -1,11 +1,13 @@
 import express from 'express'
 import newsRoutes from './newsRoutes.js'
+import weatherRoutes from './weatherRoutes.js'
 
 const app = express()
 app.disable('x-powered-by')
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }))
 app.use('/api/news', newsRoutes)
+app.use('/api/weather', weatherRoutes)
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }))
 app.use('/api', (error, req, res, next) => {

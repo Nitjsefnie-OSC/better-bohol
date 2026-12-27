@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import logo from '../assets/logo.webp'
 import NewsList from '../components/NewsList.jsx'
 import ServiceList from '../components/ServiceList.jsx'
 import { site } from '../site.js'
@@ -8,7 +9,7 @@ export default function Home() {
     <>
       <title>{site.name}</title>
       <section className="hero">
-        <h1>{site.name}</h1>
+        <h1><img src={logo} alt={site.name} width="1200" height="199" /></h1>
         <p>{site.tagline}</p>
         <Link className="button" to="/services">Find a service</Link>
       </section>

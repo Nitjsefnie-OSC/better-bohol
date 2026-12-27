@@ -1,8 +1,9 @@
-import { ChevronDown, Menu, X } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.webp'
 import { headerButton, menu, site } from '../site.js'
+import ButtonLink from './ButtonLink.jsx'
 import Clock from './Clock.jsx'
 import Weather from './Weather.jsx'
 
@@ -20,7 +21,7 @@ function Dropdown({ item, open, onToggle }) {
     }}>
       <button ref={button} type="button" className={active ? 'nav-item active' : 'nav-item'} aria-expanded={open} aria-controls={id} onClick={() => onToggle(!open)}>
         {item.label}
-        <ChevronDown size={16} aria-hidden="true" />
+        <ChevronDown size={18} aria-hidden="true" />
       </button>
       <ul id={id} hidden={!open}>
         {item.children.map(child => <li key={child.to}><Link to={child.to} onClick={() => onToggle(false)}>{child.label}</Link></li>)}
@@ -50,8 +51,8 @@ export default function Header() {
           <img src={logo} alt={site.name} width="1200" height="199" />
         </Link>
         <button type="button" className="menu-button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           Menu
+          <ChevronDown size={20} aria-hidden="true" />
         </button>
         <div id="site-menu" className={menuOpen ? 'site-menu open' : 'site-menu'}>
           <nav aria-label="Main">
@@ -63,7 +64,7 @@ export default function Header() {
             <Weather />
             <Clock />
           </div>
-          <Link className="button" to={headerButton.to}>{headerButton.label}</Link>
+          <ButtonLink to={headerButton.to}>{headerButton.label}</ButtonLink>
         </div>
       </div>
     </header>

@@ -24,6 +24,7 @@ Better Bohol is an independent civic technology project for the Province of Boho
 | Technology | Purpose |
 | --- | --- |
 | [React](https://react.dev) and [React Router](https://reactrouter.com) | User interface and page routing |
+| [Lucide](https://lucide.dev) | Icons |
 | [Vite](https://vite.dev) | Development server and build |
 | [Express](https://expressjs.com) | Backend API |
 | [PostgreSQL](https://www.postgresql.org) | Database |

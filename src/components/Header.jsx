@@ -1,3 +1,4 @@
+import { ChevronDown, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.webp'
@@ -19,7 +20,7 @@ function Dropdown({ item, open, onToggle }) {
     }}>
       <button ref={button} type="button" className={active ? 'nav-item active' : 'nav-item'} aria-expanded={open} aria-controls={id} onClick={() => onToggle(!open)}>
         {item.label}
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        <ChevronDown size={16} aria-hidden="true" />
       </button>
       <ul id={id} hidden={!open}>
         {item.children.map(child => <li key={child.to}><Link to={child.to} onClick={() => onToggle(false)}>{child.label}</Link></li>)}
@@ -49,7 +50,7 @@ export default function Header() {
           <img src={logo} alt={site.name} width="1200" height="199" />
         </Link>
         <button type="button" className="menu-button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} /></svg>
+          {menuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           Menu
         </button>
         <div id="site-menu" className={menuOpen ? 'site-menu open' : 'site-menu'}>

@@ -6,7 +6,7 @@ export default [
     files: ['**/*.{js,jsx}'],
     languageOptions: {
       parserOptions: { ecmaFeatures: { jsx: true } },
-      globals: globals('AbortController clearTimeout console document fetch Intl process setTimeout URL window'),
+      globals: globals('AbortController AbortSignal clearInterval clearTimeout console document fetch Intl process setInterval setTimeout URL window'),
     },
     rules: { 'no-undef': 'error', 'no-dupe-keys': 'error', 'no-unreachable': 'error' },
   },

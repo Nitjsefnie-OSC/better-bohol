@@ -102,14 +102,15 @@ An article is public once its `published_at` time has passed. Leave it empty to 
 │   ├── app.js            Express app and API routes
 │   ├── database.js       Database connection
 │   ├── migrate.js        Migration runner
-│   └── newsRoutes.js     News API
+│   ├── newsRoutes.js     News API
+│   └── weatherRoutes.js  Weather for the header, from Open-Meteo
 ├── src/
 │   ├── components/       Shared interface components
 │   ├── data/services.js  Entries on the Services page
 │   ├── pages/            One component per page
 │   ├── App.jsx           Page routes
 │   ├── index.css         Global styles
-│   └── site.js           Site name, tagline, contact email, and menu
+│   └── site.js           Site name, tagline, contact email, menu, and header button
 └── server.js             Local and production server
 ```
 

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import logo from '../assets/logo.webp'
 import { menu, site } from '../site.js'
 
 export default function Layout() {
@@ -12,8 +13,7 @@ export default function Layout() {
       <header className="site-header">
         <div className="container">
           <Link className="brand" to="/">
-            <img src="/favicon.svg" alt="" width="32" height="32" />
-            {site.name}
+            <img src={logo} alt={site.name} width="1200" height="199" />
           </Link>
           <nav aria-label="Main">
             {menu.map(item => <NavLink key={item.to} to={item.to} end={item.to === '/'}>{item.label}</NavLink>)}

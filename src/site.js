@@ -14,6 +14,7 @@ export const site = {
 // An item with children opens a dropdown, with a link to the item's own page at the end.
 export const menu = [
   { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
   {
     to: '/services',
     label: 'Services',

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import logo from '../assets/logo-light.webp'
 import { footerLinks, legalLinks, site, socialLinks } from '../site.js'
 import SocialIcon from './SocialIcon.jsx'
-import SubscribeForm from './SubscribeForm.jsx'
 
 export default function Footer() {
   const socials = socialLinks.filter(link => link.url)
@@ -22,10 +21,6 @@ export default function Footer() {
               {site.phone && <li><Phone size="1rem" aria-hidden="true" /><a href={`tel:${site.phone}`}>{site.phone}</a></li>}
               {site.email && <li><Mail size="1rem" aria-hidden="true" /><a href={`mailto:${site.email}`}>{site.email}</a></li>}
             </ul>
-
-            <h2 id="updates-title">Want to hear what’s happening in Bohol?</h2>
-            <p id="updates-note">Email updates are not open yet. For now, read the <Link to="/news">latest news</Link>.</p>
-            <SubscribeForm labelledBy="updates-title" describedBy="updates-note" />
 
             {socials.length > 0 && (
               <>

@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import ErrorPage from './components/ErrorPage.jsx'
 import Layout from './components/Layout.jsx'
+import About from './pages/About.jsx'
 import Article from './pages/Article.jsx'
 import Contact from './pages/Contact.jsx'
 import Cookies from './pages/Cookies.jsx'
@@ -28,6 +29,7 @@ export default function App() {
       {AdminApp && <Route path="admin/*" element={<Suspense fallback={<p role="status">Loading admin…</p>}><AdminApp /></Suspense>} />}
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
         <Route path="news" element={<News />} />
         <Route path="news/:slug" element={<Article />} />
         <Route path="services" element={<Services />} />

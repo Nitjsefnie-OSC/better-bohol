@@ -36,7 +36,8 @@ a { color: var(--brand); }
 :focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }
 time { color: var(--muted); font-size: .9rem; }
 
-.container { width: calc(100% - 2 * max(1.5rem, 4vw - 2rem)); margin-inline: auto; }
+/* On wide screens the content stops growing and stays centered. Backgrounds still fill the screen. */
+.container { width: calc(100% - 2 * max(1.5rem, 4vw - 2rem)); max-width: 90rem; margin-inline: auto; }
 .intro { max-width: 42rem; color: var(--muted); font-size: 1.15rem; }
 
 /* --space is the one distance between the items in the bar. */
@@ -162,7 +163,7 @@ time { color: var(--muted); font-size: .9rem; }
 }
 
 /* The home page's hero fills the width of the screen, so its other sections have their own .container. */
-main:has(> .hero) { width: 100%; padding-top: 0; }
+main:has(> .hero) { width: 100%; max-width: none; padding-top: 0; }
 .hero { position: relative; display: flex; align-items: center; min-height: clamp(28.75rem, 58vh, 38.75rem); background: #102d50; color: #e5efed; }
 .hero::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #071a33f5 0%, #071a33d6 40%, #071a3380 76%, #071a332e 100%); }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }

@@ -1,11 +1,18 @@
 import { Link } from 'react-router-dom'
+import { errorFor } from '../data/errors.js'
 import { formatDate } from '../formatDate.js'
 import { useApi } from '../useApi.js'
 
 export default function NewsList({ limit }) {
-  const { data, error, loading } = useApi('/api/news')
+  const { data, code, loading } = useApi('/api/news')
   if (loading) return <p role="status">Loading news…</p>
-  if (error) return <p className="notice" role="status">{error}</p>
+  if (code) {
+    return (
+      <p className="notice" role="status">
+        News could not be loaded. {errorFor(code).text}{Number(code) > 0 && ` (Error ${code})`}
+      </p>
+    )
+  }
   if (!data.items.length) return <p className="notice">No news has been published yet.</p>
   return (
     <ul className="cards">

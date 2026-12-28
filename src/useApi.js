@@ -4,26 +4,29 @@ import { useEffect, useState } from 'react'
 // and returns to the same place. They are still refreshed each time.
 const cache = new Map()
 
-// const { data, error, loading } = useApi('/api/news')
+// const { data, code, loading } = useApi('/api/news')
+// code is the HTTP error code, or 'offline' when there is no connection.
 export function useApi(url) {
   const [state, setState] = useState({ url: null })
 
   useEffect(() => {
     const controller = new AbortController()
-    fetch(url, { signal: controller.signal })
-      .then(async response => {
-        const body = await response.json().catch(() => ({}))
-        if (!response.ok) throw new Error(body.error || 'This information is not available right now.')
-        cache.set(url, body)
-        setState({ url, data: body })
-      })
-      .catch(error => {
-        if (controller.signal.aborted) return
-        // fetch reports a lost connection as a TypeError with technical text.
-        const offline = error instanceof TypeError
-        if (offline && cache.has(url)) return
-        setState({ url, error: offline ? 'Could not connect. Check your internet connection and try again.' : error.message })
-      })
+    async function load() {
+      let response
+      try {
+        response = await fetch(url, { signal: controller.signal })
+      } catch {
+        if (!controller.signal.aborted && !cache.has(url)) setState({ url, code: 'offline' })
+        return
+      }
+      const body = response.ok && await response.json().catch(() => null)
+      if (controller.signal.aborted) return
+      if (body) cache.set(url, body)
+      else cache.delete(url)
+      // A successful answer that cannot be read is a server problem.
+      setState(body ? { url, data: body } : { url, code: response.ok ? 502 : response.status })
+    }
+    load()
     return () => controller.abort()
   }, [url])
 

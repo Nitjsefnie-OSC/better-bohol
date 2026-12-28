@@ -107,6 +107,7 @@ An article is public once its `published_at` time has passed. Leave it empty to 
 │   └── weatherRoutes.js  Weather for the header, from Open-Meteo
 ├── src/
 │   ├── components/       Shared interface components
+│   ├── data/errors.js    Error page messages
 │   ├── data/services.js  Entries on the Services page
 │   ├── pages/            One component per page
 │   ├── App.jsx           Page routes
@@ -119,7 +120,23 @@ An article is public once its `published_at` time has passed. Leave it empty to 
 
 1. Create the component in `src/pages/`.
 2. Add its route in `src/App.jsx`.
-3. To show it in the main menu, add it to `menu` in `src/site.js`.
+3. Add its address to `rewrites` in `vercel.json`. Without this, the page answers with a 404 error when opened directly.
+4. To show it in the main menu, add it to `menu` in `src/site.js`.
+
+### Error pages
+
+Messages for 400, 401, 403, 404, 408, 410, 429, 500, 502, 503, 504 and lost connections are in `src/data/errors.js`. Show one with `<ErrorPage code={503} />`. A page that crashes shows the 500 message.
+
+The API answers with:
+
+| Code | Meaning |
+| --- | --- |
+| 400 | The address is not valid |
+| 404 | The item or API address does not exist |
+| 500 | Unexpected problem in the server |
+| 502 | The weather service failed |
+| 503 | The database is not set up or cannot be reached |
+| 504 | The weather service took too long |
 
 ## Deployment
 

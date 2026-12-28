@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.webp'
 import { headerButton, menu, site } from '../site.js'
-import ButtonLink from './ButtonLink.jsx'
 import Clock from './Clock.jsx'
 import Weather from './Weather.jsx'
 
@@ -77,7 +76,7 @@ export default function Header() {
             <Weather />
             <Clock />
           </div>
-          <ButtonLink to={headerButton.to}>{headerButton.label}</ButtonLink>
+          <Link className="button" to={headerButton.to}>{headerButton.label}</Link>
         </div>
       </div>
     </header>

@@ -1,7 +1,7 @@
 import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-// A link that looks like a button. Use it for every button that opens a page.
+// A link that looks like a button, with an arrow. Use it for every button in the page content that opens a page.
 export default function ButtonLink({ to, children }) {
   return (
     <Link className="button" to={to}>

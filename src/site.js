@@ -3,6 +3,7 @@ import { services } from './data/services.js'
 // The site's name, text and menu live here so they are changed in one place.
 export const site = {
   name: 'Better Bohol',
+  url: 'https://betterbohol.org',
   tagline: 'News, services and information for Bohol.',
   about: 'An independent civic technology project that makes public information and services in Bohol easier to find. This is not an official government website.',
   place: 'Bohol, Philippines',
@@ -36,6 +37,7 @@ export const footerLinks = [
     links: [
       ...menu.map(({ to, label }) => ({ to, label })),
       { to: '/contact', label: 'Contact' },
+      { to: '/sitemap', label: 'Sitemap' },
       { url: repository, label: 'Source code' },
       { url: `${repository}#contributing`, label: 'Contribute' },
       { url: `${repository}/issues/new/choose`, label: 'Report a problem' },
@@ -70,6 +72,17 @@ export const legalLinks = [
   { to: '/legal/privacy', label: 'Privacy Policy', short: 'Privacy' },
   { to: '/legal/terms', label: 'Terms of Use', short: 'Terms' },
   { to: '/legal/cookies', label: 'Cookie Policy', short: 'Cookies' },
+]
+
+// The Sitemap page and sitemap.xml are both made from this list.
+// Leave out login, admin and other account pages.
+export const sitemap = [
+  {
+    title: 'Main pages',
+    links: [...menu.map(({ to, label }) => ({ to, label })), { to: '/contact', label: 'Contact' }, { to: '/sitemap', label: 'Sitemap' }],
+  },
+  { title: 'Services', links: services.map(service => ({ to: `/services#${service.id}`, label: service.name })) },
+  { title: 'Legal', links: legalLinks },
 ]
 
 // An icon appears in the footer once its url is filled in.

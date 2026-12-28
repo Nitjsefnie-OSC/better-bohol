@@ -96,7 +96,8 @@ To run both, start the backend with `npm run dev` in its folder, then start the 
 1. Create the component in `src/pages/`.
 2. Add its route in `src/App.jsx`.
 3. Add its address to `rewrites` in `vercel.json`. Without this, the page answers with a 404 error when opened directly.
-4. To show it in the main menu, add it to `menu` in `src/site.js`.
+4. To show it in the main menu, add it to `menu` in `src/site.js`. Pages in the menu are also added to the sitemap.
+5. If it is not in the menu, add it to `sitemap` in `src/site.js`. The Sitemap page and `sitemap.xml` are made from that list. Leave out login, admin and other account pages.
 
 ### Error pages
 

@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.webp'
 import { headerButton, menu, site } from '../site.js'
-import { language } from '../translate.js'
 import Accessibility from './Accessibility.jsx'
 import Clock from './Clock.jsx'
 import { closeEvents } from './closeEvents.js'
@@ -115,11 +114,8 @@ export default function Header() {
     return () => window.removeEventListener('scroll', update)
   }, [])
 
-  // Translated menu words can be long, so the menu then gets a row of its own.
-  const classes = ['site-header', language !== 'en' && 'two-rows', scrolledDown && !menuOpen && !dropdown && 'away']
-
   return (
-    <header className={classes.filter(Boolean).join(' ')} ref={header} onKeyDown={event => {
+    <header className={scrolledDown && !menuOpen && !dropdown ? 'site-header away' : 'site-header'} ref={header} onKeyDown={event => {
       if (event.key !== 'Escape' || !menuOpen) return
       close()
       menuButton.current.focus()

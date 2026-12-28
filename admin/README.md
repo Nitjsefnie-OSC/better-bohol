@@ -19,6 +19,8 @@ Open http://localhost:3000/admin/login. Use any demo account on that page, the p
 
 `src/App.jsx` loads the admin only in development, or when `VITE_ADMIN_PROTOTYPE=true` is set for a build. A normal build leaves it out. Set the flag only for a preview site: anyone who opens that site can sign in with the demo accounts.
 
+`vercel.json` does not list `/admin`, so the public site answers it with a real 404. On a preview built with the flag, admin pages still open, through `404.html`, but with status 404.
+
 ## Where things are
 
 | Folder | What it holds |
@@ -34,10 +36,12 @@ To add a field to a content type, change `core/contentTypes.js`. The list, edito
 ## Rules it follows
 
 - Draft, In review, Approved, Published, Archived. Alerts go live when a second person confirms them.
-- Nobody approves their own work.
+- Nobody approves their own work. When an item is unpublished, restored or set back to an older version, everyone who wrote it before still counts as a writer.
+- People who work in one office only write for that office.
 - Editing a published item changes a draft. Visitors keep seeing the published copy until the change is approved and published.
 - A person has one role, one office or all offices, extra duties, and custom permissions when the role does not fit.
 - Giving administrator access or a sensitive permission needs a second Super Admin. So does deleting published content for good.
+- The last two Super Admins cannot be paused, removed or given a lower role, because each needs the other to confirm changes.
 
 The second-person rules for alerts, administrators and deletion are proposals and can still change.
 

@@ -1,28 +1,53 @@
 import { Link } from 'react-router-dom'
-import PageTitle from '../components/PageTitle.jsx'
+import LegalPage from '../components/LegalPage.jsx'
 import { site } from '../site.js'
 
 // Update this page before adding anything that stores data in the visitor's browser.
+const sections = [
+  {
+    title: 'At a glance',
+    body: (
+      <dl className="legal-list">
+        <div><dt>Security checks</dt><dd>Only when needed</dd></div>
+        <div><dt>Visitor statistics</dt><dd>Not used</dd></div>
+        <div><dt>Advertising</dt><dd>Not used</dd></div>
+      </dl>
+    ),
+  },
+  {
+    title: 'What cookies are',
+    body: <p>Cookies are small files that a website can save in your browser, for example to keep you signed in or remember a choice.</p>,
+  },
+  {
+    title: 'Cookies we use',
+    body: <p>Our public pages do not set cookies. We do not use advertising, analytics or social media tracking cookies.</p>,
+  },
+  {
+    title: 'Security cookies',
+    body: (
+      <>
+        <p>Our hosting provider, Vercel, may set a cookie if it needs to check that a visit comes from a real browser. This is not used for advertising.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Type</th><th scope="col">What it does</th><th scope="col">Set by</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Security</th><td>Helps protect the website from attacks and automated abuse.</td><td>Vercel</td></tr>
+          </tbody>
+        </table>
+      </>
+    ),
+  },
+  {
+    title: 'Managing cookies',
+    body: <p>You can view, delete or block cookies in your browser’s settings. If you block them, a security check may not finish.</p>,
+  },
+  {
+    title: 'Changes and questions',
+    body: <p>If we add features that need cookies, such as accounts, we will update this page first. For questions, see the <Link to="/contact">Contact page</Link>. See also our <Link to="/legal/privacy">Privacy Policy</Link>.</p>,
+  },
+]
+
 export default function Cookies() {
-  return (
-    <div className="legal">
-      <PageTitle intro={`How ${site.name} uses cookies.`}>Cookie Policy</PageTitle>
-      <p>Last updated: <time dateTime="2026-12-28">December 28, 2026</time></p>
-
-      <h2>What cookies are</h2>
-      <p>Cookies are small files that a website can save in your browser, for example to keep you signed in or remember a choice.</p>
-
-      <h2>Cookies we use</h2>
-      <p>Our public pages do not set cookies. We do not use advertising, analytics or social media tracking cookies.</p>
-
-      <h2>Security cookies</h2>
-      <p>Our hosting provider, Vercel, may set a cookie if it needs to check that a visit comes from a real browser. This helps protect the website from attacks and is not used for advertising.</p>
-
-      <h2>Managing cookies</h2>
-      <p>You can view, delete or block cookies in your browser’s settings. If you block them, a security check may not finish.</p>
-
-      <h2>Changes and questions</h2>
-      <p>If we add features that need cookies, such as accounts, we will update this page first. For questions, see the <Link to="/contact">Contact page</Link>. See also our <Link to="/privacy">Privacy Policy</Link>.</p>
-    </div>
-  )
+  return <LegalPage title="Cookie Policy" intro={`How ${site.name} uses cookies.`} updated="2026-12-28" sections={sections} />
 }

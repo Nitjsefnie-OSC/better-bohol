@@ -32,9 +32,9 @@ export default function App() {
         <Route path="travel" element={<Travel />} />
         <Route path="transparency" element={<Transparency />} />
         <Route path="contact" element={<Contact />} />
-        <Route path="terms" element={<Terms />} />
-        <Route path="privacy" element={<Privacy />} />
-        <Route path="cookies" element={<Cookies />} />
+        <Route path="legal/terms" element={<Terms />} />
+        <Route path="legal/privacy" element={<Privacy />} />
+        <Route path="legal/cookies" element={<Cookies />} />
         <Route path="login" element={<Login />} />
         <Route path="*" element={<ErrorPage code={404} />} />
       </Route>

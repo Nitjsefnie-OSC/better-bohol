@@ -59,11 +59,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <nav aria-label="Legal">
             <ul>
-              {legalLinks.map(link => (
-                <li key={link.label}>
-                  {link.to ? <Link to={link.to}>{link.label}</Link> : <a href={link.url}>{link.label}</a>}
-                </li>
-              ))}
+              {legalLinks.map(link => <li key={link.to}><Link to={link.to}>{link.label}</Link></li>)}
             </ul>
           </nav>
           <span>© {new Date().getFullYear()} {site.name}</span>

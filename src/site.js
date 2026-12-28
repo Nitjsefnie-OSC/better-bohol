@@ -69,12 +69,11 @@ export const footerLinks = [
   },
 ]
 
-// Shown at the bottom of the footer.
+// Shown at the bottom of the footer and of each legal page.
 export const legalLinks = [
-  { to: '/terms', label: 'Terms of Use' },
-  { to: '/privacy', label: 'Privacy Policy' },
-  { to: '/cookies', label: 'Cookie Policy' },
-  { url: '/robots.txt', label: 'Robots.txt' }, // a file in public/, not a page
+  { to: '/legal/terms', label: 'Terms of Use' },
+  { to: '/legal/privacy', label: 'Privacy Policy' },
+  { to: '/legal/cookies', label: 'Cookie Policy' },
 ]
 
 // An icon appears in the footer once its url is filled in.

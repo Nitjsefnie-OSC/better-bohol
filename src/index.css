@@ -409,3 +409,13 @@ main, .translation-note, .site-footer, .popup-box, .dropdown-panel { zoom: var(-
 [data-spacing] :is(main, .site-footer) { letter-spacing: .06em; word-spacing: .14em; line-height: 1.9; }
 
 [data-still] *, [data-still] *::before, [data-still] *::after, [data-still] ::backdrop { animation: none !important; transition: none !important; }
+
+.service-filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.service-filters label { display: grid; gap: .35rem; flex: 1 1 13rem; min-width: 0; font-weight: 700; }
+.service-filters label:first-child { flex-grow: 2; }
+.service-filters :is(input, select, button) { min-width: 0; min-height: 3rem; padding: .6rem .85rem; border: 1px solid #aebfd0; border-radius: .4rem; background: white; color: var(--text); font: inherit; font-weight: 400; }
+.service-filters button { background: var(--brand-dark); color: white; font-weight: 700; cursor: pointer; }
+.service-details { margin-top: 1rem; border-top: 1px solid var(--line); }
+.service-details summary { padding-top: .85rem; cursor: pointer; color: var(--brand-dark); font-weight: 700; }
+.service-details dt { margin-top: .65rem; font-weight: 700; }
+.service-details dd { margin: 0; color: var(--muted); }

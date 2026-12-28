@@ -1,5 +1,7 @@
 import { BookOpen, Building2, CalendarDays, ClipboardCheck, FileText, Fingerprint, HardHat, HeartHandshake, HeartPulse, House, IdCard, Landmark, Leaf, MessageSquare, Receipt, ScrollText, ShieldAlert, Siren, Store, Tractor } from 'lucide-react'
 
+const charter = 'https://phrmdo.bohol.gov.ph/wp-content/uploads/2026/04/PHRMDO-CITIZEN-CHARTER-2026.pdf'
+
 // Shown in the Services menu and on the Services page.
 // The id is used in links such as /services#health, so keep it unique on the page.
 // Use "to" when the topic has its own page here, or "url" and "source" for an official website.
@@ -42,6 +44,47 @@ export const serviceGroups = [
       { id: 'national-id', icon: Fingerprint, label: 'National ID', text: 'Registration for adults and children.', more: 'Find out how to register and get your National ID.', url: 'https://philsys.gov.ph', source: 'PhilSys' },
       { id: 'complaints', icon: MessageSquare, label: 'Feedback & complaints', text: 'Report slow or poor service.', more: 'Call 8888, the national citizens’ complaint hotline, or use its website.', url: 'https://8888.gov.ph', source: '8888' },
       { id: 'citizens-charter', icon: ScrollText, label: 'Citizen’s Charter', text: 'Steps, fees and waiting times.', more: 'Every government office must publish what it needs from you, what it charges and how long it takes.', url: 'https://bohol.gov.ph/about/citizens-charter/', source: 'Province of Bohol Citizen’s Charter' },
+    ],
+  },
+  {
+    title: 'Provincial Capitol',
+    items: [
+      {
+        id: 'capitol-assistance',
+        icon: Building2,
+        label: 'Find the right Capitol office',
+        text: 'Call or visit the Public Assistance and Complaints Desk for directions or a referral.',
+        requirements: 'No documents needed. Explain what you need help with.',
+        time: '7 min 30 sec in person or 13 min 2 sec by phone',
+        fee: 'Free',
+        extension: '41000, 43000 or 44000',
+        source: '2026 Citizen’s Charter (PDF)',
+        url: charter + '#page=8',
+      },
+      {
+        id: 'hr-documents',
+        icon: FileText,
+        label: 'Submit documents to provincial HR',
+        text: 'Send letters, applications or endorsements through the Administrative Support Unit.',
+        requirements: 'Bring the documents you want the office to receive. Keep a copy for your records.',
+        time: '19 minutes for routing, excluding any decision on your application',
+        fee: 'Free',
+        extension: '41019',
+        source: '2026 Citizen’s Charter (PDF)',
+        url: charter + '#page=9',
+      },
+      {
+        id: 'policy-records',
+        icon: ScrollText,
+        label: 'Request a copy of a provincial policy',
+        text: 'Ask provincial HR for a photocopy of a policy record held by the office.',
+        requirements: 'Get a request form from the Administrative Support Unit and fill it out.',
+        time: '17 minutes',
+        fee: 'Free',
+        extension: '41019',
+        source: '2026 Citizen’s Charter (PDF)',
+        url: charter + '#page=11',
+      },
     ],
   },
 ]

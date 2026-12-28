@@ -87,6 +87,8 @@ To run both, start the backend with `npm run dev` in its folder, then start the 
 │   ├── data/transparency.js  Entries in the Transparency menu and page
 │   ├── pages/            One component per page
 │   ├── App.jsx           Page routes
+│   ├── accessibility.js  Choices in the accessibility menu
+│   ├── translate.js      Languages and Google Translate
 │   ├── index.css         Global styles
 │   ├── site.js           Site name, contact details, menu, and footer links
 │   └── useApi.js         Loads data from the API

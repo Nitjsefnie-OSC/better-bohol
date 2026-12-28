@@ -3,7 +3,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.webp'
 import { headerButton, menu, site } from '../site.js'
+import { language } from '../translate.js'
+import Accessibility from './Accessibility.jsx'
 import Clock from './Clock.jsx'
+import { closeEvents } from './closeEvents.js'
+import Language from './Language.jsx'
 import Weather from './Weather.jsx'
 
 // Wide screens show the full menu bar and open dropdowns on hover. Matches the breakpoint in index.css.
@@ -44,16 +48,7 @@ function Dropdown({ item, open, onToggle }) {
       className="dropdown"
       onPointerEnter={event => hover(event, true)}
       onPointerLeave={event => hover(event, false)}
-      onKeyDown={event => {
-        if (event.key !== 'Escape' || !open) return
-        event.stopPropagation() // Close only the dropdown, not the phone menu around it.
-        onToggle(false)
-        button.current.focus()
-      }}
-      onBlur={event => {
-        const next = event.relatedTarget
-        if (open && next && !event.currentTarget.contains(next)) onToggle(false)
-      }}
+      {...closeEvents(open, onToggle, button)}
     >
       <button ref={button} type="button" className={active ? 'nav-item active' : 'nav-item'} aria-expanded={open} aria-controls={id} onClick={click}>
         {item.label}
@@ -99,6 +94,7 @@ export default function Header() {
   const [dropdown, setDropdown] = useState(null)
   const [scrolledDown, setScrolledDown] = useState(false)
 
+  const toggle = name => open => setDropdown(current => open ? name : current === name ? null : current)
   const close = () => { setMenuOpen(false); setDropdown(null) }
   useEffect(close, [location])
   useEffect(() => {
@@ -119,8 +115,11 @@ export default function Header() {
     return () => window.removeEventListener('scroll', update)
   }, [])
 
+  // Translated menu words can be long, so the menu then gets a row of its own.
+  const classes = ['site-header', language !== 'en' && 'two-rows', scrolledDown && !menuOpen && !dropdown && 'away']
+
   return (
-    <header className={scrolledDown && !menuOpen && !dropdown ? 'site-header away' : 'site-header'} ref={header} onKeyDown={event => {
+    <header className={classes.filter(Boolean).join(' ')} ref={header} onKeyDown={event => {
       if (event.key !== 'Escape' || !menuOpen) return
       close()
       menuButton.current.focus()
@@ -134,7 +133,7 @@ export default function Header() {
         </button>
         <nav id="site-menu" className={menuOpen ? 'site-menu open' : 'site-menu'} aria-label="Main">
           {menu.map(item => item.groups
-            ? <Dropdown key={item.to} item={item} open={dropdown === item.to} onToggle={open => setDropdown(current => open ? item.to : current === item.to ? null : current)} />
+            ? <Dropdown key={item.to} item={item} open={dropdown === item.to} onToggle={toggle(item.to)} />
             : <NavLink key={item.to} className="nav-item" to={item.to} end={item.to === '/'}>{item.label}</NavLink>)}
           {/* Small screens show the button here instead of in the bar. */}
           <Link className="nav-item nav-button" to={headerButton.to}>
@@ -143,6 +142,10 @@ export default function Header() {
           </Link>
         </nav>
         <div className="header-info">
+          <div className="header-tools">
+            <Language />
+            <Accessibility open={dropdown === 'accessibility'} onToggle={toggle('accessibility')} />
+          </div>
           <Weather />
           <Clock />
         </div>

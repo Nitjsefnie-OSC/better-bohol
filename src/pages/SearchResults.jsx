@@ -23,7 +23,8 @@ export default function SearchResults() {
       <PageTitle>Search</PageTitle>
       <SearchForm key={query} defaultValue={query} />
       {query && (
-        <p role="status">
+        // Keeps what people type away from the translation service.
+        <p role="status" className="notranslate" translate="no">
           {results.length === 0 && loading ? 'Searching…' : `${results.length} ${results.length === 1 ? 'result' : 'results'} for “${query}”`}
         </p>
       )}

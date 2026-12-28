@@ -25,11 +25,8 @@ import Terms from './pages/Terms.jsx'
 import Transparency from './pages/Transparency.jsx'
 import Travel from './pages/Travel.jsx'
 
-// The admin prototype has demo accounts only, so a production build leaves it out
-// unless VITE_ADMIN_PROTOTYPE=true is set.
-const AdminApp = import.meta.env.DEV || import.meta.env.VITE_ADMIN_PROTOTYPE === 'true'
-  ? lazy(() => import('../admin/AdminApp.jsx'))
-  : null
+// The admin prototype is open to everyone: demo accounts, sample data kept in the visitor's browser.
+const AdminApp = lazy(() => import('../admin/AdminApp.jsx'))
 
 // Loaded only when opened, because it brings the figures of every barangay.
 const Town = lazy(() => import('./pages/bohol/Town.jsx'))
@@ -37,7 +34,7 @@ const Town = lazy(() => import('./pages/bohol/Town.jsx'))
 export default function App() {
   return (
     <Routes>
-      {AdminApp && <Route path="admin/*" element={<Suspense fallback={<p role="status">Loading admin…</p>}><AdminApp /></Suspense>} />}
+      <Route path="admin/*" element={<Suspense fallback={<p role="status">Loading admin…</p>}><AdminApp /></Suspense>} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />

@@ -9,17 +9,15 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000/admin/login. Use any demo account on that page, the password shown there, and the demo code shown on the next step. These accounts are for development only and protect nothing.
+Open http://localhost:3000/admin/login. Use any demo account on that page, the password shown there, and the demo code shown on the next step. These accounts are public and protect nothing.
 
 - **View as** in the header switches between demo people, to try each role.
 - **Settings, Reset sample data** puts everything back.
 - `npm test` checks the workflow and permission rules. `npm run lint` checks the code.
 
-## Not in production
+## In production
 
-`src/App.jsx` loads the admin only in development, or when `VITE_ADMIN_PROTOTYPE=true` is set for a build. A normal build leaves it out. Set the flag only for a preview site: anyone who opens that site can sign in with the demo accounts.
-
-`vercel.json` does not list `/admin`, so the public site answers it with a real 404. On a preview built with the flag, admin pages still open, through `404.html`, but with status 404.
+The admin is part of every build and open to everyone at `/admin`: anyone can sign in with the demo accounts. Changes stay in that visitor's browser. Before the admin handles real data, it needs real sign-in on the backend.
 
 ## Where things are
 

@@ -20,7 +20,9 @@
     { "source": "/legal/terms", "destination": "/index.html" },
     { "source": "/legal/privacy", "destination": "/index.html" },
     { "source": "/legal/cookies", "destination": "/index.html" },
-    { "source": "/login", "destination": "/index.html" }
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {

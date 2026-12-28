@@ -1,16 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { BrowserRouter, createBrowserRouter, RouterProvider } from 'react-router-dom'
 import App from './App.jsx'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/plus-jakarta-sans'
 import './index.css'
 
-// A data router, so the admin editor can warn before unsaved work is left behind.
-const router = createBrowserRouter([{ path: '*', element: <App /> }])
+// The admin editor needs a data router to warn before unsaved work is left behind.
+// Visitors get the smaller one: a normal build drops the other from the script.
+const router = import.meta.env.DEV || import.meta.env.VITE_ADMIN_PROTOTYPE === 'true'
+  ? <RouterProvider router={createBrowserRouter([{ path: '*', element: <App /> }])} />
+  : <BrowserRouter><App /></BrowserRouter>
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    {router}
   </StrictMode>,
 )

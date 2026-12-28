@@ -82,7 +82,9 @@ To run both, start the backend with `npm run dev` in its folder, then start the 
 │   ├── components/       Shared interface components
 │   ├── data/bohol.js     Bohol menu, facts, hotlines and holidays (update holidays every year)
 │   ├── data/errors.js    Error page messages
-│   ├── data/services.js  Entries on the Services page
+│   ├── data/services.js  Entries in the Services menu and page
+│   ├── data/travel.js    Entries in the Travel menu and page
+│   ├── data/transparency.js  Entries in the Transparency menu and page
 │   ├── pages/            One component per page
 │   ├── App.jsx           Page routes
 │   ├── index.css         Global styles

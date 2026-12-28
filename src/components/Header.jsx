@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown, FileText, Menu, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.webp'
@@ -6,15 +6,44 @@ import { headerButton, menu, site } from '../site.js'
 import Clock from './Clock.jsx'
 import Weather from './Weather.jsx'
 
+// Wide screens show the full menu bar and open dropdowns on hover. Matches the breakpoint in index.css.
+const wideScreen = window.matchMedia('(min-width: 75.01rem)')
+
 function Dropdown({ item, open, onToggle }) {
   const { pathname } = useLocation()
   const button = useRef(null)
+  const timer = useRef(null)
+  const openedByHover = useRef(false)
   const id = `menu-${item.label.toLowerCase().replaceAll(' ', '-')}`
   const active = pathname === item.to || pathname.startsWith(`${item.to}/`)
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  // The short waits stop the menu from flickering while the mouse passes over it.
+  const hover = (event, next) => {
+    if (event.pointerType !== 'mouse' || !wideScreen.matches) return
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => {
+      if (next && !open) openedByHover.current = true
+      onToggle(next)
+    }, next ? 100 : 200)
+  }
+  const click = () => {
+    clearTimeout(timer.current)
+    // The mouse has just opened it, so the first click should not close it again.
+    if (open && openedByHover.current) openedByHover.current = false
+    else onToggle(!open)
+  }
+  const choose = () => {
+    clearTimeout(timer.current)
+    onToggle(false)
+  }
 
   return (
     <div
       className="dropdown"
+      onPointerEnter={event => hover(event, true)}
+      onPointerLeave={event => hover(event, false)}
       onKeyDown={event => {
         if (event.key !== 'Escape' || !open) return
         event.stopPropagation() // Close only the dropdown, not the phone menu around it.
@@ -26,26 +55,33 @@ function Dropdown({ item, open, onToggle }) {
         if (open && next && !event.currentTarget.contains(next)) onToggle(false)
       }}
     >
-      <button ref={button} type="button" className={active ? 'nav-item active' : 'nav-item'} aria-expanded={open} aria-controls={id} onClick={() => onToggle(!open)}>
+      <button ref={button} type="button" className={active ? 'nav-item active' : 'nav-item'} aria-expanded={open} aria-controls={id} onClick={click}>
         {item.label}
         <ChevronDown size=".95rem" aria-hidden="true" />
       </button>
-      <div id={id} className={item.simple ? 'dropdown-panel simple' : 'dropdown-panel'} hidden={!open}>
-        <ul>
-          {item.children.map(child => (
-            <li key={child.to}>
-              <Link to={child.to} aria-current={pathname === child.to ? 'page' : undefined} onClick={() => onToggle(false)}>
-                {!item.simple && <span className="dropdown-icon"><FileText size="1.125rem" aria-hidden="true" /></span>}
-                <span>
-                  <strong>{child.label}</strong>
-                  <small>{child.text}</small>
-                </span>
-              </Link>
-            </li>
+      <div id={id} className="dropdown-panel" hidden={!open}>
+        <div className="dropdown-groups">
+          {item.groups.map(group => (
+            <section key={group.title}>
+              <h2>{group.title}</h2>
+              <ul>
+                {group.items.map(({ to, icon: Icon, label, text }) => (
+                  <li key={to}>
+                    <Link to={to} aria-current={pathname === to ? 'page' : undefined} onClick={choose}>
+                      <span className="dropdown-icon"><Icon size="1.125rem" aria-hidden="true" /></span>
+                      <span>
+                        <strong>{label}</strong>
+                        <small>{text}</small>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
         {item.viewAll && (
-          <Link className="dropdown-all" to={item.to} onClick={() => onToggle(false)}>
+          <Link className="dropdown-all" to={item.to} onClick={choose}>
             {item.viewAll}
             <ArrowRight size="1rem" aria-hidden="true" />
           </Link>
@@ -97,8 +133,8 @@ export default function Header() {
           {menuOpen ? <X size="1.35rem" aria-hidden="true" /> : <Menu size="1.35rem" aria-hidden="true" />}
         </button>
         <nav id="site-menu" className={menuOpen ? 'site-menu open' : 'site-menu'} aria-label="Main">
-          {menu.map(item => item.children
-            ? <Dropdown key={item.to} item={item} open={dropdown === item.to} onToggle={open => setDropdown(open ? item.to : null)} />
+          {menu.map(item => item.groups
+            ? <Dropdown key={item.to} item={item} open={dropdown === item.to} onToggle={open => setDropdown(current => open ? item.to : current === item.to ? null : current)} />
             : <NavLink key={item.to} className="nav-item" to={item.to} end={item.to === '/'}>{item.label}</NavLink>)}
           {/* Small screens show the button here instead of in the bar. */}
           <Link className="nav-item nav-button" to={headerButton.to}>

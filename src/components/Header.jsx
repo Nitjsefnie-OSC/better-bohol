@@ -14,11 +14,19 @@ function Dropdown({ item, open, onToggle }) {
   const active = pathname === item.to || pathname.startsWith(`${item.to}/`)
 
   return (
-    <div className="dropdown" onKeyDown={event => {
-      if (event.key !== 'Escape' || !open) return
-      onToggle(false)
-      button.current.focus()
-    }}>
+    <div
+      className="dropdown"
+      onKeyDown={event => {
+        if (event.key !== 'Escape' || !open) return
+        event.stopPropagation() // Close only the dropdown, not the phone menu around it.
+        onToggle(false)
+        button.current.focus()
+      }}
+      onBlur={event => {
+        const next = event.relatedTarget
+        if (open && next && !event.currentTarget.contains(next)) onToggle(false)
+      }}
+    >
       <button ref={button} type="button" className={active ? 'nav-item active' : 'nav-item'} aria-expanded={open} aria-controls={id} onClick={() => onToggle(!open)}>
         {item.label}
         <ChevronDown size={18} aria-hidden="true" />
@@ -33,6 +41,7 @@ function Dropdown({ item, open, onToggle }) {
 export default function Header() {
   const location = useLocation()
   const header = useRef(null)
+  const menuButton = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [dropdown, setDropdown] = useState(null)
 
@@ -45,12 +54,16 @@ export default function Header() {
   }, [])
 
   return (
-    <header className="site-header" ref={header}>
+    <header className="site-header" ref={header} onKeyDown={event => {
+      if (event.key !== 'Escape' || !menuOpen) return
+      close()
+      menuButton.current.focus()
+    }}>
       <div className="container">
         <Link className="brand" to="/">
           <img src={logo} alt={site.name} width="1200" height="199" />
         </Link>
-        <button type="button" className="menu-button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
+        <button ref={menuButton} type="button" className="menu-button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
           Menu
           <ChevronDown size={20} aria-hidden="true" />
         </button>

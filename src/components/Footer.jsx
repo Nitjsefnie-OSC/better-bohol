@@ -43,7 +43,7 @@ export default function Footer() {
           </div>
 
           {footerLinks.map(group => (
-            <nav key={group.title} aria-label={group.title}>
+            <nav key={group.title} className="footer-links" aria-label={group.title}>
               <h2>{group.title}</h2>
               <ul>
                 {group.links.map(link => (
@@ -58,12 +58,13 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <nav aria-label="Legal">
-            <ul>
-              {legalLinks.map(link => <li key={link.to}><Link to={link.to}>{link.label}</Link></li>)}
-            </ul>
+            <span>© {new Date().getFullYear()} {site.name}</span>
+            {legalLinks.map(link => <Link key={link.to} to={link.to}>{link.short}</Link>)}
           </nav>
-          <span>© {new Date().getFullYear()} {site.name}</span>
-          <span>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></span>
+          <p>
+            Original content is under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> unless otherwise stated.
+            {' '}Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>.
+          </p>
         </div>
       </div>
     </footer>

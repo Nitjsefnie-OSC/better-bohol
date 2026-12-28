@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { ArrowRight, ChevronDown, FileText, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.webp'
@@ -28,11 +28,27 @@ function Dropdown({ item, open, onToggle }) {
     >
       <button ref={button} type="button" className={active ? 'nav-item active' : 'nav-item'} aria-expanded={open} aria-controls={id} onClick={() => onToggle(!open)}>
         {item.label}
-        <ChevronDown size="1.125rem" aria-hidden="true" />
+        <ChevronDown size=".95rem" aria-hidden="true" />
       </button>
-      <ul id={id} hidden={!open}>
-        {item.children.map(child => <li key={child.to}><Link to={child.to} onClick={() => onToggle(false)}>{child.label}</Link></li>)}
-      </ul>
+      <div id={id} className="dropdown-panel" hidden={!open}>
+        <ul>
+          {item.children.map(child => (
+            <li key={child.to}>
+              <Link to={child.to} onClick={() => onToggle(false)}>
+                <span className="dropdown-icon"><FileText size="1.125rem" aria-hidden="true" /></span>
+                <span>
+                  <strong>{child.label}</strong>
+                  <small>{child.text}</small>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link className="dropdown-all" to={item.to} onClick={() => onToggle(false)}>
+          {item.viewAll}
+          <ArrowRight size="1rem" aria-hidden="true" />
+        </Link>
+      </div>
     </div>
   )
 }
@@ -43,6 +59,7 @@ export default function Header() {
   const menuButton = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [dropdown, setDropdown] = useState(null)
+  const [scrolledDown, setScrolledDown] = useState(false)
 
   const close = () => { setMenuOpen(false); setDropdown(null) }
   useEffect(close, [location])
@@ -51,9 +68,21 @@ export default function Header() {
     document.addEventListener('pointerdown', closeOutside)
     return () => document.removeEventListener('pointerdown', closeOutside)
   }, [])
+  // Hides the header while reading down the page and shows it again on the way up.
+  useEffect(() => {
+    let last = window.scrollY
+    const update = () => {
+      const now = window.scrollY
+      if (now > 80 && Math.abs(now - last) < 8) return
+      setScrolledDown(now > 80 && now > last)
+      last = now
+    }
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
 
   return (
-    <header className="site-header" ref={header} onKeyDown={event => {
+    <header className={scrolledDown && !menuOpen && !dropdown ? 'site-header away' : 'site-header'} ref={header} onKeyDown={event => {
       if (event.key !== 'Escape' || !menuOpen) return
       close()
       menuButton.current.focus()
@@ -62,22 +91,24 @@ export default function Header() {
         <Link className="brand" to="/">
           <img src={logo} alt={site.name} width="1200" height="199" />
         </Link>
-        <button ref={menuButton} type="button" className="menu-button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
-          Menu
-          <ChevronDown size="1.25rem" aria-hidden="true" />
+        <button ref={menuButton} type="button" className="menu-button" aria-label="Menu" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X size="1.35rem" aria-hidden="true" /> : <Menu size="1.35rem" aria-hidden="true" />}
         </button>
-        <div id="site-menu" className={menuOpen ? 'site-menu open' : 'site-menu'}>
-          <nav aria-label="Main">
-            {menu.map(item => item.children
-              ? <Dropdown key={item.to} item={item} open={dropdown === item.to} onToggle={open => setDropdown(open ? item.to : null)} />
-              : <NavLink key={item.to} className="nav-item" to={item.to} end={item.to === '/'}>{item.label}</NavLink>)}
-          </nav>
-          <div className="header-info">
-            <Weather />
-            <Clock />
-          </div>
-          <Link className="button" to={headerButton.to}>{headerButton.label}</Link>
+        <nav id="site-menu" className={menuOpen ? 'site-menu open' : 'site-menu'} aria-label="Main">
+          {menu.map(item => item.children
+            ? <Dropdown key={item.to} item={item} open={dropdown === item.to} onToggle={open => setDropdown(open ? item.to : null)} />
+            : <NavLink key={item.to} className="nav-item" to={item.to} end={item.to === '/'}>{item.label}</NavLink>)}
+          {/* Small screens show the button here instead of in the bar. */}
+          <Link className="nav-item nav-button" to={headerButton.to}>
+            {headerButton.label}
+            <ArrowRight size="1rem" aria-hidden="true" />
+          </Link>
+        </nav>
+        <div className="header-info">
+          <Weather />
+          <Clock />
         </div>
+        <Link className="button" to={headerButton.to}>{headerButton.label}</Link>
       </div>
     </header>
   )

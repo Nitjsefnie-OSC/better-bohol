@@ -11,16 +11,14 @@ export const site = {
   weatherPlace: 'Tagbilaran, Bohol', // the location is set in the backend, in server/weatherRoutes.js
 }
 
-// An item with children opens a dropdown.
+// An item with children opens a dropdown, with a link to the item's own page at the end.
 export const menu = [
   { to: '/', label: 'Home' },
   {
     to: '/services',
     label: 'Services',
-    children: [
-      { to: '/services', label: 'All services' },
-      ...services.map(service => ({ to: `/services#${service.id}`, label: service.name })),
-    ],
+    viewAll: 'View all services',
+    children: services.map(service => ({ to: `/services#${service.id}`, label: service.name, text: service.summary })),
   },
   { to: '/travel', label: 'Travel' },
   { to: '/transparency', label: 'Transparency' },
@@ -34,12 +32,10 @@ export const repository = 'https://github.com/betterbohol/better-bohol'
 // Use "to" for pages on this site and "url" for other websites.
 export const footerLinks = [
   {
-    title: 'Explore',
-    links: [...menu.map(({ to, label }) => ({ to, label })), { to: '/contact', label: 'Contact' }],
-  },
-  {
-    title: 'Get involved',
+    title: 'Explore Bohol',
     links: [
+      ...menu.map(({ to, label }) => ({ to, label })),
+      { to: '/contact', label: 'Contact' },
       { url: repository, label: 'Source code' },
       { url: `${repository}#contributing`, label: 'Contribute' },
       { url: `${repository}/issues/new/choose`, label: 'Report a problem' },
@@ -69,11 +65,11 @@ export const footerLinks = [
   },
 ]
 
-// Shown at the bottom of the footer and of each legal page.
+// Shown at the bottom of the footer, with the short name, and of each legal page.
 export const legalLinks = [
-  { to: '/legal/terms', label: 'Terms of Use' },
-  { to: '/legal/privacy', label: 'Privacy Policy' },
-  { to: '/legal/cookies', label: 'Cookie Policy' },
+  { to: '/legal/privacy', label: 'Privacy Policy', short: 'Privacy' },
+  { to: '/legal/terms', label: 'Terms of Use', short: 'Terms' },
+  { to: '/legal/cookies', label: 'Cookie Policy', short: 'Cookies' },
 ]
 
 // An icon appears in the footer once its url is filled in.

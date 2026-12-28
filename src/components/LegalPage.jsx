@@ -48,7 +48,7 @@ export default function LegalPage({ title, intro, updated, sections }) {
   useEffect(() => {
     const update = () => {
       const visible = [...article.current.children].filter(section => section.id && !section.hidden)
-      const current = visible.findLast(section => section.getBoundingClientRect().top <= 120) ?? visible[0]
+      const current = visible.findLast(section => section.getBoundingClientRect().top <= 160) ?? visible[0]
       if (current) setActive(current.id)
     }
     update()

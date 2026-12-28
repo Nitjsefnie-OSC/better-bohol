@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import ErrorBoundary from './ErrorBoundary.jsx'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
+import UpdatesPopup from './UpdatesPopup.jsx'
 
 export default function Layout() {
   const { hash, key } = useLocation()
@@ -29,6 +30,7 @@ export default function Layout() {
         </ErrorBoundary>
       </main>
       <Footer />
+      <UpdatesPopup />
     </>
   )
 }

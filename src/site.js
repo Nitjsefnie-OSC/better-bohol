@@ -3,7 +3,6 @@ import { services } from './data/services.js'
 // The site's name, text and menu live here so they are changed in one place.
 export const site = {
   name: 'Better Bohol',
-  url: 'https://betterbohol.org',
   tagline: 'News, services and information for Bohol.',
   about: 'An independent civic technology project that makes public information and services in Bohol easier to find. This is not an official government website.',
   place: 'Bohol, Philippines',
@@ -29,6 +28,7 @@ export const menu = [
 export const headerButton = { to: '/login', label: 'Login' }
 
 export const repository = 'https://github.com/betterbohol/better-bohol'
+export const reportProblem = `${repository}/issues/new/choose`
 
 // Use "to" for pages on this site and "url" for other websites.
 export const footerLinks = [
@@ -40,7 +40,7 @@ export const footerLinks = [
       { to: '/sitemap', label: 'Sitemap' },
       { url: repository, label: 'Source code' },
       { url: `${repository}#contributing`, label: 'Contribute' },
-      { url: `${repository}/issues/new/choose`, label: 'Report a problem' },
+      { url: reportProblem, label: 'Report a problem' },
       { url: 'https://github.com/sponsors/renjiexpongcol', label: 'Support the project' },
     ],
   },
@@ -74,7 +74,7 @@ export const legalLinks = [
   { to: '/legal/cookies', label: 'Cookie Policy', short: 'Cookies' },
 ]
 
-// The Sitemap page and sitemap.xml are both made from this list.
+// The links on the Sitemap page.
 // Leave out login, admin and other account pages.
 export const sitemap = [
   {

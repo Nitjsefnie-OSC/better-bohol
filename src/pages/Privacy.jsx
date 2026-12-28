@@ -18,7 +18,7 @@ const sections = [
   },
   {
     title: 'Accounts and email updates',
-    body: <p>Accounts and email updates are not open yet, so the website does not collect information for them. We will update this policy before they open.</p>,
+    body: <p>Accounts and email updates are not open yet, so the website does not collect information for them. We will update this policy before they open. Your browser remembers whether you have seen our message about email updates, as our <Link to="/legal/cookies">Cookie Policy</Link> explains. We do not receive this or use device fingerprinting.</p>,
   },
   {
     title: 'Other websites',

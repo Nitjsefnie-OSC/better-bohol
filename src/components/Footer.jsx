@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import logo from '../assets/logo-light.webp'
 import { footerLinks, legalLinks, site, socialLinks } from '../site.js'
 import SocialIcon from './SocialIcon.jsx'
+import SubscribeForm from './SubscribeForm.jsx'
 
 export default function Footer() {
   const socials = socialLinks.filter(link => link.url)
@@ -24,13 +25,7 @@ export default function Footer() {
 
             <h2 id="updates-title">Want to hear what’s happening in Bohol?</h2>
             <p id="updates-note">Email updates are not open yet. For now, read the <Link to="/news">latest news</Link>.</p>
-            {/* Turn this on once there is a service to store addresses and send the emails. */}
-            <form className="subscribe" aria-labelledby="updates-title" aria-describedby="updates-note">
-              <fieldset disabled>
-                <input type="email" placeholder="Your email address" aria-label="Your email address" />
-                <button type="submit">Subscribe</button>
-              </fieldset>
-            </form>
+            <SubscribeForm labelledBy="updates-title" describedBy="updates-note" />
 
             {socials.length > 0 && (
               <>

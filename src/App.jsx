@@ -9,6 +9,7 @@ import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import News from './pages/News.jsx'
 import Privacy from './pages/Privacy.jsx'
+import SearchResults from './pages/SearchResults.jsx'
 import Services from './pages/Services.jsx'
 import Sitemap from './pages/Sitemap.jsx'
 import Terms from './pages/Terms.jsx'
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="travel" element={<Travel />} />
         <Route path="transparency" element={<Transparency />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="search" element={<SearchResults />} />
         <Route path="sitemap" element={<Sitemap />} />
         <Route path="legal/terms" element={<Terms />} />
         <Route path="legal/privacy" element={<Privacy />} />

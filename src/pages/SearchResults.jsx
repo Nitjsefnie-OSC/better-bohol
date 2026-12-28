@@ -1,0 +1,48 @@
+import { Link, useSearchParams } from 'react-router-dom'
+import PageTitle from '../components/PageTitle.jsx'
+import SearchForm from '../components/SearchForm.jsx'
+import { services } from '../data/services.js'
+import { sitemap } from '../site.js'
+import { useApi } from '../useApi.js'
+
+const serviceItems = services.map(service => ({ to: `/services#${service.id}`, label: service.name, text: service.summary, type: 'Service' }))
+const pageItems = sitemap.flatMap(group => group.links)
+  .filter(link => !link.to.includes('#'))
+  .map(link => ({ ...link, type: 'Page' }))
+
+// Searches in the browser, so what people type is not sent to a search service.
+export default function SearchResults() {
+  const [params] = useSearchParams()
+  const query = (params.get('q') ?? '').trim()
+  const { data, loading } = useApi('/api/news')
+
+  const newsItems = (data?.items ?? []).map(item => ({ to: `/news/${item.slug}`, label: item.title, text: item.summary, type: 'News' }))
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  const results = words.length === 0 ? [] : [...serviceItems, ...pageItems, ...newsItems]
+    .filter(item => words.every(word => `${item.label} ${item.text ?? ''} ${item.type}`.toLowerCase().includes(word)))
+
+  return (
+    <>
+      <meta name="robots" content="noindex" />
+      <PageTitle>Search</PageTitle>
+      <SearchForm key={query} defaultValue={query} />
+      {query && (
+        <p role="status">
+          {results.length === 0 && loading ? 'Searching…' : `${results.length} ${results.length === 1 ? 'result' : 'results'} for “${query}”`}
+        </p>
+      )}
+      {results.length > 0 && (
+        <ul className="cards">
+          {results.map(item => (
+            <li key={item.to}>
+              <small>{item.type}</small>
+              <h2><Link to={item.to}>{item.label}</Link></h2>
+              {item.text && <p>{item.text}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {query && results.length === 0 && !loading && <p>Try fewer or different words, or see the <Link to="/sitemap">sitemap</Link>.</p>}
+    </>
+  )
+}

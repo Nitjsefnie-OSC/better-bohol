@@ -9,6 +9,7 @@ const sections = [
     body: (
       <dl className="legal-list">
         <div><dt>Security checks</dt><dd>Only when needed</dd></div>
+        <div><dt>Email updates message</dt><dd>Remembered in your browser</dd></div>
         <div><dt>Visitor statistics</dt><dd>Not used</dd></div>
         <div><dt>Advertising</dt><dd>Not used</dd></div>
       </dl>
@@ -21,6 +22,15 @@ const sections = [
   {
     title: 'Cookies we use',
     body: <p>Our public pages do not set cookies. We do not use advertising, analytics or social media tracking cookies.</p>,
+  },
+  {
+    title: 'What your browser remembers',
+    body: (
+      <>
+        <p>We sometimes show a message about email updates. So that it does not keep coming back, your browser saves the date it may appear again, 30 days later, or your choice not to see it again.</p>
+        <p>This is kept in your browser’s local storage, or its session storage if local storage is blocked. It is not a cookie, does not identify you or your device, and is not sent to us. It stays until you clear this website’s data in your browser.</p>
+      </>
+    ),
   },
   {
     title: 'Security cookies',

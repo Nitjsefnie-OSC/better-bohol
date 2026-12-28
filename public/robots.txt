@@ -19,5 +19,3 @@ User-agent: LinkedInBot
 User-agent: *
 Allow: /
 Disallow: /admin
-
-Sitemap: https://betterbohol.org/sitemap.xml

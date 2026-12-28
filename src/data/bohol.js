@@ -6,7 +6,7 @@ export const boholGroups = [
   {
     title: 'The province',
     items: [
-      { to: '/bohol', icon: Info, label: 'About Bohol', text: 'The province at a glance.' },
+      { to: '/about', icon: Info, label: 'About Bohol', text: 'History, land, people, towns and income.' },
       { to: '/bohol/history', icon: BookOpen, label: 'History', text: 'From the blood compact to the first geopark.' },
       { to: '/bohol/culture', icon: Music, label: 'Culture', text: 'Language, festivals, food, music and craft.' },
     ],
@@ -14,7 +14,7 @@ export const boholGroups = [
   {
     title: 'Places & weather',
     items: [
-      { to: '/bohol/municipalities', icon: Building2, label: 'Municipalities', text: '47 towns and one city in three districts.' },
+      { to: '/bohol/municipalities', icon: Building2, label: 'Municipalities', text: 'Map, directory and profile of every town.' },
       { to: '/bohol/map', icon: Map, label: 'Map', text: 'Interactive map of the province.' },
       { to: '/bohol/weather', icon: CloudSun, label: 'Weather', text: 'Current conditions in Tagbilaran.' },
     ],
@@ -30,20 +30,13 @@ export const boholGroups = [
 ]
 export const boholPages = boholGroups.flatMap(group => group.items)
 
-// Places: Philippine Statistics Authority. Population: 2024 census.
-export const facts = [
-  { name: 'Capital', value: 'Tagbilaran City' },
-  { name: 'Region', value: 'Central Visayas' },
-  { name: 'Cities and towns', value: '1 city, 47 municipalities' },
-  { name: 'Barangays', value: '1,109' },
-  { name: 'Population', value: 'About 1.41 million (2024)' },
-]
-
 export const history = [
   { year: '1565', title: 'The blood compact', text: 'Datu Sikatuna and the Spanish explorer Miguel López de Legazpi seal a treaty of friendship, known as the Sandugo.' },
   { year: '1621', title: 'The Tamblot uprising', text: 'Tamblot, a babaylan or native priest, leads a revolt against Spanish rule and religion.' },
   { year: '1744–1829', title: 'The Dagohoy rebellion', text: 'Francisco Dagohoy starts a revolt that lasts about 85 years, the longest in Philippine history.' },
   { year: '1854', title: 'A province of its own', text: 'Bohol is separated from Cebu on July 22, a date still marked every year as Bohol Day.' },
+  { year: '1900', title: 'Resistance to American rule', text: 'Colonel Pedro Samson leads an uprising. American troops answer by burning 20 of the island’s 35 towns.' },
+  { year: '1942–1945', title: 'The Second World War', text: 'Japanese troops land in May 1942. Boholano guerrillas resist until the liberation in April 1945.' },
   { year: '1957', title: 'A Boholano president', text: 'Carlos P. Garcia, born in Talibon, becomes the eighth President of the Philippines.' },
   { year: '2013', title: 'The great earthquake', text: 'A magnitude 7.2 earthquake on October 15 kills more than 200 people and damages homes and centuries-old churches.' },
   { year: '2021', title: 'Typhoon Odette', text: 'The typhoon crosses the province in December and leaves widespread damage.' },

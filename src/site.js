@@ -2,6 +2,7 @@ import { boholGroups, boholPages } from './data/bohol.js'
 import { serviceGroups } from './data/services.js'
 import { transparencyGroups } from './data/transparency.js'
 import { travelGroups } from './data/travel.js'
+import { allTowns } from './towns.js'
 
 // The site's name, text and menu live here so they are changed in one place.
 export const site = {
@@ -23,11 +24,19 @@ const linkTopics = (path, groups) => groups.map(group => ({
 // An item with groups opens a dropdown with one column for each group.
 export const menu = [
   { to: '/', label: 'Home' },
-  { to: '/bohol', label: 'Bohol', groups: boholGroups },
+  { to: '/about', label: 'Bohol', groups: boholGroups },
   { to: '/services', label: 'Services', viewAll: 'View all services', groups: linkTopics('/services', serviceGroups) },
   { to: '/travel', label: 'Travel', viewAll: 'View all travel information', groups: linkTopics('/travel', travelGroups) },
   { to: '/transparency', label: 'Transparency', viewAll: 'View all transparency links', groups: linkTopics('/transparency', transparencyGroups) },
   { to: '/news', label: 'News' },
+]
+
+// Small links under the menu on phones and tablets.
+export const menuLinks = [
+  { to: '/bohol/hotlines', label: 'Hotlines' },
+  { to: '/contact', label: 'Contact' },
+  { to: '/about#better-bohol', label: 'About us' },
+  { to: '/login', label: 'Login' },
 ]
 
 export const headerButton = { to: '/login', label: 'Login' }
@@ -41,7 +50,7 @@ export const footerLinks = [
     title: 'Explore Bohol',
     links: [
       ...menu.map(({ to, label }) => ({ to, label })),
-      { to: '/about', label: 'About us' },
+      { to: '/about#better-bohol', label: 'About us' },
       { to: '/contact', label: 'Contact' },
       { to: '/sitemap', label: 'Sitemap' },
       { url: repository, label: 'Source code' },
@@ -85,9 +94,10 @@ export const legalLinks = [
 export const sitemap = [
   {
     title: 'Main pages',
-    links: [...menu.filter(item => item.to !== '/bohol').map(({ to, label }) => ({ to, label })), { to: '/about', label: 'About us' }, { to: '/contact', label: 'Contact' }, { to: '/sitemap', label: 'Sitemap' }],
+    links: [...menu.filter(item => item.to !== '/about').map(({ to, label }) => ({ to, label })), { to: '/about#better-bohol', label: 'About us' }, { to: '/contact', label: 'Contact' }, { to: '/sitemap', label: 'Sitemap' }],
   },
   { title: 'Bohol', links: boholPages },
+  { title: 'Cities and towns', wide: true, links: allTowns.map(({ to, name, districtName, zip }) => ({ to, label: name, text: `${districtName}, ZIP ${zip}` })) },
   // Topics with a page of their own are already listed under that page.
   ...[['Services', '/services', serviceGroups], ['Travel', '/travel', travelGroups], ['Transparency', '/transparency', transparencyGroups]].map(([title, path, groups]) => ({
     title,

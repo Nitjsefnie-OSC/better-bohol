@@ -22,7 +22,7 @@ const sections = [
   },
   {
     title: 'Map',
-    body: <p>The map of Bohol comes from OpenStreetMap and loads only when you choose to show it. OpenStreetMap then receives your IP address and browser details, and handles them under its <a href="https://osmfoundation.org/wiki/Privacy_Policy">own privacy policy</a>.</p>,
+    body: <p>Street maps come from OpenStreetMap and load only when you choose to show them. The town borders on our maps come from this website. OpenStreetMap then receives your IP address and browser details, and handles them under its <a href="https://osmfoundation.org/wiki/Privacy_Policy">own privacy policy</a>.</p>,
   },
   {
     title: 'Accounts and email updates',

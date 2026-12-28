@@ -1,10 +1,9 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import ErrorPage from './components/ErrorPage.jsx'
 import Layout from './components/Layout.jsx'
 import About from './pages/About.jsx'
 import Article from './pages/Article.jsx'
-import AboutBohol from './pages/bohol/AboutBohol.jsx'
 import BoholMap from './pages/bohol/BoholMap.jsx'
 import Culture from './pages/bohol/Culture.jsx'
 import Forex from './pages/bohol/Forex.jsx'
@@ -32,6 +31,9 @@ const AdminApp = import.meta.env.DEV || import.meta.env.VITE_ADMIN_PROTOTYPE ===
   ? lazy(() => import('../admin/AdminApp.jsx'))
   : null
 
+// Loaded only when opened, because it brings the figures of every barangay.
+const Town = lazy(() => import('./pages/bohol/Town.jsx'))
+
 export default function App() {
   return (
     <Routes>
@@ -39,10 +41,11 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
-        <Route path="bohol" element={<AboutBohol />} />
+        <Route path="bohol" element={<Navigate to="/about" replace />} />
         <Route path="bohol/history" element={<History />} />
         <Route path="bohol/culture" element={<Culture />} />
         <Route path="bohol/municipalities" element={<Municipalities />} />
+        <Route path="bohol/municipalities/:slug" element={<Suspense fallback={<p role="status">Loading…</p>}><Town /></Suspense>} />
         <Route path="bohol/map" element={<BoholMap />} />
         <Route path="bohol/hotlines" element={<Hotlines />} />
         <Route path="bohol/holidays" element={<Holidays />} />

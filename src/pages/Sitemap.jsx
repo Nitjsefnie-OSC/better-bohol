@@ -13,7 +13,7 @@ export default function Sitemap() {
       <PageTitle intro={`Find your way around ${site.name}.`}>Sitemap</PageTitle>
       <div className="sitemap">
         {groups.map(group => (
-          <section key={group.title}>
+          <section key={group.title} className={group.wide ? 'wide' : undefined}>
             <h2>{group.title}</h2>
             <ul>
               {group.links.map(link => <li key={link.to}><Link to={link.to}>{link.label}</Link></li>)}

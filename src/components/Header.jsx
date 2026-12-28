@@ -1,8 +1,8 @@
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu, Search, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.webp'
-import { headerButton, menu, site } from '../site.js'
+import { headerButton, menu, menuLinks, site } from '../site.js'
 import Accessibility from './Accessibility.jsx'
 import Clock from './Clock.jsx'
 import { closeEvents } from './closeEvents.js'
@@ -18,7 +18,7 @@ function Dropdown({ item, open, onToggle }) {
   const timer = useRef(null)
   const openedByHover = useRef(false)
   const id = `menu-${item.label.toLowerCase().replaceAll(' ', '-')}`
-  const active = pathname === item.to || pathname.startsWith(`${item.to}/`)
+  const active = pathname === item.to || pathname.startsWith(`${item.to}/`) || (item.label === 'Bohol' && pathname.startsWith('/bohol/'))
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
@@ -126,22 +126,26 @@ export default function Header() {
         <Link className="brand" to="/">
           <img src={logo} alt={site.name} width="1200" height="199" />
         </Link>
-        <button ref={menuButton} type="button" className="menu-button" aria-label="Menu" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X size="1.35rem" aria-hidden="true" /> : <Menu size="1.35rem" aria-hidden="true" />}
+        <button ref={menuButton} type="button" translate="no" className="menu-button notranslate" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X size="1.1rem" aria-hidden="true" /> : <Menu size="1.1rem" aria-hidden="true" />}
+          Menu
         </button>
-        <nav id="site-menu" className={menuOpen ? 'site-menu open' : 'site-menu'} aria-label="Main">
-          {menu.map(item => item.groups
-            ? <Dropdown key={item.to} item={item} open={dropdown === item.to} onToggle={toggle(item.to)} />
-            : <NavLink key={item.to} translate="no" className="nav-item notranslate" to={item.to} end={item.to === '/'}>{item.label}</NavLink>)}
-          {/* Small screens show the button here instead of in the bar. */}
-          <Link translate="no" className="nav-item nav-button notranslate" to={headerButton.to}>
-            {headerButton.label}
-            <ArrowRight size="1rem" aria-hidden="true" />
-          </Link>
-        </nav>
-        <div className="header-tools">
-          <Language />
-          <Accessibility open={dropdown === 'accessibility'} onToggle={toggle('accessibility')} />
+        {/* Small screens open all of this with the Menu button. Wide screens show it in the bar. */}
+        <div id="site-menu" className={menuOpen ? 'header-menu open' : 'header-menu'}>
+          <nav className="site-menu" aria-label="Main">
+            {menu.map(item => item.groups
+              ? <Dropdown key={item.to} item={item} open={dropdown === item.to} onToggle={toggle(item.to)} />
+              : <NavLink key={item.to} translate="no" className="nav-item notranslate" to={item.to} end={item.to === '/'}>{item.label}</NavLink>)}
+            <NavLink translate="no" className="nav-item nav-search notranslate" to="/search">
+              Search
+              <Search size=".95rem" aria-hidden="true" />
+            </NavLink>
+          </nav>
+          <div className="header-tools">
+            {menuLinks.map(({ to, label }) => <Link key={to} translate="no" className="menu-link notranslate" to={to}>{label}</Link>)}
+            <Language />
+            <Accessibility open={dropdown === 'accessibility'} onToggle={toggle('accessibility')} />
+          </div>
         </div>
         <div className="header-info">
           <Weather />

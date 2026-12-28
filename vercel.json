@@ -8,6 +8,7 @@
     { "source": "/about", "destination": "/index.html" },
     { "source": "/bohol", "destination": "/index.html" },
     { "source": "/bohol/:page(history|culture|municipalities|map|hotlines|holidays|forex|weather)", "destination": "/index.html" },
+    { "source": "/bohol/municipalities/:slug", "destination": "/index.html" },
     { "source": "/news", "destination": "/index.html" },
     { "source": "/news/:slug", "destination": "/index.html" },
     { "source": "/services", "destination": "/index.html" },

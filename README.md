@@ -81,6 +81,9 @@ To run both, start the backend with `npm run dev` in its folder, then start the 
 ├── src/
 │   ├── components/       Shared interface components
 │   ├── data/bohol.js     Bohol menu, facts, hotlines and holidays (update holidays every year)
+│   ├── data/province.js  Census, land area and income figures on the About and town pages
+│   ├── data/townProfiles.json    Older censuses, barangays and neighbors of each town
+│   ├── data/townBoundaries.json  Town borders on the maps (geoBoundaries, CC BY 3.0 IGO)
 │   ├── data/errors.js    Error page messages
 │   ├── data/services.js  Entries in the Services menu and page
 │   ├── data/travel.js    Entries in the Travel menu and page

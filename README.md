@@ -111,7 +111,7 @@ An article is public once its `published_at` time has passed. Leave it empty to 
 │   ├── pages/            One component per page
 │   ├── App.jsx           Page routes
 │   ├── index.css         Global styles
-│   └── site.js           Site name, tagline, contact email, menu, and header button
+│   └── site.js           Site name, contact details, menu, and footer links
 └── server.js             Local and production server
 ```
 

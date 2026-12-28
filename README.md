@@ -111,7 +111,7 @@ An article is public once its `published_at` time has passed. Leave it empty to 
 │   ├── pages/            One component per page
 │   ├── App.jsx           Page routes
 │   ├── index.css         Global styles
-│   └── site.js           Site name, tagline, contact email, menu, and header button
+│   └── site.js           Site name, contact details, menu, and footer links
 └── server.js             Local and production server
 ```
 
@@ -129,6 +129,10 @@ The repository is already configured for [Vercel](https://vercel.com):
 2. Set `DATABASE_URL`, using your provider's pooled connection string if it has one, and `DATABASE_SSL_CA` if needed.
 3. Apply the migrations to the production database with `npm run db:migrate`. Vercel does not run them for you.
 4. Deploy.
+
+### Subdomains
+
+To connect an address such as `getafe.betterbohol.org`, follow the [subdomain setup guide](docs/subdomains.md).
 
 ## Security
 

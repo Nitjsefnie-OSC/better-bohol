@@ -31,6 +31,7 @@ See [ROADMAP.md](ROADMAP.md) for the full rationale, vision, mission, objectives
 | --- | --- |
 | [React](https://react.dev) and [React Router](https://reactrouter.com) | User interface and page routing |
 | [Lucide](https://lucide.dev) | Icons |
+| [Fontsource](https://fontsource.org) | Fonts: Inter for text, Plus Jakarta Sans for headings |
 | [Vite](https://vite.dev) | Development server and build |
 | [Express](https://expressjs.com) | Backend API |
 | [PostgreSQL](https://www.postgresql.org) | Database |

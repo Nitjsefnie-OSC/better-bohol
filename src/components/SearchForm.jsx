@@ -1,5 +1,6 @@
 import { ArrowRight, Search } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { resultsPage } from '../search.js'
 
 // Opens the search page with what was typed.
 export default function SearchForm({ defaultValue = '' }) {
@@ -8,7 +9,7 @@ export default function SearchForm({ defaultValue = '' }) {
   function submit(event) {
     event.preventDefault()
     const words = event.currentTarget.elements.q.value.trim()
-    if (words) navigate(`/search?q=${encodeURIComponent(words)}`)
+    if (words) navigate(resultsPage(words))
   }
 
   return (

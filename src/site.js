@@ -30,7 +30,7 @@ export const menu = [
   { to: '/news', label: 'News' },
 ]
 
-export const headerButton = { to: '/login', label: 'Login' }
+export const loginLabel = 'Login' // The button opens the login window.
 
 export const repository = 'https://github.com/betterbohol/better-bohol'
 export const reportProblem = `${repository}/issues/new/choose`
@@ -40,14 +40,24 @@ export const footerLinks = [
   {
     title: 'Explore Bohol',
     links: [
-      ...menu.map(({ to, label }) => ({ to, label })),
+      { to: '/', label: 'Home' },
+      { to: '/services', label: 'Services' },
+      { to: '/transparency', label: 'Transparency' },
       { to: '/about', label: 'About us' },
-      { to: '/contact', label: 'Contact' },
       { to: '/sitemap', label: 'Sitemap' },
-      { url: repository, label: 'Source code' },
       { url: `${repository}#contributing`, label: 'Contribute' },
-      { url: reportProblem, label: 'Report a problem' },
       { url: 'https://github.com/sponsors/renjiexpongcol', label: 'Support the project' },
+    ],
+  },
+  {
+    title: 'Bohol',
+    links: [
+      { to: '/bohol', label: 'About Bohol' },
+      { to: '/travel', label: 'Travel' },
+      { to: '/news', label: 'News' },
+      { to: '/contact', label: 'Contact' },
+      { url: repository, label: 'Source code' },
+      { url: reportProblem, label: 'Report a problem' },
     ],
   },
   {
@@ -96,10 +106,11 @@ export const sitemap = [
   { title: 'Legal', links: legalLinks },
 ]
 
-// An icon appears in the footer once its url is filled in.
+// Shown in the footer. An icon without a url is faded and cannot be clicked. Remove its line to hide it.
 export const socialLinks = [
   { icon: 'facebook', label: 'Facebook', url: '' },
   { icon: 'instagram', label: 'Instagram', url: '' },
+  { icon: 'tiktok', label: 'TikTok', url: '' },
   { icon: 'youtube', label: 'YouTube', url: '' },
   { icon: 'x', label: 'X', url: '' },
   { icon: 'github', label: 'GitHub', url: repository },

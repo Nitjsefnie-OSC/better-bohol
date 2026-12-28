@@ -1,21 +1,14 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import PageTitle from '../components/PageTitle.jsx'
 import SearchForm from '../components/SearchForm.jsx'
-import { sitemap } from '../site.js'
+import { search } from '../search.js'
 import { useApi } from '../useApi.js'
 
-const siteItems = sitemap.flatMap(group => group.links.map(link => ({ ...link, type: group.title })))
-
-// Searches in the browser, so what people type is not sent to a search service.
 export default function SearchResults() {
   const [params] = useSearchParams()
   const query = (params.get('q') ?? '').trim()
   const { data, loading } = useApi('/api/news')
-
-  const newsItems = (data?.items ?? []).map(item => ({ to: `/news/${item.slug}`, label: item.title, text: item.summary, type: 'News' }))
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-  const results = words.length === 0 ? [] : [...siteItems, ...newsItems]
-    .filter(item => words.every(word => `${item.label} ${item.text ?? ''} ${item.more ?? ''} ${item.type}`.toLowerCase().includes(word)))
+  const results = search(query, data)
 
   return (
     <>

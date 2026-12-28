@@ -1,19 +1,21 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import logo from '../assets/logo-light.webp'
+import logo from '../assets/bohol-logo.webp'
 import { footerLinks, legalLinks, site, socialLinks } from '../site.js'
+import FooterArt from './FooterArt.jsx'
 import SocialIcon from './SocialIcon.jsx'
+import Wave from './Wave.jsx'
 
 export default function Footer() {
-  const socials = socialLinks.filter(link => link.url)
-
   return (
     <footer className="site-footer">
+      <Wave shape="footer" className="footer-wave" />
+      <FooterArt />
       <div className="container">
         <div className="footer-columns">
           <div className="footer-about">
             <Link className="footer-brand" to="/">
-              <img src={logo} alt={site.name} width="600" height="100" />
+              <img src={logo} alt={site.name} width="960" height="274" />
             </Link>
             <p>{site.about}</p>
             <ul className="footer-contact">
@@ -22,11 +24,17 @@ export default function Footer() {
               {site.email && <li><Mail size="1rem" aria-hidden="true" /><a href={`mailto:${site.email}`}>{site.email}</a></li>}
             </ul>
 
-            {socials.length > 0 && (
+            {socialLinks.length > 0 && (
               <>
                 <h2 className="footer-label">Follow {site.name}</h2>
                 <ul className="socials">
-                  {socials.map(link => <li key={link.icon}><a href={link.url} aria-label={link.label}><SocialIcon name={link.icon} /></a></li>)}
+                  {socialLinks.map(({ icon, label, url }) => (
+                    <li key={icon}>
+                      {url
+                        ? <a href={url} aria-label={label} title={label}><SocialIcon name={icon} /></a>
+                        : <span role="img" aria-label={`${label}, coming soon`} title={`${label}, coming soon`}><SocialIcon name={icon} /></span>}
+                    </li>
+                  ))}
                 </ul>
               </>
             )}

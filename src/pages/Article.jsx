@@ -1,13 +1,14 @@
 import { Link, useParams } from 'react-router-dom'
+import ErrorPage from '../components/ErrorPage.jsx'
 import PageTitle from '../components/PageTitle.jsx'
 import { formatDate } from '../formatDate.js'
 import { useApi } from '../useApi.js'
 
 export default function Article() {
   const { slug } = useParams()
-  const { data, error, loading } = useApi(`/api/news/${encodeURIComponent(slug)}`)
+  const { data, code, loading } = useApi(`/api/news/${encodeURIComponent(slug)}`)
   if (loading) return <p role="status">Loading article…</p>
-  if (error) return <><PageTitle intro={error}>Article unavailable</PageTitle><Link to="/news">All news</Link></>
+  if (code) return <ErrorPage code={code} />
   const { item } = data
   return (
     <article>

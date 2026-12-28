@@ -77,7 +77,7 @@ To run both, start the backend with `npm run dev` in its folder, then start the 
 
 ```text
 ├── docs/                 Guides
-├── public/               Icons
+├── public/               Icons and robots.txt (rules for search engines)
 ├── src/
 │   ├── components/       Shared interface components
 │   ├── data/errors.js    Error page messages

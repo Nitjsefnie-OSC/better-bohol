@@ -1,0 +1,21 @@
+# Better Bohol welcomes search engines and link previews.
+# Crawlers obey only the group that names them, so all of them share one set of rules.
+
+# Search engines
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Googlebot-News
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: Slurp
+User-agent: YandexBot
+User-agent: Baiduspider
+# Link previews
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: LinkedInBot
+# Every other crawler
+User-agent: *
+Allow: /
+Disallow: /admin

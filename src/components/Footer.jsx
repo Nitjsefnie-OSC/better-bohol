@@ -1,7 +1,7 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import logo from '../assets/logo-light.webp'
-import { footerLinks, site, socialLinks } from '../site.js'
+import { footerLinks, legalLinks, site, socialLinks } from '../site.js'
 import SocialIcon from './SocialIcon.jsx'
 
 export default function Footer() {
@@ -57,6 +57,15 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
+          <nav aria-label="Legal">
+            <ul>
+              {legalLinks.map(link => (
+                <li key={link.label}>
+                  {link.to ? <Link to={link.to}>{link.label}</Link> : <a href={link.url}>{link.label}</a>}
+                </li>
+              ))}
+            </ul>
+          </nav>
           <span>© {new Date().getFullYear()} {site.name}</span>
           <span>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></span>
         </div>

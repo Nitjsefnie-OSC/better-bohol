@@ -22,12 +22,14 @@ export const menu = [
       ...services.map(service => ({ to: `/services#${service.id}`, label: service.name })),
     ],
   },
+  { to: '/travel', label: 'Travel' },
+  { to: '/transparency', label: 'Transparency' },
   { to: '/news', label: 'News' },
 ]
 
 export const headerButton = { to: '/login', label: 'Login' }
 
-const repository = 'https://github.com/betterbohol/better-bohol'
+export const repository = 'https://github.com/betterbohol/better-bohol'
 
 // Use "to" for pages on this site and "url" for other websites.
 export const footerLinks = [
@@ -65,6 +67,14 @@ export const footerLinks = [
       { url: 'https://sb.judiciary.gov.ph', label: 'Sandiganbayan' },
     ],
   },
+]
+
+// Shown at the bottom of the footer.
+export const legalLinks = [
+  { to: '/terms', label: 'Terms of Use' },
+  { to: '/privacy', label: 'Privacy Policy' },
+  { to: '/cookies', label: 'Cookie Policy' },
+  { url: '/robots.txt', label: 'Robots.txt' }, // a file in public/, not a page
 ]
 
 // An icon appears in the footer once its url is filled in.

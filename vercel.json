@@ -8,7 +8,12 @@
     { "source": "/news", "destination": "/index.html" },
     { "source": "/news/:slug", "destination": "/index.html" },
     { "source": "/services", "destination": "/index.html" },
+    { "source": "/travel", "destination": "/index.html" },
+    { "source": "/transparency", "destination": "/index.html" },
     { "source": "/contact", "destination": "/index.html" },
+    { "source": "/terms", "destination": "/index.html" },
+    { "source": "/privacy", "destination": "/index.html" },
+    { "source": "/cookies", "destination": "/index.html" },
     { "source": "/login", "destination": "/index.html" }
   ],
   "headers": [

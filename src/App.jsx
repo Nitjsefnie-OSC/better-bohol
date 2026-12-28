@@ -4,10 +4,15 @@ import ErrorPage from './components/ErrorPage.jsx'
 import Layout from './components/Layout.jsx'
 import Article from './pages/Article.jsx'
 import Contact from './pages/Contact.jsx'
+import Cookies from './pages/Cookies.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import News from './pages/News.jsx'
+import Privacy from './pages/Privacy.jsx'
 import Services from './pages/Services.jsx'
+import Terms from './pages/Terms.jsx'
+import Transparency from './pages/Transparency.jsx'
+import Travel from './pages/Travel.jsx'
 
 // The admin prototype has demo accounts only, so a production build leaves it out
 // unless VITE_ADMIN_PROTOTYPE=true is set.
@@ -24,7 +29,12 @@ export default function App() {
         <Route path="news" element={<News />} />
         <Route path="news/:slug" element={<Article />} />
         <Route path="services" element={<Services />} />
+        <Route path="travel" element={<Travel />} />
+        <Route path="transparency" element={<Transparency />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="terms" element={<Terms />} />
+        <Route path="privacy" element={<Privacy />} />
+        <Route path="cookies" element={<Cookies />} />
         <Route path="login" element={<Login />} />
         <Route path="*" element={<ErrorPage code={404} />} />
       </Route>

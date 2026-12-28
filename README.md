@@ -82,7 +82,7 @@ To run both, start the backend with `npm run dev` in its folder, then start the 
 │   ├── components/       Shared interface components
 │   ├── data/bohol.js     Bohol menu, facts, hotlines and holidays (update holidays every year)
 │   ├── data/province.js  Census, land area and income figures on the About and town pages
-│   ├── data/townProfiles.json    Older censuses, barangays and neighbors of each town
+│   ├── data/townProfiles.json    Older censuses, households, ages, barangays and neighbors of each town
 │   ├── data/townBoundaries.json  Town borders on the maps (geoBoundaries, CC BY 3.0 IGO)
 │   ├── data/errors.js    Error page messages
 │   ├── data/services.js  Entries in the Services menu and page
@@ -120,6 +120,8 @@ The repository is already configured for [Vercel](https://vercel.com):
 1. Deploy the [backend](https://github.com/betterbohol/better-bohol-backend#deployment) first, as its own Vercel project at `api.betterbohol.org`.
 2. Import this repository into your Vercel account.
 3. Deploy. The site needs no environment variables.
+
+The footer shows the commit the site was built from, using Vercel's `VERCEL_GIT_COMMIT_SHA`. If it shows `dev` on the live site, turn on "Automatically expose System Environment Variables" in the Vercel project's settings.
 
 To use another address for the API, change it in `vercel.json`.
 

@@ -12,8 +12,9 @@ const chosen = { color: '#071a33', weight: 3, fillColor: '#ffc400', fillOpacity:
 const still = () => document.documentElement.hasAttribute('data-still') || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // "focus" is { name } of the town to show. A new object moves the map there again.
+// "small" leaves out the buttons that a small map does not need.
 // Import this file with lazy(), so the map loads only on the pages that use it.
-export default function TownMap({ focus, onChoose, borders = true, markers = true, streets = false }) {
+export default function TownMap({ focus, onChoose, borders = true, markers = true, streets = false, small = false }) {
   const box = useRef(null)
   const frame = useRef(null)
   const map = useRef(null)
@@ -71,21 +72,21 @@ export default function TownMap({ focus, onChoose, borders = true, markers = tru
     if (!focus) return
     const town = layers.current.areas.getLayers().find(layer => layer.feature.properties.name === focus.name)
     map.current.invalidateSize()
-    map.current.flyToBounds(town.getBounds(), { padding: [40, 40], maxZoom: 12, animate: !still(), duration: .8 })
-  }, [focus])
+    map.current.flyToBounds(town.getBounds(), { padding: small ? [16, 16] : [40, 40], maxZoom: 12, animate: !still(), duration: .8 })
+  }, [focus, small])
 
   const reset = () => map.current.flyToBounds(layers.current.areas.getBounds(), { animate: !still(), duration: .8 })
   const fullScreen = () => document.fullscreenElement ? document.exitFullscreen() : frame.current.requestFullscreen()
 
   return (
-    <div ref={frame} className="town-map notranslate" translate="no">
+    <div ref={frame} className={small ? 'town-map small notranslate' : 'town-map notranslate'} translate="no">
       <div ref={box} className="town-map-box" role="region" aria-label="Map of the cities and towns of Bohol" />
       <div className="map-buttons">
         <button type="button" aria-label="Zoom in" onClick={() => map.current.zoomIn(1)}><Plus size="1.1rem" aria-hidden="true" /></button>
         <button type="button" aria-label="Zoom out" onClick={() => map.current.zoomOut(1)}><Minus size="1.1rem" aria-hidden="true" /></button>
-        <button type="button" aria-label="Show all of Bohol" onClick={reset}><RotateCcw size="1rem" aria-hidden="true" /></button>
+        {!small && <button type="button" aria-label="Show all of Bohol" onClick={reset}><RotateCcw size="1rem" aria-hidden="true" /></button>}
         {/* iPhones cannot show a part of a page in full screen. */}
-        {document.fullscreenEnabled && <button type="button" aria-label="Full screen" onClick={fullScreen}><Maximize size="1rem" aria-hidden="true" /></button>}
+        {!small && document.fullscreenEnabled && <button type="button" aria-label="Full screen" onClick={fullScreen}><Maximize size="1rem" aria-hidden="true" /></button>}
       </div>
     </div>
   )

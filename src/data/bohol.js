@@ -28,7 +28,6 @@ export const boholGroups = [
     ],
   },
 ]
-export const boholPages = boholGroups.flatMap(group => group.items)
 
 export const history = [
   { year: '1565', title: 'The blood compact', text: 'Datu Sikatuna and the Spanish explorer Miguel López de Legazpi seal a treaty of friendship, known as the Sandugo.' },

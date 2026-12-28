@@ -162,7 +162,7 @@ time { color: var(--muted); font-size: .9rem; }
 }
 
 /* The home page's hero fills the width of the screen, so its other sections have their own .container. */
-main:has(> .hero) { width: 100%; padding-top: 0; }
+main:has(> :is(.hero, .page-band)) { width: 100%; padding-top: 0; }
 .hero { position: relative; display: flex; align-items: center; min-height: clamp(28.75rem, 58vh, 38.75rem); background: #102d50; color: #e5efed; }
 .hero::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #071a33f5 0%, #071a33d6 40%, #071a3380 76%, #071a332e 100%); }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
@@ -235,13 +235,34 @@ iframe.map { padding: 0; }
 .weather-card p { margin: 0; }
 .weather-card span, .weather-card strong { display: block; }
 .weather-card strong { color: var(--brand-dark); font-size: 2.2rem; line-height: 1.2; }
-.sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem; margin-top: 1.5rem; }
-.sitemap h2 { margin: 0 0 .75rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); color: var(--brand-dark); font-size: 1.15rem; }
-.sitemap ul { margin: 0; padding: 0; list-style: none; }
-.sitemap a { display: inline-block; padding-block: .35rem; overflow-wrap: anywhere; }
 
-.sitemap .wide { grid-column: 1 / -1; }
-.sitemap .wide ul { columns: 12rem; }
+/* The Sitemap page. The search is in the upper right corner, and fills the width of a phone. */
+.sitemap-search { position: relative; display: flex; justify-content: end; margin-top: 1.25rem; }
+.sitemap-search label { flex: 0 1 26rem; display: flex; align-items: center; gap: .6rem; min-width: 0; padding-left: .85rem; border: 1px solid #8ca2b7; border-radius: .4rem; background: #fff; color: var(--muted); }
+.sitemap-search label:has(:focus-visible) { outline: 3px solid #d97706; outline-offset: 2px; }
+.sitemap-search svg { flex: none; }
+.sitemap-search input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 .75rem 0 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; text-overflow: ellipsis; }
+.sitemap-sections > section:first-child { padding-top: .75rem; }
+.sitemap-sections > section { padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
+.sitemap-sections > section:not([hidden]):last-child { border: 0; }
+.sitemap-sections h2 { margin: 0 0 1rem; color: var(--brand-dark); font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
+.sitemap-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; }
+.sitemap-groups .sitemap-links { grid-template-columns: minmax(0, 1fr); }
+.sitemap-sections h3 { margin: 0 0 .6rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+.sitemap-links, .sitemap-names { margin: 0; padding: 0; list-style: none; }
+.sitemap-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .35rem 1rem; }
+.sitemap-links a { display: flex; align-items: start; gap: .75rem; height: 100%; margin-inline: -.6rem; padding: .6rem; border-radius: .4rem; color: var(--text); text-decoration: none; }
+.sitemap-links a:hover { background: #f1f6ff; }
+.sitemap-links a:hover strong { text-decoration: underline; }
+.sitemap-links a > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.sitemap-links :is(strong, small) { display: block; line-height: 1.4; }
+.sitemap-links strong { color: var(--brand-dark); font-size: .95rem; }
+.sitemap-links small { margin-top: .15rem; color: var(--muted); font-size: .85rem; }
+.sitemap-names { columns: 2 8rem; column-gap: 1rem; }
+.sitemap-names li { break-inside: avoid; }
+.sitemap-names a { display: inline-flex; align-items: center; min-height: 2.4rem; text-decoration: none; }
+.sitemap-names a:hover { text-decoration: underline; }
+@media (max-width: 45rem) { .sitemap-search label { flex: 1; } }
 
 /* The town map. The zoom undoes the larger text setting, which would move the map away from the mouse. */
 .town-map { position: relative; margin: 0; background: #cfe5f2; }
@@ -299,37 +320,68 @@ iframe.map { padding: 0; }
 }
 
 /* The page of one town */
-.town-back { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+.page-band { padding-block: 1.25rem 1.75rem; border-bottom: 1px solid var(--line); background: var(--surface); }
+.page-band h1 { margin-bottom: .25rem; color: var(--brand-dark); overflow-wrap: anywhere; }
+.page-band p { margin: 0; color: var(--muted); }
+.town-back { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; font-size: .9rem; font-weight: 600; text-decoration: none; }
 .town-back:hover { text-decoration: underline; }
-.town-layout { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; align-items: start; gap: 3rem; margin-top: 2rem; }
-.town-summary { grid-column: 2; border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
-.town-summary h2 { margin: 0; padding: .75rem 1rem; border-bottom: 1px solid var(--line); background: var(--surface); font-size: 1.05rem; }
-.town-summary dl { margin: 0; padding: .25rem 1rem; }
-.town-summary dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-block: .6rem; }
+.town-layout { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; align-items: start; gap: 2.5rem; padding-block: 2rem 3.5rem; }
+.town-summary { grid-column: 2; border: 1px solid #aab8c5; border-radius: .5rem; background: var(--surface); box-shadow: 0 5px 18px rgb(17 43 87 / .06); overflow: hidden; }
+.town-summary > h2 { margin: 0; padding: .7rem 1rem; border-bottom: 1px solid #aab8c5; background: #eaf0f8; font-size: 1rem; text-align: center; }
+.town-summary dl { margin: 0; padding: .3rem 1rem; }
+.town-summary dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: .75rem; padding-block: .6rem; }
 .town-summary dl div + div { border-top: 1px solid var(--line); }
-.town-summary dt { color: var(--muted); }
-.town-summary dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-.town-summary .town-map { height: 18rem; }
-.town-streets { padding: 0 1rem; }
+.town-summary dt { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.town-summary dd { margin: 0; font-size: .92rem; font-weight: 600; overflow-wrap: anywhere; }
+.town-summary dd a { display: inline-flex; align-items: center; gap: .3rem; text-decoration: none; }
+.town-summary dd a:hover { text-decoration: underline; }
+.town-summary section { padding: .75rem 1rem 1rem; }
+.town-summary h3 { display: flex; align-items: center; gap: .4rem; margin: 0 0 .6rem; font-size: .92rem; }
+.town-summary section p { margin: .4rem 0 0; color: var(--muted); font-size: .82rem; }
+.town-summary .town-map { height: 13rem; border-radius: .4rem; overflow: hidden; }
+.town-map.small .map-buttons { top: .5rem; left: .5rem; gap: 0; }
+.town-map.small .map-buttons button { width: 2.25rem; height: 2.25rem; }
+.town-map-link { display: flex; align-items: center; justify-content: center; gap: .3rem; min-height: 2.25rem; font-size: .88rem; font-weight: 700; text-decoration: none; }
+.town-map-link:hover { text-decoration: underline; }
+.town-sources { border-top: 1px solid #aab8c5; }
+.town-sources ul { display: grid; gap: .5rem; margin: 0; padding-left: 1rem; font-size: .82rem; }
 .town-sections { grid-column: 1; grid-row: 1; }
-.town-sections h2 { margin: 0 0 .75rem; font-size: 1.5rem; }
-.town-sections section + section { margin-top: 2.5rem; }
-.town-sections .table-scroll { max-height: 32rem; margin: 0; overflow-y: auto; border: 1px solid var(--line); }
-.town-table { font-variant-numeric: tabular-nums; }
-.town-table thead th { position: sticky; top: 0; }
-.town-table :is(th, td):not(:first-child) { text-align: right; }
-.town-table :is(th, td) { padding: .55rem .9rem; }
+.town-sections h2 { margin: 0 0 1.1rem; padding-bottom: .4rem; border-bottom: 1px solid #8b99a8; color: var(--brand-dark); font-size: 1.75rem; }
+.town-sections h3 { margin: 0 0 .6rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line); color: var(--brand-dark); font-size: 1.35rem; }
+.town-sections h4 { margin: 1.5rem 0 .5rem; color: var(--brand-dark); font-size: 1.08rem; }
+.town-sections p { max-width: 43rem; line-height: 1.75; }
+.town-sections section + section { margin-top: 1.75rem; }
+.town-sections .table-scroll { margin: .9rem 0 1.25rem; border: 1px solid #cbd5e1; }
+.town-sections .barangay-scroll { max-height: 34rem; overflow-y: auto; }
+.town-table { font-size: .87rem; font-variant-numeric: tabular-nums; }
+.town-table caption { padding: .6rem .75rem; background: #f1f5f9; color: var(--muted); font-size: .8rem; text-align: left; }
+.town-table :is(th, td) { padding: .55rem .75rem; }
+.town-table thead th { font-size: .78rem; font-weight: 700; }
+.town-table tbody th { color: var(--text); font-weight: 700; }
+.town-table tbody tr:last-child > * { border-bottom: 0; }
+.barangay-scroll thead th { position: sticky; top: 0; }
+.town-sections details { margin-top: .9rem; border: 1px solid #cbd5e1; }
+.town-sections summary { padding: .7rem .85rem; color: var(--brand); font-size: .9rem; font-weight: 600; cursor: pointer; }
+.town-sections summary:hover { text-decoration: underline; }
+.town-sections details .table-scroll { margin: 0; border-width: 1px 0 0; }
 .town-neighbors { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
-.town-neighbors a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 2rem; font-weight: 600; text-decoration: none; }
-.town-neighbors a:hover { background: #f1f6ff; }
-.town-sources { color: var(--muted); font-size: .9rem; }
-.town-sources h2 { font-size: 1.1rem; }
-.town-sources ul { padding-left: 1.25rem; }
+.town-neighbors a { display: flex; align-items: center; min-height: 2.5rem; padding: 0 .85rem; border: 1px solid #cbd5e1; border-radius: .25rem; background: #f8fafc; font-size: .9rem; }
+.town-neighbors a:hover { background: #eaf0f8; }
+.town-related { padding-block: 2.5rem 3.5rem; border-top: 1px solid var(--line); background: var(--surface); }
+.town-related h2 { margin: 0 0 .25rem; color: var(--brand-dark); font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+.town-related-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .5rem 1.5rem; margin-bottom: 1.25rem; }
+.town-related-head p { margin: 0; color: var(--muted); }
+.town-related-head .eyebrow { margin-bottom: .5rem; color: var(--brand); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.town-related-head > a { display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; font-size: .9rem; font-weight: 700; text-decoration: none; }
+.town-related-head > a:hover { text-decoration: underline; }
+.town-related .cards li { background: #fff; }
+.town-related .cards p { margin: 0; }
+.town-related .cards h3 svg { color: var(--brand); vertical-align: -.15em; }
+main:has(> .town-related) { padding-bottom: 0; }
 @media (max-width: 62rem) {
-  .town-layout { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-top: 1.25rem; }
+  .town-layout { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding-top: 1.5rem; }
   .town-summary, .town-sections { grid-column: 1; grid-row: auto; }
 }
-@media (max-width: 30rem) { .town-table :is(th, td) { padding: .5rem .6rem; font-size: .9rem; } }
 
 /* The About page */
 .hero.about-hero { min-height: 22rem; align-items: end; }
@@ -494,6 +546,8 @@ iframe.map { padding: 0; }
 .footer-bottom nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem 1.1rem; }
 .footer-bottom nav a { padding-block: .25rem; }
 .footer-bottom p { margin: .35rem 0 0; font-size: .78rem; }
+.footer-version span { font-family: ui-monospace, Consolas, monospace; }
+.footer-version a { display: inline-block; padding-block: .25rem; }
 
 @media (max-width: 70rem) {
   .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }

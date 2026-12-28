@@ -4,7 +4,7 @@ import SearchForm from '../components/SearchForm.jsx'
 import { sitemap } from '../site.js'
 import { useApi } from '../useApi.js'
 
-const siteItems = sitemap.flatMap(group => group.links.map(link => ({ ...link, type: group.title })))
+const siteItems = sitemap.flatMap(section => section.groups.flatMap(group => group.links.map(link => ({ ...link, type: section.title }))))
 
 // Searches in the browser, so what people type is not sent to a search service.
 export default function SearchResults() {

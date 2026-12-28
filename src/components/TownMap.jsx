@@ -1,5 +1,5 @@
 import L from 'leaflet'
-import 'leaflet/dist/leaflet.css'
+import '../leaflet.css'
 import { Maximize, Minus, Plus, RotateCcw } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 // geoBoundaries, from NAMRIA, PSA and OCHA Philippines, CC BY 3.0 IGO. Simplified, so borders are approximate.

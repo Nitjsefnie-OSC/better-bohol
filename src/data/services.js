@@ -1,4 +1,4 @@
-import { BookOpen, Building2, CalendarDays, ClipboardCheck, FileText, Fingerprint, HardHat, HeartHandshake, HeartPulse, House, IdCard, Landmark, Leaf, MessageSquare, Receipt, ScrollText, ShieldAlert, Siren, Store, Tractor } from 'lucide-react'
+import { BookOpen, Building2, CalendarDays, ClipboardCheck, FileText, Fingerprint, HardHat, HeartHandshake, HeartPulse, House, IdCard, Landmark, Leaf, MessageSquare, ScrollText, ShieldAlert, Siren, Store, Tractor, Wallet } from 'lucide-react'
 
 const charter = 'https://phrmdo.bohol.gov.ph/wp-content/uploads/2026/04/PHRMDO-CITIZEN-CHARTER-2026.pdf'
 
@@ -20,7 +20,7 @@ export const serviceGroups = [
     title: 'Business & payments',
     items: [
       { id: 'business', icon: Store, label: 'Business & trade', text: 'Register a business name.', more: 'Sole proprietors register their business name with the DTI. Corporations and partnerships register with the SEC.', url: 'https://bnrs.dti.gov.ph', source: 'DTI business name registration' },
-      { id: 'taxes', icon: Receipt, label: 'Taxes & payments', text: 'National and local taxes.', more: 'National taxes go to the BIR. Local taxes and fees are paid to the treasurer of your city or town.', url: 'https://www.bir.gov.ph', source: 'BIR' },
+      { id: 'taxes', icon: Wallet, label: 'Taxes & payments', text: 'National and local taxes.', more: 'National taxes go to the BIR. Local taxes and fees are paid to the treasurer of your city or town.', url: 'https://www.bir.gov.ph', source: 'BIR' },
       { id: 'property', icon: Landmark, label: 'Real property services', text: 'Land titles, assessment and property tax.', more: 'The assessor values the property and the treasurer collects the tax. Land titles are kept by the Registry of Deeds.', url: 'https://lra.gov.ph', source: 'Land Registration Authority' },
       { id: 'permits', icon: ClipboardCheck, label: 'Permits & licensing', text: 'Business permits and driver’s licenses.', more: 'Get a business permit, also called a mayor’s permit, at your city or town hall. Driver’s licenses are handled by the LTO.', url: 'https://ltoportal.ph', source: 'LTO Portal' },
       { id: 'construction', icon: HardHat, label: 'Building & construction', text: 'Building and occupancy permits.', more: 'Apply at the Office of the Building Official of your city or town before you start to build.' },
@@ -87,4 +87,41 @@ export const serviceGroups = [
       },
     ],
   },
+]
+
+// The "Common services" on the home page. Each id is a service above, which gives the icon and the link.
+// The two featured ones are large cards with their own buttons.
+export const featuredServices = [
+  {
+    id: 'certificates',
+    label: 'Certificates & IDs',
+    text: 'Get a copy of a civil record, or register for an ID.',
+    place: 'Civil registrar, or PhilSys for National ID',
+    links: [
+      { id: 'certificates', label: 'Birth certificate' },
+      { id: 'certificates', label: 'Marriage certificate' },
+      { id: 'national-id', label: 'National ID' },
+    ],
+  },
+  {
+    id: 'permits',
+    iconFrom: 'business',
+    label: 'Business permit',
+    text: 'Open a business, or renew your permit each year.',
+    place: 'City or town hall, or DTI for the name',
+    links: [
+      { id: 'permits', label: 'New permit' },
+      { id: 'permits', label: 'Renew a permit' },
+      { id: 'business', label: 'Register a name' },
+    ],
+  },
+]
+
+export const commonServices = [
+  { id: 'health', label: 'Health services', text: 'Health centers and PhilHealth', place: 'Town health office' },
+  { id: 'social-welfare', label: 'Social welfare', text: 'Help for families in crisis', place: 'Social welfare office' },
+  { id: 'education', label: 'Education', text: 'Scholarships and skills training', place: 'Your school, CHED or TESDA' },
+  { id: 'barangay', label: 'Barangay services', text: 'Clearances and residency', place: 'Barangay hall' },
+  { id: 'taxes', label: 'Taxes & payments', text: 'National and local taxes', place: 'BIR or town treasurer' },
+  { id: 'property', label: 'Real property', text: 'Land titles and property tax', place: 'Assessor or Registry of Deeds' },
 ]

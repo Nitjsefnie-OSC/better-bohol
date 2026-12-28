@@ -1,0 +1,2 @@
+/* The map library's styles, in a layer below the site's own so that index.css can change them. */
+@import 'leaflet/dist/leaflet.css' layer(vendor);

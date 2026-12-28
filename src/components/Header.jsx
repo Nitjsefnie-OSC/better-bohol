@@ -1,16 +1,17 @@
-import { ArrowRight, ChevronDown, Menu, Search, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu, Search, UserRound, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import logo from '../assets/logo.webp'
-import { headerButton, menu, menuLinks, site } from '../site.js'
+import logo from '../assets/bohol-logo.webp'
+import { loginLabel, menu, site } from '../site.js'
 import Accessibility from './Accessibility.jsx'
+import AuthDialog from './AuthDialog.jsx'
 import Clock from './Clock.jsx'
 import { closeEvents } from './closeEvents.js'
 import Language from './Language.jsx'
 import Weather from './Weather.jsx'
 
 // Wide screens show the full menu bar and open dropdowns on hover. Matches the breakpoint in index.css.
-const wideScreen = window.matchMedia('(min-width: 79.01rem)')
+const wideScreen = window.matchMedia('(min-width: 64.01rem)')
 
 function Dropdown({ item, open, onToggle }) {
   const { pathname } = useLocation()
@@ -93,66 +94,58 @@ export default function Header() {
   const menuButton = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [dropdown, setDropdown] = useState(null)
-  const [scrolledDown, setScrolledDown] = useState(false)
 
   const toggle = name => open => setDropdown(current => open ? name : current === name ? null : current)
+  const [loginOpen, setLoginOpen] = useState(false)
   const close = () => { setMenuOpen(false); setDropdown(null) }
-  useEffect(close, [location])
+  const openLogin = () => { close(); setLoginOpen(true) }
+  useEffect(() => { close(); setLoginOpen(false) }, [location])
   useEffect(() => {
     const closeOutside = event => { if (!header.current.contains(event.target)) close() }
     document.addEventListener('pointerdown', closeOutside)
     return () => document.removeEventListener('pointerdown', closeOutside)
   }, [])
-  // Hides the header while reading down the page and shows it again on the way up.
-  useEffect(() => {
-    let last = window.scrollY
-    const update = () => {
-      const now = window.scrollY
-      if (now > 80 && Math.abs(now - last) < 8) return
-      setScrolledDown(now > 80 && now > last)
-      last = now
-    }
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [])
 
   return (
-    <header className={scrolledDown && !menuOpen && !dropdown ? 'site-header away' : 'site-header'} ref={header} onKeyDown={event => {
-      if (event.key !== 'Escape' || !menuOpen) return
-      close()
-      menuButton.current.focus()
-    }}>
-      <div className="container">
-        <Link className="brand" to="/">
-          <img src={logo} alt={site.name} width="1200" height="199" />
-        </Link>
-        <button ref={menuButton} type="button" translate="no" className="menu-button notranslate" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X size="1.1rem" aria-hidden="true" /> : <Menu size="1.1rem" aria-hidden="true" />}
-          Menu
-        </button>
-        {/* Small screens open all of this with the Menu button. Wide screens show it in the bar. */}
-        <div id="site-menu" className={menuOpen ? 'header-menu open' : 'header-menu'}>
-          <nav className="site-menu" aria-label="Main">
+    <>
+      <header className="site-header" ref={header} onKeyDown={event => {
+        if (event.key !== 'Escape' || !menuOpen) return
+        close()
+        menuButton.current.focus()
+      }}>
+        <div className="container">
+          <Link className="brand" to="/">
+            <img src={logo} alt={site.name} width="960" height="274" />
+          </Link>
+          <button ref={menuButton} type="button" className="menu-button" aria-label="Menu" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X size="1.35rem" aria-hidden="true" /> : <Menu size="1.35rem" aria-hidden="true" />}
+          </button>
+          <nav id="site-menu" className={menuOpen ? 'site-menu open' : 'site-menu'} aria-label="Main">
             {menu.map(item => item.groups
               ? <Dropdown key={item.to} item={item} open={dropdown === item.to} onToggle={toggle(item.to)} />
               : <NavLink key={item.to} translate="no" className="nav-item notranslate" to={item.to} end={item.to === '/'}>{item.label}</NavLink>)}
-            <NavLink translate="no" className="nav-item nav-search notranslate" to="/search">
-              Search
-              <Search size=".95rem" aria-hidden="true" />
-            </NavLink>
+            {/* Small screens show the button here instead of in the bar. */}
+            <NavLink translate="no" className="nav-item nav-search notranslate" to="/search">Search <Search size=".95rem" aria-hidden="true" /></NavLink>
+            <button type="button" translate="no" className="nav-item nav-button notranslate" aria-haspopup="dialog" onClick={openLogin}>
+              <span className="login-icon"><UserRound size="1rem" aria-hidden="true" /></span>
+              {loginLabel}
+            </button>
           </nav>
           <div className="header-tools">
-            {menuLinks.map(({ to, label }) => <Link key={to} translate="no" className="menu-link notranslate" to={to}>{label}</Link>)}
             <Language />
             <Accessibility open={dropdown === 'accessibility'} onToggle={toggle('accessibility')} />
           </div>
+          <div className="header-info">
+            <Weather />
+            <Clock />
+          </div>
+          <button type="button" translate="no" className="button login-button notranslate" aria-haspopup="dialog" onClick={openLogin}>
+            <span className="login-icon"><UserRound size="1rem" aria-hidden="true" /></span>
+            {loginLabel}
+          </button>
         </div>
-        <div className="header-info">
-          <Weather />
-          <Clock />
-        </div>
-        <Link translate="no" className="button notranslate" to={headerButton.to}>{headerButton.label}</Link>
-      </div>
-    </header>
+      </header>
+      <AuthDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
+    </>
   )
 }

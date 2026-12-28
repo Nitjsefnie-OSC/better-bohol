@@ -11,8 +11,7 @@ export default function Accessibility({ open, onToggle }) {
   return (
     <div className="accessibility" {...closeEvents(open, onToggle, button)}>
       <button ref={button} type="button" className="accessibility-button" aria-label="Accessibility" title="Accessibility" aria-expanded={open} aria-controls="accessibility-panel" onClick={() => onToggle(!open)}>
-        <span className="accessibility-icon" aria-hidden="true"><PersonStanding size="1.4rem" /></span>
-        <span className="accessibility-label notranslate" translate="no">Accessibility</span>
+        <span aria-hidden="true"><PersonStanding size="1.4rem" /></span>
       </button>
       <div id="accessibility-panel" className="accessibility-panel" role="group" aria-labelledby="accessibility-title" hidden={!open}>
         <h2 id="accessibility-title">Accessibility</h2>

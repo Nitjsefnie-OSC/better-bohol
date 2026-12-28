@@ -30,6 +30,7 @@ See [ROADMAP.md](ROADMAP.md) for the full rationale, vision, mission, objectives
 | Technology | Purpose |
 | --- | --- |
 | [React](https://react.dev) and [React Router](https://reactrouter.com) | User interface and page routing |
+| [Tailwind CSS](https://tailwindcss.com) | Styling, next to the global styles in `src/index.css` |
 | [Lucide](https://lucide.dev) | Icons |
 | [Fontsource](https://fontsource.org) | Fonts: Inter for text, Plus Jakarta Sans for headings |
 | [Vite](https://vite.dev) | Development server and build |
@@ -93,6 +94,7 @@ To run both, start the backend with `npm run dev` in its folder, then start the 
 │   ├── accessibility.js  Choices in the accessibility menu
 │   ├── translate.js      Languages and Google Translate
 │   ├── index.css         Global styles
+│   ├── tailwind.css      Tailwind CSS setup and color names
 │   ├── site.js           Site name, contact details, menu, and footer links
 │   └── useApi.js         Loads data from the API
 ├── vercel.json           Page addresses and the address of the API
@@ -106,6 +108,14 @@ To run both, start the backend with `npm run dev` in its folder, then start the 
 3. Add its address to `rewrites` in `vercel.json`. Without this, the page answers with a 404 error when opened directly.
 4. To show it in the main menu, add it to `menu` in `src/site.js`. Pages in the menu are also added to the sitemap.
 5. If it is not in the menu, add it to `sitemap` in `src/site.js`. The Sitemap page is made from that list. Leave out login, admin and other account pages.
+
+### Styling
+
+Use Tailwind classes for new work. They override `src/index.css`, which still styles the existing pages.
+
+- The site's colors and heading font have Tailwind names, such as `bg-brand`, `text-muted`, `border-line` and `font-heading`. They are set in `src/tailwind.css`.
+- Tailwind's reset is turned off, because it would change the existing pages. For a border, write the style too: `border border-solid border-line`.
+- `container`, `outline` and `collapse` are not Tailwind classes here, because `src/index.css` or the admin pages already use those names.
 
 ### Error pages
 

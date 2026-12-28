@@ -1,3 +1,4 @@
+import { Show, UserButton } from '@clerk/react'
 import { ArrowRight, ChevronDown, Menu, Search, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
@@ -94,6 +95,9 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [dropdown, setDropdown] = useState(null)
   const [scrolledDown, setScrolledDown] = useState(false)
+  // The login page carries its own call to action; the header button would
+  // only point at the page you are already on.
+  const onLoginPage = location.pathname === '/login'
 
   const toggle = name => open => setDropdown(current => open ? name : current === name ? null : current)
   const close = () => { setMenuOpen(false); setDropdown(null) }
@@ -140,6 +144,15 @@ export default function Header() {
               Search
               <Search size=".95rem" aria-hidden="true" />
             </NavLink>
+            {/* Small screens show the button here instead of in the bar. */}
+            {!onLoginPage && (
+              <Show when="signed-out">
+                <Link translate="no" className="nav-item nav-button notranslate" to={headerButton.to}>
+                  {headerButton.label}
+                  <ArrowRight size="1rem" aria-hidden="true" />
+                </Link>
+              </Show>
+            )}
           </nav>
           <div className="header-tools">
             {menuLinks.map(({ to, label }) => <Link key={to} translate="no" className="menu-link notranslate" to={to}>{label}</Link>)}
@@ -150,8 +163,16 @@ export default function Header() {
         <div className="header-info">
           <Weather />
           <Clock />
+          {/* The signed-in user's avatar replaces the Login button. */}
+          <Show when="signed-in">
+            <span className="header-account"><UserButton /></span>
+          </Show>
         </div>
-        <Link translate="no" className="button notranslate" to={headerButton.to}>{headerButton.label}</Link>
+        {!onLoginPage && (
+          <Show when="signed-out">
+            <Link translate="no" className="button notranslate" to={headerButton.to}>{headerButton.label}</Link>
+          </Show>
+        )}
       </div>
     </header>
   )

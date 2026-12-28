@@ -4,6 +4,15 @@ import ErrorPage from './components/ErrorPage.jsx'
 import Layout from './components/Layout.jsx'
 import About from './pages/About.jsx'
 import Article from './pages/Article.jsx'
+import AboutBohol from './pages/bohol/AboutBohol.jsx'
+import BoholMap from './pages/bohol/BoholMap.jsx'
+import Culture from './pages/bohol/Culture.jsx'
+import Forex from './pages/bohol/Forex.jsx'
+import History from './pages/bohol/History.jsx'
+import Holidays from './pages/bohol/Holidays.jsx'
+import Hotlines from './pages/bohol/Hotlines.jsx'
+import Municipalities from './pages/bohol/Municipalities.jsx'
+import WeatherPage from './pages/bohol/WeatherPage.jsx'
 import Contact from './pages/Contact.jsx'
 import Cookies from './pages/Cookies.jsx'
 import Home from './pages/Home.jsx'
@@ -30,6 +39,15 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
+        <Route path="bohol" element={<AboutBohol />} />
+        <Route path="bohol/history" element={<History />} />
+        <Route path="bohol/culture" element={<Culture />} />
+        <Route path="bohol/municipalities" element={<Municipalities />} />
+        <Route path="bohol/map" element={<BoholMap />} />
+        <Route path="bohol/hotlines" element={<Hotlines />} />
+        <Route path="bohol/holidays" element={<Holidays />} />
+        <Route path="bohol/forex" element={<Forex />} />
+        <Route path="bohol/weather" element={<WeatherPage />} />
         <Route path="news" element={<News />} />
         <Route path="news/:slug" element={<Article />} />
         <Route path="services" element={<Services />} />

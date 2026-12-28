@@ -1,3 +1,4 @@
+import { boholPages } from './data/bohol.js'
 import { services } from './data/services.js'
 
 // The site's name, text and menu live here so they are changed in one place.
@@ -11,10 +12,11 @@ export const site = {
   weatherPlace: 'Tagbilaran, Bohol', // the location is set in the backend, in server/weatherRoutes.js
 }
 
-// An item with children opens a dropdown, with a link to the item's own page at the end.
+// An item with children opens a dropdown. A simple one is a plain list. The other kind has
+// icons, and ends with a link to the item's own page.
 export const menu = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
+  { to: '/bohol', label: 'Bohol', simple: true, children: boholPages },
   {
     to: '/services',
     label: 'Services',
@@ -37,6 +39,7 @@ export const footerLinks = [
     title: 'Explore Bohol',
     links: [
       ...menu.map(({ to, label }) => ({ to, label })),
+      { to: '/about', label: 'About us' },
       { to: '/contact', label: 'Contact' },
       { to: '/sitemap', label: 'Sitemap' },
       { url: repository, label: 'Source code' },
@@ -80,8 +83,9 @@ export const legalLinks = [
 export const sitemap = [
   {
     title: 'Main pages',
-    links: [...menu.map(({ to, label }) => ({ to, label })), { to: '/contact', label: 'Contact' }, { to: '/sitemap', label: 'Sitemap' }],
+    links: [...menu.filter(item => !item.simple).map(({ to, label }) => ({ to, label })), { to: '/about', label: 'About us' }, { to: '/contact', label: 'Contact' }, { to: '/sitemap', label: 'Sitemap' }],
   },
+  { title: 'Bohol', links: boholPages },
   { title: 'Services', links: services.map(service => ({ to: `/services#${service.id}`, label: service.name })) },
   { title: 'Legal', links: legalLinks },
 ]

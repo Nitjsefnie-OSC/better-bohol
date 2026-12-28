@@ -80,6 +80,7 @@ To run both, start the backend with `npm run dev` in its folder, then start the 
 ├── public/               Icons and robots.txt (rules for search engines)
 ├── src/
 │   ├── components/       Shared interface components
+│   ├── data/bohol.js     Bohol menu, facts, hotlines and holidays (update holidays every year)
 │   ├── data/errors.js    Error page messages
 │   ├── data/services.js  Entries on the Services page
 │   ├── pages/            One component per page

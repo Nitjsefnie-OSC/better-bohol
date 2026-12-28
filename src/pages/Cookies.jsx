@@ -49,6 +49,10 @@ const sections = [
     ),
   },
   {
+    title: 'Map cookies',
+    body: <p>If you choose to show the map of Bohol, OpenStreetMap may set its own cookies. The map does not load unless you ask for it.</p>,
+  },
+  {
     title: 'Managing cookies',
     body: <p>You can view, delete or block cookies in your browser’s settings. If you block them, a security check may not finish.</p>,
   },

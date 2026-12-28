@@ -11,15 +11,6 @@ const goals = [
   { name: 'Open and sustainable technology', text: 'Build digital tools that others can maintain and reuse.' },
 ]
 
-// Places: Philippine Statistics Authority. Population: 2024 census.
-const facts = [
-  { name: 'Capital', value: 'Tagbilaran City' },
-  { name: 'Region', value: 'Central Visayas' },
-  { name: 'Cities and towns', value: '1 city, 47 municipalities' },
-  { name: 'Barangays', value: '1,109' },
-  { name: 'Population', value: 'About 1.41 million (2024)' },
-]
-
 export default function About() {
   return (
     <div className="about">
@@ -48,14 +39,6 @@ export default function About() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section>
-        <h2>About Bohol</h2>
-        <p>Bohol is an island province in the Visayas, known for the Chocolate Hills and the Danajon double barrier reef. In 2023, Bohol Island became the first UNESCO Global Geopark in the Philippines.</p>
-        <dl className="facts">
-          {facts.map(fact => <div key={fact.name}><dt>{fact.name}</dt><dd>{fact.value}</dd></div>)}
-        </dl>
       </section>
 
       <section>

@@ -30,12 +30,12 @@ function Dropdown({ item, open, onToggle }) {
         {item.label}
         <ChevronDown size=".95rem" aria-hidden="true" />
       </button>
-      <div id={id} className="dropdown-panel" hidden={!open}>
+      <div id={id} className={item.simple ? 'dropdown-panel simple' : 'dropdown-panel'} hidden={!open}>
         <ul>
           {item.children.map(child => (
             <li key={child.to}>
-              <Link to={child.to} onClick={() => onToggle(false)}>
-                <span className="dropdown-icon"><FileText size="1.125rem" aria-hidden="true" /></span>
+              <Link to={child.to} aria-current={pathname === child.to ? 'page' : undefined} onClick={() => onToggle(false)}>
+                {!item.simple && <span className="dropdown-icon"><FileText size="1.125rem" aria-hidden="true" /></span>}
                 <span>
                   <strong>{child.label}</strong>
                   <small>{child.text}</small>
@@ -44,10 +44,12 @@ function Dropdown({ item, open, onToggle }) {
             </li>
           ))}
         </ul>
-        <Link className="dropdown-all" to={item.to} onClick={() => onToggle(false)}>
-          {item.viewAll}
-          <ArrowRight size="1rem" aria-hidden="true" />
-        </Link>
+        {item.viewAll && (
+          <Link className="dropdown-all" to={item.to} onClick={() => onToggle(false)}>
+            {item.viewAll}
+            <ArrowRight size="1rem" aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </div>
   )

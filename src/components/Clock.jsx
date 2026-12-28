@@ -11,9 +11,9 @@ export default function Clock() {
   }, [])
 
   return (
-    <div className="clock">
+    <div className="clock notranslate" translate="no">
       <span className="clock-label">Philippine Standard Time</span>
-      <span className="clock-now notranslate" translate="no">{day.format(now)} {time.format(now)}</span>
+      <span className="clock-now">{day.format(now)} {time.format(now)}</span>
     </div>
   )
 }

@@ -9,7 +9,7 @@ export default function Weather() {
   const [label, Icon] = describeWeather(data.code, data.isDay)
 
   return (
-    <div className="weather">
+    <div className="weather notranslate" translate="no">
       <span className="weather-place">{site.weatherPlace}</span>
       <span className="weather-now">
         <Icon size="1.25rem" aria-hidden="true" />

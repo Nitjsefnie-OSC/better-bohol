@@ -10,7 +10,7 @@ import Language from './Language.jsx'
 import Weather from './Weather.jsx'
 
 // Wide screens show the full menu bar and open dropdowns on hover. Matches the breakpoint in index.css.
-const wideScreen = window.matchMedia('(min-width: 75.01rem)')
+const wideScreen = window.matchMedia('(min-width: 79.01rem)')
 
 function Dropdown({ item, open, onToggle }) {
   const { pathname } = useLocation()
@@ -49,7 +49,7 @@ function Dropdown({ item, open, onToggle }) {
       onPointerLeave={event => hover(event, false)}
       {...closeEvents(open, onToggle, button)}
     >
-      <button ref={button} type="button" className={active ? 'nav-item active' : 'nav-item'} aria-expanded={open} aria-controls={id} onClick={click}>
+      <button ref={button} type="button" translate="no" className={active ? 'nav-item notranslate active' : 'nav-item notranslate'} aria-expanded={open} aria-controls={id} onClick={click}>
         {item.label}
         <ChevronDown size=".95rem" aria-hidden="true" />
       </button>
@@ -85,6 +85,8 @@ function Dropdown({ item, open, onToggle }) {
   )
 }
 
+// The bar looks the same in every language, so Google Translate skips the parts marked
+// "notranslate". The dropdowns are translated.
 export default function Header() {
   const location = useLocation()
   const header = useRef(null)
@@ -130,22 +132,22 @@ export default function Header() {
         <nav id="site-menu" className={menuOpen ? 'site-menu open' : 'site-menu'} aria-label="Main">
           {menu.map(item => item.groups
             ? <Dropdown key={item.to} item={item} open={dropdown === item.to} onToggle={toggle(item.to)} />
-            : <NavLink key={item.to} className="nav-item" to={item.to} end={item.to === '/'}>{item.label}</NavLink>)}
+            : <NavLink key={item.to} translate="no" className="nav-item notranslate" to={item.to} end={item.to === '/'}>{item.label}</NavLink>)}
           {/* Small screens show the button here instead of in the bar. */}
-          <Link className="nav-item nav-button" to={headerButton.to}>
+          <Link translate="no" className="nav-item nav-button notranslate" to={headerButton.to}>
             {headerButton.label}
             <ArrowRight size="1rem" aria-hidden="true" />
           </Link>
         </nav>
+        <div className="header-tools">
+          <Language />
+          <Accessibility open={dropdown === 'accessibility'} onToggle={toggle('accessibility')} />
+        </div>
         <div className="header-info">
-          <div className="header-tools">
-            <Language />
-            <Accessibility open={dropdown === 'accessibility'} onToggle={toggle('accessibility')} />
-          </div>
           <Weather />
           <Clock />
         </div>
-        <Link className="button" to={headerButton.to}>{headerButton.label}</Link>
+        <Link translate="no" className="button notranslate" to={headerButton.to}>{headerButton.label}</Link>
       </div>
     </header>
   )

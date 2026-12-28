@@ -130,6 +130,10 @@ The repository is already configured for [Vercel](https://vercel.com):
 3. Apply the migrations to the production database with `npm run db:migrate`. Vercel does not run them for you.
 4. Deploy.
 
+### Subdomains
+
+To connect an address such as `getafe.betterbohol.org`, follow the [subdomain setup guide](docs/subdomains.md).
+
 ## Security
 
 Before adding any admin or data-management features, make sure to:

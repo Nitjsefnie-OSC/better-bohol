@@ -5,7 +5,6 @@ import { applySettings, savedSettings } from './accessibility.js'
 import App from './App.jsx'
 import { SessionProvider } from './session.jsx'
 import '@fontsource-variable/inter'
-import '@fontsource-variable/plus-jakarta-sans'
 import './index.css'
 
 // The admin editor needs a data router to warn before unsaved work is left behind.

@@ -63,7 +63,7 @@ Always write the status in words. Color alone is not enough.
 
 ## Type
 
-Plus Jakarta Sans for headings, Inter for everything else.
+Inter for everything. Heading weights, letter spacing and line heights follow clerk.com.
 
 | Text | Size |
 | --- | --- |

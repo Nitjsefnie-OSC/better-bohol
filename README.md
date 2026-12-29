@@ -32,7 +32,7 @@ See [ROADMAP.md](ROADMAP.md) for the full rationale, vision, mission, objectives
 | [React](https://react.dev) and [React Router](https://reactrouter.com) | User interface and page routing |
 | [Clerk](https://clerk.com) | Sign-in: accounts and sessions |
 | [Lucide](https://lucide.dev) | Icons |
-| [Fontsource](https://fontsource.org) | Fonts: Inter for text, Plus Jakarta Sans for headings |
+| [Fontsource](https://fontsource.org) | Font: Inter |
 | [Vite](https://vite.dev) | Development server and build |
 | [Node.js 24](https://nodejs.org) | JavaScript runtime |
 | [Vercel](https://vercel.com) | Hosting |

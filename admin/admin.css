@@ -5,7 +5,7 @@
 .adm main { padding-block: 1.25rem 4rem; }
 .adm p { margin: 0 0 .75rem; }
 .adm ::selection { background: #ffe58a; color: var(--text); }
-.adm :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+.adm :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .adm [tabindex='-1']:focus { outline: none; }
 
 .adm .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.625rem; padding: .4rem .9rem; border: 1px solid #7d8aa3; border-radius: .5rem; background: #fff; color: var(--brand-dark); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }

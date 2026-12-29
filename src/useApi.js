@@ -1,5 +1,5 @@
-import { useAuth } from '@clerk/react'
 import { useEffect, useState } from 'react'
+import { useSession } from './session.jsx'
 
 // Results are kept until the page is reloaded, so Back shows them at once
 // and returns to the same place. They are still refreshed each time.

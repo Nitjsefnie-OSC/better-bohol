@@ -1,0 +1,40 @@
+name: OSC 96 filters in Chrome
+on:
+  workflow_dispatch:
+    inputs:
+      target_ref:
+        required: true
+        type: string
+      base_ref:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  chrome:
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: [with, without]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.leg == 'with' && inputs.target_ref || inputs.base_ref }}
+      - uses: actions/checkout@v7
+        with:
+          path: osc
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: |
+          git rev-parse HEAD
+          mv osc /tmp/osc
+          npm ci
+          npm run build
+          npm install --no-save playwright-core
+          cp /tmp/osc/.github/osc/back.mjs back.mjs
+          (npx vite preview --port 4173 > /tmp/preview.log 2>&1 &)
+          timeout 60 sh -c 'until curl -sf --max-time 5 http://localhost:4173/services > /dev/null; do sleep 1; done'
+          node back.mjs

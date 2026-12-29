@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { getDb, isSimulatingOffline, setOffline } from '../../core/db.js'
-import { describeUser } from '../../core/permissions.js'
 import { useDb, useSession } from '../../shared/hooks.js'
 import { createActions, navigation } from './nav.js'
 
@@ -74,7 +73,7 @@ export function useShell() {
   }, [open])
 
   return {
-    user, role: describeUser(user), main, menu, open, searching, setSearching, helping, setHelping, rail, compact, closed,
+    user, main, menu, open, searching, setSearching, helping, setHelping, rail, compact, closed,
     nav: navigation(user, db),
     create: createActions(user, db),
     offline: isSimulatingOffline(),

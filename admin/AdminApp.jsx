@@ -11,6 +11,7 @@ import { TYPES } from './core/contentTypes.js'
 import ContentList from './features/content/ContentList.jsx'
 import Editor from './features/content/Editor.jsx'
 import History from './features/content/History.jsx'
+import Homepage from './features/content/Homepage.jsx'
 import { AllContent, Archive, ReviewQueue } from './features/content/Queues.jsx'
 import Review from './features/content/Review.jsx'
 import SearchDetails from './features/content/SearchDetails.jsx'
@@ -75,6 +76,7 @@ export default function AdminApp() {
             <Route path="site" element={<SitePreview />} />
             {guard('content.view', <>
               <Route path="content" element={<AllContent />} />
+              <Route path="homepage" element={<Homepage />} />
               <Route path="review" element={<ReviewQueue />} />
               <Route path="archive" element={<Archive />} />
               <Route path="media" element={<Media />} />

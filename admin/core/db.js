@@ -7,6 +7,9 @@ export const VERSION = 3
 const KEY = 'bb-admin-db-3'
 const OLD_KEY = 'bb-admin-db' // Held the sample data. Removed by "Delete everything" in Settings.
 
+// Used when somebody is invited, and to point out accounts that nobody uses.
+const PEOPLE = { role: 'author', office: 'all', idleDays: '90' }
+
 // What a new browser starts with: settings, and no content or people.
 export const createEmpty = () => ({
   version: VERSION,
@@ -18,6 +21,7 @@ export const createEmpty = () => ({
       links: ['Province of Bohol | https://bohol.gov.ph', 'Open Data Philippines | https://data.gov.ph'],
     },
     modules: { news: true, services: true, offices: true, events: true, documents: true, alerts: true, reports: true, applications: false },
+    people: { ...PEOPLE },
     retention: { reports: '1 year after closing', staff: '1 year after leaving' },
   },
   // Home layouts, kept apart: what each person made, and what a role starts with when it is not the built-in one.
@@ -97,6 +101,7 @@ export function getDb() {
     }
     // Added later. Raising VERSION would delete what people already wrote.
     cache.dashboards ??= { users: {}, roles: {} }
+    cache.settings.people ??= { ...PEOPLE }
   }
   return cache
 }

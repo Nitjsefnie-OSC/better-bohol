@@ -1,10 +1,11 @@
 // Menu groups, icons and who sees them. The sidebar and Ctrl+K search read this.
 import {
-  Activity, Archive, CalendarDays, ChartColumn, ClipboardCheck, ClipboardList, FileText, House, Image, Landmark, LayoutDashboard, ListChecks,
+  Activity, Archive, CalendarDays, ChartColumn, ClipboardCheck, ClipboardList, FileText, House, Image, Landmark, LayoutDashboard, LayoutTemplate, ListChecks,
   MapPinned, MessageSquareWarning, Newspaper, Plug, Settings, Siren, Users,
 } from 'lucide-react'
 import { TYPES } from '../../core/contentTypes.js'
 import { can } from '../../core/permissions.js'
+import { HOMEPAGE } from '../../core/services/siteService.js'
 
 const typeIcons = { news: Newspaper, services: ListChecks, offices: Landmark, events: CalendarDays, documents: FileText, alerts: Siren }
 
@@ -24,6 +25,7 @@ export function navigation(user, db) {
     ] },
     { label: 'Content', items: [
       ...Object.entries(TYPES).map(([type, info]) => ({ to: `/admin/${type}`, label: info.label, icon: typeIcons[type], show: content && modules[type] })),
+      { to: '/admin/homepage', label: 'Homepage', icon: LayoutTemplate, show: can(user, 'content.view') && can(user, 'content.publish', HOMEPAGE) },
       { to: '/admin/media', label: 'Media', icon: Image, show: content },
     ] },
     { label: 'Data and places', items: [

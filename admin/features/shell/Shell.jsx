@@ -47,7 +47,7 @@ export default function Shell() {
           label="Account and options"
           className="account"
           trigger={account?.imageUrl ? <img src={account.imageUrl} alt="" width="34" height="34" /> : <span aria-hidden="true">{user.name.charAt(0).toUpperCase()}</span>}
-          heading={<><strong>{user.name}</strong><span className="help">{shell.role}</span>{user.email !== user.name && <span className="help">{user.email}</span>}</>}
+          heading={<><strong>{user.name}</strong>{user.email !== user.name && <span className="help">{user.email}</span>}</>}
           groups={[
             [signInAvailable && { label: 'Manage account', icon: UserCog, onSelect: () => clerk.openUserProfile() }],
             [

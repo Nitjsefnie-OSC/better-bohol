@@ -1,8 +1,13 @@
 import { useState } from 'react'
+import { getDb } from '../../core/db.js'
 import * as site from '../../core/services/siteService.js'
 import { useAction, useFeedback } from '../../shared/hooks.js'
 
-const blank = { name: '', email: '', role: 'author', office: 'all', duties: [], custom: {} }
+// The role and office come from Settings.
+const blank = () => {
+  const { role, office } = getDb().settings.people
+  return { name: '', email: '', role, office, duties: [], custom: {} }
+}
 
 export function useUsers() {
   const { ask } = useFeedback()
@@ -38,7 +43,7 @@ export function useUsers() {
     open: person => {
       action.setErrors({})
       // A waiting change is shown as it was asked for.
-      setForm(person ? structuredClone({ ...person, ...(person.pending || {}) }) : structuredClone(blank))
+      setForm(person ? structuredClone({ ...person, ...(person.pending || {}) }) : blank())
       window.scrollTo(0, 0)
     },
     close: () => setForm(null),

@@ -1,6 +1,7 @@
 // People, their roles, extra duties and custom permissions.
 import { CirclePause, CirclePlay, Ellipsis, Pencil, Plus, UserMinus } from 'lucide-react'
 import { ABOUT, DUTIES, OFFICES, ROLES, TOWNS } from '../../core/constants.js'
+import { getDb } from '../../core/db.js'
 import { describeUser, isAdministrator, isContentAbility, PERMISSIONS, roleAllows } from '../../core/permissions.js'
 import * as site from '../../core/services/siteService.js'
 import DataList from '../../shared/DataList.jsx'
@@ -25,7 +26,8 @@ export default function Users() {
   const choices = PERMISSIONS.filter(item => !(form.form && isAdministrator(form.form) && isContentAbility(item.key)))
   const groups = [...new Set(choices.map(item => item.group))]
   const pending = users.data.filter(person => person.pending)
-  const idle = person => person.lastActiveAt && Date.now() - new Date(person.lastActiveAt).getTime() > 90 * 86400000
+  const { idleDays } = getDb().settings.people
+  const idle = person => person.lastActiveAt && Date.now() - new Date(person.lastActiveAt).getTime() > Number(idleDays) * 86400000
 
   return (
     <>
@@ -47,30 +49,30 @@ export default function Users() {
         <Card title={form.form.id ? `Access for ${form.form.name}` : 'Invite a person'}>
           <form onSubmit={form.save} noValidate>
             {!form.form.id && (
-              <div className="pair">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-x-4">
                 <Field field={{ key: 'name', label: 'Name', required: true }} value={form.form.name} error={form.errors.name} onChange={form.set('name')} />
                 <Field field={{ key: 'email', label: 'Email', type: 'email', required: true }} value={form.form.email} error={form.errors.email} onChange={form.set('email')} />
               </div>
             )}
-            <div className="pair">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-x-4">
               <Field field={{ key: 'role', label: 'Role', type: 'select', options: explained(ROLES) }} value={form.form.role} error={form.errors.role} onChange={form.set('role')} />
               <Field field={{ key: 'office', label: 'Works in', type: 'select', options: [{ value: 'all', label: 'All offices' }, ...OFFICES, ...TOWNS] }} value={form.form.office} onChange={value => form.set('office')(value || 'all')} />
             </div>
             <Field field={{ key: 'duties', label: 'Extra duties', type: 'checks', options: explained(DUTIES) }} value={form.form.duties} onChange={form.set('duties')} />
 
-            <fieldset className="permissions">
-              <legend>Custom permissions</legend>
+            <fieldset className="mb-4 border-0 p-0">
+              <legend className="font-semibold">Custom permissions</legend>
               <p className="help">“Follow role” is right for most people. Allow or block only what differs. Nobody can ever approve their own work.</p>
               {groups.map(group => (
                 <div key={group}>
-                  <h3>{group}</h3>
+                  <h3 className="mt-4 mb-1 text-base">{group}</h3>
                   {choices.filter(item => item.group === group).map(item => {
                     const fromRole = roleAllows({ ...form.form, id: form.form.id || 'new' }, item.key)
                     const value = form.form.custom[item.key]
                     return (
-                      <label className={`permission ${value === undefined ? '' : 'changed'}`} key={item.key}>
+                      <label className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-sm border-b border-(--line) px-2 py-1.5 ${value === undefined ? '' : 'bg-[#fff1cc]'}`} key={item.key}>
                         <span>{item.label}{item.sensitive && <span className="help">Needs a second Super Admin</span>}</span>
-                        <select value={value === undefined ? '' : value ? 'allow' : 'block'} onChange={event => form.setPermission(item.key, event.target.value)}>
+                        <select className="min-w-60" value={value === undefined ? '' : value ? 'allow' : 'block'} onChange={event => form.setPermission(item.key, event.target.value)}>
                           <option value="">Follow role ({fromRole ? 'allowed' : 'not allowed'})</option>
                           <option value="allow">Allow</option>
                           <option value="block">Block</option>
@@ -104,7 +106,7 @@ export default function Users() {
               <>
                 <Badge dot tone={states[person.status][0]}>{states[person.status][1]}</Badge>
                 {!person.twoStep && <Badge tone="problem">No two-step sign-in</Badge>}
-                {idle(person) && <Badge tone="waiting">Not seen in 90 days</Badge>}
+                {idle(person) && <Badge tone="waiting">Not seen in {idleDays} days</Badge>}
               </>
             ),
           },

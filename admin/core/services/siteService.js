@@ -316,18 +316,43 @@ export const removeUser = id => write(db => {
   return user
 })
 
+// ---- Homepage. Content, so Editors change it. One office may not: it belongs to the whole site. ----
+
+export const HOMEPAGE = { office: 'all' }
+
+export const getHomepage = () => {
+  requireUser('content.view')
+  return read(db => db.settings.homepage)
+}
+
+export const saveHomepage = homepage => write(db => {
+  const actor = requireUser('content.publish', HOMEPAGE)
+  const links = homepage.links.map(line => line.trim()).filter(Boolean)
+  const bad = links.find(line => !validUrl(line.split('|')[1]?.trim()))
+  if (bad) throw invalid({ links: `Write each link as “Name | https://address”. Check: ${bad}` })
+  if (!homepage.overview.trim()) throw invalid({ overview: 'Write one line about the site.' })
+  db.settings.homepage = { overview: homepage.overview.trim(), featured: homepage.featured, links }
+  log(db, actor, 'changed the homepage')
+  return db.settings.homepage
+})
+
 // ---- Settings and log ----
+
+export const IDLE_DAYS = ['30', '60', '90', '180']
+// Administrators are always chosen on purpose, never by default.
+export const STARTING_ROLES = Object.keys(ROLES).filter(role => !ADMIN_ROLES.includes(role))
 
 export const getSettings = () => read(db => db.settings)
 
 export const saveSettings = settings => write(db => {
   const actor = requireUser('settings')
-  const bad = settings.homepage.links.find(line => !validUrl(line.split('|')[1]?.trim()))
-  if (bad) throw invalid({ links: `Write each link as “Name | https://address”. Check: ${bad}` })
-  if (!settings.homepage.overview.trim()) throw invalid({ overview: 'Write one line about the site.' })
-  db.settings = settings
+  const { people, modules, retention } = settings
+  if (!STARTING_ROLES.includes(people.role)) throw invalid({ role: 'Choose a role that is not an administrator.' })
+  if (!IDLE_DAYS.includes(people.idleDays)) throw invalid({ idleDays: 'Choose a number of days.' })
+  // The homepage is not changed here.
+  db.settings = { ...db.settings, people, modules, retention }
   log(db, actor, 'changed settings')
-  return settings
+  return db.settings
 })
 
 export const listActivity = () => {

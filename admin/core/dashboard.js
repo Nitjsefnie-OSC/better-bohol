@@ -43,6 +43,20 @@ export const WIDGETS = [
 const byKey = new Map(WIDGETS.map(widget => [widget.key, widget]))
 export const widgetOf = key => byKey.get(key)
 
+// ---- The top of Home ----
+
+const fullDate = new Intl.DateTimeFormat('en-PH', { dateStyle: 'full', timeZone: 'Asia/Manila' })
+
+// Follows Philippine time. An account without a name in Clerk has its email address or username as its name.
+export function welcome(user, tasks, now) {
+  const hour = new Date(now + 8 * 3600000).getUTCHours()
+  const hello = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
+  const first = user.name.trim().split(/\s+/)[0]
+  const late = tasks.filter(task => task.days < 0).length
+  const waiting = tasks.length ? `You have ${tasks.length} task${tasks.length === 1 ? '' : 's'}${late ? `, ${late} late` : ''}.` : 'Nothing is waiting for you.'
+  return { title: first.includes('@') || user.name === 'No name' ? hello : `${hello}, ${first}`, text: `${fullDate.format(now)}. ${waiting}` }
+}
+
 // ---- Who may use what ----
 
 export const mayUse = (user, widget) => Boolean(user && widget) && (!widget.needs.length || widget.needs.some(ability => can(user, ability)))

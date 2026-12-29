@@ -251,7 +251,7 @@ main:has(> :is(.hero, .page-band)) { width: 100%; padding-top: 0; }
 .login-switch a { display: inline-block; padding-block: .5rem; font-weight: 600; }
 .login-legal { max-width: 25rem; margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.25rem; text-align: center; }
 .login-back { align-self: start; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; color: var(--brand); font-size: .8125rem; font-weight: 600; text-decoration: none; }
-.login-back:hover { text-decoration: underline; }
+.login-back:hover { color: var(--brand-dark); }
 /* Stays in view when the form is taller than the screen. */
 .login-photo { position: sticky; top: .75rem; height: calc(100dvh - 1.5rem); margin: .75rem .75rem .75rem 0; overflow: hidden; border-radius: .75rem; background: var(--brand-dark); }
 .login-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 25% 50%; }

@@ -1,10 +1,13 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ABOUT, OFFICES, ROLES, TOWNS } from '../../core/constants.js'
 import { TYPES } from '../../core/contentTypes.js'
 import { getDb } from '../../core/db.js'
 import { deleteEverything } from '../../core/services/authService.js'
 import * as site from '../../core/services/siteService.js'
 import { Field } from '../../shared/Field.jsx'
-import { useAction, useFeedback, useQuery } from '../../shared/hooks.js'
+import { can } from '../../core/permissions.js'
+import { useAction, useFeedback, useQuery, useSession } from '../../shared/hooks.js'
 import { Card, Failure, Loading, PageHeader } from '../../shared/ui.jsx'
 import './manage.css'
 
@@ -19,16 +22,14 @@ function Form({ initial }) {
   const [values, setValues] = useState(initial)
   const action = useAction()
   const { ask } = useFeedback()
-  const home = key => value => setValues(current => ({ ...current, homepage: { ...current.homepage, [key]: value } }))
-  const publicItems = getDb().records.filter(record => record.live && record.stage !== 'archived' && record.type !== 'alerts')
+  const user = useSession()
+  const people = key => value => setValues(current => ({ ...current, people: { ...current.people, [key]: value } }))
   const modules = { ...Object.fromEntries(Object.entries(TYPES).map(([key, info]) => [key, info.label])), reports: 'Public reports', applications: 'Applications' }
   const dirty = JSON.stringify(values) !== JSON.stringify(initial)
 
   async function save(event) {
     event.preventDefault()
-    const clean = { ...values, homepage: { ...values.homepage, links: values.homepage.links.map(line => line.trim()).filter(Boolean) } }
-    const saved = await action.run(() => site.saveSettings(clean), 'Settings saved')
-    if (saved) setValues(clean)
+    await action.run(() => site.saveSettings(values), 'Settings saved')
   }
 
   async function wipe() {
@@ -41,14 +42,20 @@ function Form({ initial }) {
 
   return (
     <>
-      <PageHeader title="Settings" text="Homepage, modules and how long private data is kept" />
+      <PageHeader title="Settings" text="People, website modules and private data" />
       <form onSubmit={save} noValidate>
-        <Card title="Homepage">
-          <Field field={{ key: 'overview', label: 'One line about the site' }} value={values.homepage.overview} error={action.errors.overview} onChange={home('overview')} />
-          <Field field={{ key: 'featured', label: 'Featured on the homepage', type: 'checks', options: publicItems.map(record => ({ value: record.id, label: `${record.live.title} (${TYPES[record.type].label})` })) }} value={values.homepage.featured} onChange={home('featured')} />
-          <Field field={{ key: 'links', label: 'Important links', type: 'list', help: 'One per line, as Name | https://address' }} value={values.homepage.links} error={action.errors.links} onChange={home('links')} />
+        <Card title="People and access">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-x-4">
+            <Field field={{ key: 'role', label: 'Role for new people', type: 'select', required: true, options: site.STARTING_ROLES.map(role => ({ value: role, label: `${ROLES[role]}: ${ABOUT[role]}` })), help: 'The invite form starts with this. You can still choose another.' }} value={values.people.role} error={action.errors.role} onChange={people('role')} />
+            <Field field={{ key: 'office', label: 'Office for new people', type: 'select', options: [{ value: 'all', label: 'All offices' }, ...OFFICES, ...TOWNS] }} value={values.people.office} onChange={value => people('office')(value || 'all')} />
+          </div>
+          <Field field={{ key: 'idleDays', label: 'Point out accounts not used for', type: 'select', required: true, options: site.IDLE_DAYS.map(days => ({ value: days, label: `${days} days` })), help: 'They get a label under Users and roles. Nothing is switched off.' }} value={values.people.idleDays} error={action.errors.idleDays} onChange={people('idleDays')} />
+          <div className="actions">
+            {can(user, 'users') && <Link className="btn" to="/admin/users">Users and roles</Link>}
+            <Link className="btn" to="/admin/dashboards">Default dashboards</Link>
+          </div>
         </Card>
-        <Card title="Modules">
+        <Card title="Website modules">
           <p className="help">A module that is off is hidden from the menu and the public preview. Its content is kept.</p>
           {Object.entries(modules).map(([key, label]) => (
             <Field key={key} field={{ key, type: 'checkbox', label }} value={values.modules[key]} onChange={on => setValues(current => ({ ...current, modules: { ...current.modules, [key]: on } }))} />

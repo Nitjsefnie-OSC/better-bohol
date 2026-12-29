@@ -1,8 +1,10 @@
 // Home: the widgets this person chose, or the ones their role starts with.
 import { ChevronDown, LayoutDashboard, Plus } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { welcome } from '../../core/dashboard.js'
 import * as service from '../../core/services/dashboardService.js'
 import { getDb, now } from '../../core/db.js'
+import { tasksFor } from '../../core/selectors.js'
 import Menu from '../../shared/Menu.jsx'
 import { useQuery, useSession } from '../../shared/hooks.js'
 import { Empty, Failure, Loading, PageHeader } from '../../shared/ui.jsx'
@@ -11,12 +13,19 @@ import DashboardEditor from './DashboardEditor.jsx'
 import Widget from './Widget.jsx'
 import './Dashboard.css'
 
-const today = new Intl.DateTimeFormat('en-PH', { dateStyle: 'full', timeZone: 'Asia/Manila' })
-const greeting = hour => (hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening')
-
 const load = async () => {
   const [mine, widgets] = await Promise.all([service.getDashboard(), service.listWidgets()])
   return { ...mine, widgets }
+}
+
+// The greeting and the date stay right when the page is open all day.
+function Welcome({ user, children }) {
+  const [at, setAt] = useState(now)
+  useEffect(() => {
+    const timer = setInterval(() => setAt(now()), 60000)
+    return () => clearInterval(timer)
+  }, [])
+  return <PageHeader {...welcome(user, tasksFor(getDb(), user, at), at)}>{children}</PageHeader>
 }
 
 export default function Dashboard() {
@@ -53,7 +62,7 @@ export default function Dashboard() {
   const shown = query.data?.layout.filter(item => !item.hidden)
   return (
     <>
-      <PageHeader title={`${greeting(new Date(now()).getHours())}, ${user.name.split(' ')[0]}`} text={`${today.format(now())}. Your work and what needs you.`}>
+      <Welcome user={user}>
         {edit}
         <Menu
           label="Create new"
@@ -61,7 +70,7 @@ export default function Dashboard() {
           trigger={<><Plus size={18} aria-hidden="true" />Create new<ChevronDown size={14} aria-hidden="true" /></>}
           groups={[createActions(user, getDb())]}
         />
-      </PageHeader>
+      </Welcome>
       {!shown && <Loading />}
       {shown?.length === 0 && <div className="card"><Empty title="Your dashboard is empty" text="Choose Edit dashboard, then Add widget." /></div>}
       {shown && <div className="dash"><ul className="dash-grid">{shown.map(item => <Widget key={item.key} item={item} />)}</ul></div>}

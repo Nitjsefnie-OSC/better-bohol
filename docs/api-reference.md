@@ -204,8 +204,10 @@ In `siteService.js`.
 | `confirmAccess` | `POST /users/:id/access/confirm` | `{ accept }` | `{ item: Person }` | Super Admin, a second person |
 | `setStatus` | `PATCH /users/:id` | `{ status }` | `{ item: Person }` | `users` |
 | `removeUser` | `DELETE /users/:id` | | `204` | `users` |
+| `getHomepage` | `GET /homepage` | | `{ item: Homepage }` | `content.view` |
+| `saveHomepage` | `PUT /homepage` | `{ overview, featured, links }` | `{ item: Homepage }` | `content.publish`, for all offices |
 | `getSettings` | `GET /settings` | | `{ item: Settings }` | Any staff |
-| `saveSettings` | `PUT /settings` | `Settings` | `{ item: Settings }` | `settings` |
+| `saveSettings` | `PUT /settings` | `{ people, modules, retention }` | `{ item: Settings }` | `settings` |
 | `listActivity` | `GET /activity` | | `{ items: [Entry] }`, newest first | `activity` |
 
 `cannotManage` and `mustStay` explain in the browser why a button is missing. The server must refuse for the same reasons. The log is written by the server itself: there is no address to add, change or delete an entry. `deleteEverything` only clears the browser, and goes away.
@@ -300,7 +302,8 @@ Clerk owns the name, email address and two-step sign-in. The backend owns everyt
 | Connection | `id, name, url, purpose, enabled, status, lastRunAt, lastGoodAt, records, message`. `status` is `ok`, `waiting`, `attention`, `failed` or `off`. |
 | Match | `id, sourceId, text, options, resolved` |
 | Portal | `id, town, subdomain, kind, status, contact, contactChecked, saysWhoRuns, reviewOn, requestedAt`. `status` is `requested`, `live` or `paused`. |
-| Settings | `{ homepage: { overview, featured, links }, modules, retention }`. See `createEmpty` in [db.js](../admin/core/db.js). |
+| Homepage | `{ overview, featured, links }`. Part of the content, so Editors change it. |
+| Settings | `{ people: { role, office, idleDays }, modules, retention }`. `people` is what the invite form starts with, and when an account counts as unused. See `createEmpty` in [db.js](../admin/core/db.js). |
 | Entry | `id, at, userId, userName, action, target, detail` |
 
 For a full example of each, see [admin/tests/sampleData.js](../admin/tests/sampleData.js). It is invented, and only for the tests.

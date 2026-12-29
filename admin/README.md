@@ -60,7 +60,7 @@ To add a widget:
 - Editing a published item changes a draft. Visitors keep seeing the published copy until the change is approved and published.
 - A person has one role, one office or all offices, extra duties, and custom permissions when the role does not fit.
 - Giving administrator access or a sensitive permission needs a second Super Admin. Deleting published content for good needs a second Editor.
-- Administrators and Super Admins run the site: people, settings, requests, data and logs. They never see content, pictures or alerts, and a custom permission cannot change that.
+- Administrators and Super Admins run the site: people, settings, requests, data and logs. They never see content, pictures or alerts, and the text of the homepage is changed by Editors under **Homepage**, and a custom permission cannot change that.
 - The last two Super Admins cannot be paused, removed or given a lower role, because each needs the other to confirm changes.
 
 The second-person rules for alerts, administrators and deletion are proposals and can still change.

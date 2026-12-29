@@ -9,7 +9,7 @@ import { emails, repository, site } from '../site.js'
 const sections = [
   {
     title: 'In short',
-    body: <p>You can read this website without an account and without giving us your name, email address or any other personal details. If you create an account, we ask for your name, a username and your email address. We do not use advertising or analytics, and we do not sell personal information.</p>,
+    body: <p>You can read this website without an account and without giving us your name, email address or any other personal details. If you create an account, we ask for your name and your email address. We do not use advertising or analytics, and we do not sell personal information.</p>,
   },
   {
     title: 'Information processed when you visit',
@@ -33,7 +33,7 @@ const sections = [
       <>
         <p>An account is optional and only for people aged 18 or over. If we learn that someone younger has one, we will close it and delete its information. Sign-up and sign-in are run by <a href="https://clerk.com/legal/privacy">Clerk</a>, a company that provides sign-in for websites. We use your information only to run your account, sign you in and keep accounts secure.</p>
         <ul>
-          <li><strong>What you give Clerk:</strong> your first and last name, a username and your email address, and a profile picture if you add one.</li>
+          <li><strong>What you give Clerk:</strong> your first and last name, your email address, and a profile picture if you add one.</li>
           <li><strong>How you sign in:</strong> Clerk emails you a code. There is no password, so neither we nor Clerk keep one for you.</li>
           <li><strong>What Clerk records:</strong> your sign-ins, with details such as your IP address, browser and device.</li>
           <li><strong>What our server saves:</strong> your name, your email address, your account number from Clerk, what your account may do, and when it was added or changed.</li>

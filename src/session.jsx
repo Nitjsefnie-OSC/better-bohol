@@ -11,12 +11,19 @@ const nobody = {}
 export const useSession = signInAvailable ? useAuth : () => nobody
 export const useProfile = signInAvailable ? useUser : () => nobody
 
+// The headings above Clerk's forms on the login page. Clerk's own words are used for the rest.
+const localization = {
+  signIn: { start: { titleCombined: 'Welcome back!', subtitleCombined: 'Enter your email and we will send you a code.' } },
+  signUp: { start: { title: 'Create your account', subtitle: 'Enter your email and we will send you a code.' } },
+}
+
 export function SessionProvider({ children }) {
   if (!signInAvailable) return children
   return (
     <ClerkProvider
       publishableKey={publishableKey}
       afterSignOutUrl="/"
+      localization={localization}
       // Brand blue and the site's font replace Clerk's defaults on every component.
       appearance={{ variables: { colorPrimary: '#003399', fontFamily: "'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif" } }}
     >

@@ -79,8 +79,8 @@ export function useRecordActions() {
       () => content.remove(record.id), 'Draft deleted',
     ),
     requestDelete: record => confirm(
-      { title: 'Ask to delete for good?', text: 'A second Super Admin has to confirm. Archiving is usually enough.', confirm: 'Ask to delete' },
-      () => content.requestDelete(record.id), 'Waiting for a second Super Admin',
+      { title: 'Ask to delete for good?', text: 'A second Editor has to confirm. Archiving is usually enough.', confirm: 'Ask to delete' },
+      () => content.requestDelete(record.id), 'Waiting for a second Editor',
     ),
     confirmDelete: record => confirm(
       { title: 'Delete for good?', text: `${record.deleteRequest.name} asked for this. It cannot be undone.`, confirm: 'Delete for good' },

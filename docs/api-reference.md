@@ -140,7 +140,7 @@ In `siteService.js`.
 
 | Function | Address | Send | Answer | Who |
 | --- | --- | --- | --- | --- |
-| `listMedia` | `GET /media` | | `{ items: [Media] }` | Any staff |
+| `listMedia` | `GET /media` | | `{ items: [Media] }` | `content.view` |
 | `saveMedia`, new | `POST /media` | The file and `{ title, alt, caption, credit, consent, tags }`, as `multipart/form-data` | `201`, `{ item: Media }` | `media.upload` |
 | `saveMedia`, existing | `PATCH /media/:id` | The same fields, without the file | `{ item: Media }` | `media.upload` |
 | `archiveMedia` | `PATCH /media/:id` | `{ archived }` | `{ item: Media }` | `media.delete` |
@@ -258,7 +258,7 @@ One piece of content. It holds a working copy, `data`, and once published a sepa
 | `live`, `liveAt` | The public copy and since when, or `null` and `""` |
 | `stage` | `draft`, `in_review`, `approved`, `scheduled`, `published` or `archived` |
 | `publishAt`, `takeDownAt` | Set times |
-| `everPublic` | Once true, deleting it needs two Super Admins |
+| `everPublic` | Once true, deleting it needs two Editors |
 | `revision` | Goes up by one with every change. Used to notice conflicts. |
 | `versions` | `[{ n, at, by, note, data }]` |
 | `comments` | `[{ id, at, by, text, kind, open }]`, where `kind` is `note` or `return` |
@@ -313,12 +313,13 @@ The browser checks these to help people. Anyone can go around the browser, so th
 2. Required fields, lengths and formats, as `validate` does in `contentTypes.js`.
 3. Nobody approves or confirms what they wrote, also after it was unpublished, restored or set back to an older version.
 4. People of one office only write for that office.
-5. Raising someone to an administrator, giving a sensitive permission, and deleting published content each need a second Super Admin. At least two always remain.
+5. Raising someone to an administrator and giving a sensitive permission need a second Super Admin, and at least two always remain. Deleting published content needs a second Editor.
 6. No two items of a type share a `slug`, also not with a public copy.
 7. Rich text is cleaned before it is saved. `admin/shared/sanitize.js` only runs in the browser.
-8. Contact details never appear in a list, a log or an error.
+8. Administrators and Super Admins never read or change content, pictures or alerts, also not through a custom permission.
+9. Contact details never appear in a list, a log or an error.
 
-[admin/tests/workflow.test.js](../admin/tests/workflow.test.js) shows rules 1 to 6 as small stories. They make good tests for the backend too.
+[admin/tests/workflow.test.js](../admin/tests/workflow.test.js) shows rules 1 to 6 and 8 as small stories. They make good tests for the backend too.
 
 ## Screens to change
 

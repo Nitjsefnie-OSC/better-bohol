@@ -1,7 +1,7 @@
 // People, their roles, extra duties and custom permissions.
 import { CirclePause, CirclePlay, Ellipsis, Pencil, Plus, UserMinus } from 'lucide-react'
 import { ABOUT, DUTIES, OFFICES, ROLES, TOWNS } from '../../core/constants.js'
-import { describeUser, PERMISSIONS, roleAllows } from '../../core/permissions.js'
+import { describeUser, isAdministrator, isContentAbility, PERMISSIONS, roleAllows } from '../../core/permissions.js'
 import * as site from '../../core/services/siteService.js'
 import DataList from '../../shared/DataList.jsx'
 import { Field } from '../../shared/Field.jsx'
@@ -21,7 +21,9 @@ export default function Users() {
   const form = useUsers()
   if (users.loading) return <Loading />
   if (users.error) return <Failure error={users.error} />
-  const groups = [...new Set(PERMISSIONS.map(item => item.group))]
+  // Administrators never get content, so there is nothing to choose.
+  const choices = PERMISSIONS.filter(item => !(form.form && isAdministrator(form.form) && isContentAbility(item.key)))
+  const groups = [...new Set(choices.map(item => item.group))]
   const pending = users.data.filter(person => person.pending)
   const idle = person => person.lastActiveAt && Date.now() - new Date(person.lastActiveAt).getTime() > 90 * 86400000
 
@@ -62,7 +64,7 @@ export default function Users() {
               {groups.map(group => (
                 <div key={group}>
                   <h3>{group}</h3>
-                  {PERMISSIONS.filter(item => item.group === group).map(item => {
+                  {choices.filter(item => item.group === group).map(item => {
                     const fromRole = roleAllows({ ...form.form, id: form.form.id || 'new' }, item.key)
                     const value = form.form.custom[item.key]
                     return (

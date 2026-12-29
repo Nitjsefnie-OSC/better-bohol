@@ -33,9 +33,8 @@ test('every role starts with widgets it may use, and can add only those', () => 
     assert.equal(checkLayout(plainRole(role), builtInLayout(role)), null, role)
     assert.ok(builtInLayout(role).length >= 5, role)
   }
-  assert.deepEqual(allowed.superadmin, WIDGETS.map(widget => widget.key))
-  // Administrators manage people. They do not see content, and nobody below them sees people or the log.
-  for (const key of ['drafts', 'submissions', 'publishing', 'calendar']) assert.ok(!allowed.admin.includes(key), key)
+  // Administrators run the site. They do not see content, and nobody below them sees people or the log.
+  for (const role of ['admin', 'superadmin']) for (const key of ['drafts', 'submissions', 'publishing', 'calendar']) assert.ok(!allowed[role].includes(key), `${role} ${key}`)
   for (const role of ['editor', 'reviewer', 'author', 'viewer']) for (const key of ['people', 'audit', 'system']) assert.ok(!allowed[role].includes(key), `${role} ${key}`)
   assert.ok(!allowed.viewer.includes('drafts') && !allowed.viewer.includes('approvals') && !allowed.author.includes('analytics'))
 })
@@ -55,7 +54,7 @@ test('every widget answers for every person who may use it, with every setting, 
 test('an empty browser has an answer for every widget', async () => {
   configure({ storage: memoryStorage(), start: createEmpty })
   startSession({ id: 'user_1', name: 'Ren Cruz', email: 'ren@example.com', twoStep: true })
-  for (const widget of WIDGETS) for (const settings of everyChoice(widget)) assert.ok(await data(widget.key, settings), widget.key)
+  for (const widget of await dashboard.listWidgets()) for (const settings of everyChoice(widget)) assert.ok(await data(widget.key, settings), widget.key)
   assert.deepEqual((await data('tasks')).rows, [])
 })
 
@@ -185,14 +184,16 @@ test('an administrator sees that new access waits, but a second Super Admin conf
 })
 
 test('totals agree with the records', async () => {
-  login('sofia')
+  login('maria')
   const open = getDb().records.filter(record => record.live && record.stage !== 'archived' && record.type !== 'alerts')
   const sum = points => points.reduce((total, point) => total + point.value, 0)
   assert.equal(sum((await data('analytics', { chart: 'types' })).points), open.length)
   const year = (await data('analytics', { months: '12' })).points
   assert.deepEqual([year.length, year.at(-1).month, year[0].month], [12, '2026-12', '2026-01'])
-  assert.equal((await data('people')).total, getDb().users.length)
   assert.equal((await data('overview')).items.find(item => item.key === 'published').value, open.length)
+  login('sofia')
+  assert.equal((await data('people')).total, getDb().users.length)
+  assert.ok((await data('overview')).items.every(item => !/content|review/.test(item.to)))
 })
 
 test('the calendar shows only what comes in the chosen time', async () => {

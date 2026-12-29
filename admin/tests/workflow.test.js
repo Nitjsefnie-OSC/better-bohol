@@ -8,10 +8,10 @@ import { currentUser, deleteEverything, endSession, startSession } from '../core
 import * as content from '../core/services/contentService.js'
 import * as requests from '../core/services/requestService.js'
 import * as site from '../core/services/siteService.js'
-import { can } from '../core/permissions.js'
+import { can, isContentAbility, PERMISSIONS } from '../core/permissions.js'
 import { changedFields } from '../core/changes.js'
 import { diffWords, fromInput, toInput } from '../core/text.js'
-import { dueDays, dueLabel, healthFor, summaryFor, tasksFor } from '../core/selectors.js'
+import { dueDays, dueLabel, healthFor, search, summaryFor, tasksFor } from '../core/selectors.js'
 import { TYPES, validate } from '../core/contentTypes.js'
 
 let storage
@@ -74,9 +74,9 @@ test('the session follows the account in Clerk', async () => {
   assert.equal(currentUser(), null)
 
   startSession(ren)
-  await content.create('news', sample.news)
+  await requests.createReport({ title: 'A test', details: 'x', category: 'Roads', office: 'Engineering', town: 'Ubay', name: '', phone: '' })
   deleteEverything()
-  assert.equal(getDb().records.length, 0)
+  assert.equal(getDb().reports.length, 0)
   assert.equal(currentUser().id, ren.id)
   endSession()
   assert.equal(currentUser(), null)
@@ -123,12 +123,12 @@ for (const [type, data] of Object.entries(sample)) {
     assert.equal(stored(created.id).stage, 'draft')
     assert.equal(publicView(stored(created.id), clock), null)
 
-    // It was public once, so deleting it for good needs two Super Admins.
+    // It was public once, so deleting it for good needs two Editors.
     await assert.rejects(content.remove(created.id), { code: 'forbidden' })
-    login('sofia')
+    login('joel')
     await content.requestDelete(created.id)
     await assert.rejects(content.confirmDelete(created.id), { code: 'forbidden' })
-    login('rico')
+    login('maria')
     await content.confirmDelete(created.id)
     assert.equal(stored(created.id), undefined)
 
@@ -298,6 +298,22 @@ test('custom permissions add and remove abilities, within limits', async () => {
   login('rico')
   await site.confirmAccess('carlo', true)
   assert.equal(getDb().users.find(user => user.id === 'carlo').role, 'admin')
+})
+
+test('administrators never see or change content, whatever custom permissions say', async () => {
+  const record = getDb().records.find(item => item.live)
+  for (const id of ['sofia', 'admin']) {
+    login(id)
+    const user = currentUser()
+    for (const ability of PERMISSIONS.map(item => item.key).filter(isContentAbility)) assert.equal(can({ ...user, custom: { [ability]: true } }, ability, record), false, `${id} ${ability}`)
+    for (const call of [() => content.list('news'), () => content.get(record.id), () => site.listMedia(), () => content.create('news', sample.news), () => content.save(record.id, {}), () => content.requestDelete(record.id)]) {
+      await assert.rejects(async () => call(), { code: 'forbidden' })
+    }
+    assert.deepEqual(search(getDb(), user, record.data.title), [])
+  }
+  login('sofia')
+  await site.setAccess('nina', { role: 'admin', office: 'all', custom: { 'content.view': true, analytics: false } })
+  assert.deepEqual(getDb().users.find(user => user.id === 'nina').pending.custom, { analytics: false })
 })
 
 test('two Super Admins always remain', async () => {

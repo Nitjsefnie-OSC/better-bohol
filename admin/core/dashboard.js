@@ -67,8 +67,8 @@ export function newItem(key, options = {}) {
 }
 
 const DEFAULTS = {
-  superadmin: [['overview'], ['tasks'], ['approvals'], ['actions'], ['system'], ['analytics'], ['people'], ['publishing'], ['audit']],
-  admin: [['overview'], ['tasks'], ['approvals'], ['people'], ['actions'], ['performance'], ['analytics'], ['audit'], ['system']],
+  superadmin: [['overview'], ['tasks'], ['approvals'], ['actions'], ['system'], ['people'], ['analytics'], ['audit']],
+  admin: [['overview'], ['tasks'], ['approvals'], ['people'], ['actions'], ['analytics'], ['audit'], ['system']],
   editor: [['overview'], ['tasks'], ['drafts', { settings: { whose: 'office' } }], ['publishing'], ['activity', { settings: { whose: 'content' } }], ['calendar'], ['performance']],
   reviewer: [['overview'], ['approvals'], ['submissions', { settings: { whose: 'office' } }], ['publishing'], ['notifications']],
   author: [['actions', { width: 12 }], ['tasks'], ['drafts'], ['submissions'], ['notifications'], ['activity']],

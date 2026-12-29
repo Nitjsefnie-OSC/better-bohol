@@ -5,13 +5,13 @@ import { can, whoCan } from '../permissions.js'
 
 let userId = '' // Set on every page load, from the Clerk session.
 
-// Everything is in this browser and nobody else sees it, so its user may do everything.
+// Everything is in this browser and nobody else sees it, so its user is Super Admin.
 // The backend must never do this: there, a new account starts with no access.
-const owner = ({ id, name, email, twoStep }) => ({
-  id, name, email, twoStep, role: 'superadmin', office: 'all', duties: [], custom: {}, status: 'active', lastActiveAt: nowIso(), pending: null,
+const owner = ({ id, name, email, twoStep, role = 'superadmin' }) => ({
+  id, name, email, twoStep, role, office: 'all', duties: [], custom: {}, status: 'active', lastActiveAt: nowIso(), pending: null,
 })
 
-// person: { id, name, email, twoStep }, from Clerk. Someone invited here gets the access they were invited with.
+// person: { id, name, email, twoStep }, from Clerk. Only LocalGate also gives a role. Someone invited here gets the access they were invited with.
 export function startSession(person) {
   userId = person.id
   commit(db => {

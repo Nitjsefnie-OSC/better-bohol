@@ -2,6 +2,11 @@
 import { DUTIES, ROLES } from './constants.js'
 
 const role = (user, ...roles) => roles.includes(user.role)
+// Administrators run the site: people, settings, requests and data. Content belongs to the other roles,
+// and no custom permission changes that. Someone who does both needs a second account.
+export const isAdministrator = user => role(user, 'admin', 'superadmin')
+export const isContentAbility = ability => /^(content|media|alert)\./.test(ability)
+
 const duty = (user, name) => user.role === 'superadmin' || Boolean(user.duties?.includes(name))
 
 export const inScope = (user, record) => user.office === 'all' || !record?.office || record.office === user.office
@@ -10,19 +15,19 @@ export const inScope = (user, record) => user.office === 'all' || !record?.offic
 export const touchedBy = (record, user) => record.submittedBy === user.id || Boolean(record.contributors?.includes(user.id))
 
 const writes = (user, record) =>
-  inScope(user, record) && (role(user, 'editor', 'superadmin') || (user.role === 'author' && (!record || record.ownerId === user.id)))
+  inScope(user, record) && (role(user, 'editor') || (user.role === 'author' && (!record || record.ownerId === user.id)))
 
 const abilities = {
-  'content.view': user => user.role !== 'admin',
-  'content.create': (user, record) => inScope(user, record) && role(user, 'author', 'editor', 'superadmin'),
+  'content.view': user => !isAdministrator(user),
+  'content.create': (user, record) => inScope(user, record) && role(user, 'author', 'editor'),
   'content.edit': writes,
-  'content.review': (user, record) => inScope(user, record) && role(user, 'reviewer', 'editor', 'superadmin') && (!record || !touchedBy(record, user)),
-  'content.publish': (user, record) => inScope(user, record) && role(user, 'editor', 'superadmin'),
+  'content.review': (user, record) => inScope(user, record) && role(user, 'reviewer', 'editor') && (!record || !touchedBy(record, user)),
+  'content.publish': (user, record) => inScope(user, record) && role(user, 'editor'),
   'content.delete-draft': (user, record) => writes(user, record) && !record?.everPublic,
-  'content.delete-public': user => user.role === 'superadmin',
-  'alert.manage': user => role(user, 'editor', 'superadmin'),
-  'media.upload': user => role(user, 'author', 'editor', 'superadmin'),
-  'media.delete': user => role(user, 'editor', 'superadmin'),
+  'content.delete-public': (user, record) => inScope(user, record) && role(user, 'editor'),
+  'alert.manage': user => role(user, 'editor'),
+  'media.upload': user => role(user, 'author', 'editor'),
+  'media.delete': user => role(user, 'editor'),
   reports: user => duty(user, 'caseworker'),
   applications: user => duty(user, 'caseworker'),
   connections: user => duty(user, 'datamanager'),
@@ -41,6 +46,7 @@ export const PERMISSIONS = [
   { key: 'content.edit', group: 'Content', label: 'Edit any item of their office' },
   { key: 'content.review', group: 'Content', label: 'Approve or return items' },
   { key: 'content.publish', group: 'Content', label: 'Publish and archive' },
+  { key: 'content.delete-public', group: 'Content', label: 'Delete published content for good', sensitive: true },
   { key: 'alert.manage', group: 'Content', label: 'Prepare and confirm alerts' },
   { key: 'media.upload', group: 'Content', label: 'Add pictures' },
   { key: 'media.delete', group: 'Content', label: 'Remove pictures' },
@@ -52,13 +58,12 @@ export const PERMISSIONS = [
   { key: 'users', group: 'Manage', label: 'Manage people and permissions', sensitive: true },
   { key: 'activity', group: 'Manage', label: 'Read the activity log' },
   { key: 'settings', group: 'Manage', label: 'Change settings', sensitive: true },
-  { key: 'content.delete-public', group: 'Manage', label: 'Delete published content for good', sensitive: true },
 ]
 
 export const roleAllows = (user, ability, record) => Boolean(abilities[ability]?.(user, record))
 
 export function can(user, ability, record) {
-  if (!user) return false
+  if (!user || (isAdministrator(user) && isContentAbility(ability))) return false
   const custom = user.custom?.[ability]
   if (custom === false) return false
   if (custom !== true) return roleAllows(user, ability, record)
@@ -67,12 +72,12 @@ export function can(user, ability, record) {
 }
 
 const needs = {
-  'content.view': 'a Viewer, Author, Reviewer, Editor or Super Admin',
-  'content.create': 'an Author, Editor or Super Admin',
-  'content.edit': 'the Author who wrote it, or an Editor or Super Admin of the same office',
-  'content.review': 'a Reviewer, Editor or Super Admin who did not write it',
-  'content.publish': 'an Editor or Super Admin of the same office',
-  'alert.manage': 'an Editor or Super Admin',
+  'content.view': 'a Viewer, Author, Reviewer or Editor',
+  'content.create': 'an Author or Editor',
+  'content.edit': 'the Author who wrote it, or an Editor of the same office',
+  'content.review': 'a Reviewer or Editor who did not write it',
+  'content.publish': 'an Editor of the same office',
+  'alert.manage': 'an Editor',
   reports: 'someone with the Case worker duty',
   applications: 'someone with the Case worker duty',
   connections: 'someone with the Data manager duty',

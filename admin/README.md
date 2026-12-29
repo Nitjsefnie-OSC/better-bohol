@@ -14,9 +14,10 @@ npm run dev
 Open http://localhost:3000/admin.
 
 - **Without a Clerk key**, it opens at once as "Local Developer". This works only with `npm run dev`: a built site without a key keeps the admin closed.
+- To work on the content screens there, set `VITE_LOCAL_ROLE=editor` in `.env`. Any role works.
 - **With a Clerk key** in `.env`, sign in with Clerk. Locally, use a `pk_test_` key, because Clerk accepts live keys only on the live site.
 
-You are Super Admin of your own browser. To try another role, add a person under **Users and roles** with the email address of a second Clerk account, then sign in with it in the same browser.
+You are Super Admin of your own browser. Administrators do not see content, so to write or publish, or to try another role, add a person under **Users and roles** with the email address of a second Clerk account, then sign in with it in the same browser.
 
 - **Settings, Delete everything** clears what this browser holds.
 - `npm test` checks the workflow and permission rules, with invented data from `tests/sampleData.js`. `npm run lint` checks the code.
@@ -58,7 +59,8 @@ To add a widget:
 - People who work in one office only write for that office.
 - Editing a published item changes a draft. Visitors keep seeing the published copy until the change is approved and published.
 - A person has one role, one office or all offices, extra duties, and custom permissions when the role does not fit.
-- Giving administrator access or a sensitive permission needs a second Super Admin. So does deleting published content for good.
+- Giving administrator access or a sensitive permission needs a second Super Admin. Deleting published content for good needs a second Editor.
+- Administrators and Super Admins run the site: people, settings, requests, data and logs. They never see content, pictures or alerts, and a custom permission cannot change that.
 - The last two Super Admins cannot be paused, removed or given a lower role, because each needs the other to confirm changes.
 
 The second-person rules for alerts, administrators and deletion are proposals and can still change.

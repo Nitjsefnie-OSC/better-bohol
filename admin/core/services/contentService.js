@@ -59,7 +59,7 @@ const clean = (type, data) => {
 export const create = (type, input) => write(db => {
   const data = clean(type, input)
   const user = need('content.create', { office: data.office }, `You can only add items for ${requireUser().office}.`)
-  if (type === 'alerts' && !can(user, 'alert.manage')) throw new ServiceError('Only an Editor or Super Admin can prepare alerts.', 'forbidden')
+  if (type === 'alerts' && !can(user, 'alert.manage')) throw new ServiceError('Only an Editor can prepare alerts.', 'forbidden')
   check(type, data, 'draft')
   const record = {
     id: newId(type), type, office: data.office || user.office.replace('all', 'Provincial information'), ownerId: user.id,
@@ -214,9 +214,9 @@ export const remove = id => write(db => {
   return record
 })
 
-// Anything that has been public needs two Super Admins: one asks, another confirms.
+// Anything that has been public needs two Editors: one asks, another confirms.
 export const requestDelete = id => change(id, 'asked to delete for good', record => {
-  const user = need('content.delete-public', record, 'Only a Super Admin can delete published content.')
+  const user = need('content.delete-public', record, 'Only an Editor can delete published content.')
   record.deleteRequest = { by: user.id, name: user.name, at: nowIso() }
 })
 
@@ -227,9 +227,9 @@ export const cancelDelete = id => change(id, 'cancelled a delete request', recor
 
 export const confirmDelete = id => write(db => {
   const record = find(db, id)
-  const user = need('content.delete-public', record, 'Only a Super Admin can delete published content.')
+  const user = need('content.delete-public', record, 'Only an Editor can delete published content.')
   if (!record.deleteRequest) throw new ServiceError('Nobody has asked to delete this.', 'state')
-  if (record.deleteRequest.by === user.id) throw new ServiceError('A second Super Admin has to confirm this.', 'forbidden')
+  if (record.deleteRequest.by === user.id) throw new ServiceError('A second Editor has to confirm this.', 'forbidden')
   db.records = db.records.filter(item => item.id !== id)
   log(db, user, 'deleted for good', record.data.title, `asked by ${record.deleteRequest.name}`)
   return record

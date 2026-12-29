@@ -2,7 +2,7 @@
 import { DUTIES, ROLES } from '../constants.js'
 import { slugify, validUrl } from '../contentTypes.js'
 import { getDb, log, newId, nowIso, read, ServiceError, write } from '../db.js'
-import { can, PERMISSIONS } from '../permissions.js'
+import { can, isAdministrator, isContentAbility, PERMISSIONS } from '../permissions.js'
 import { requireUser } from './authService.js'
 
 const invalid = (fields, message = 'Fix the marked fields, then try again.') => new ServiceError(message, 'invalid', fields)
@@ -19,7 +19,7 @@ const find = (list, id) => {
 const needsMatch = count => (count === 1 ? '1 place needs a person to match it.' : `${count} places need a person to match them.`)
 
 export const listMedia = () => {
-  requireUser()
+  requireUser('content.view')
   return read(db => db.media)
 }
 
@@ -233,7 +233,7 @@ const access = input => ({
   role: input.role,
   office: input.office || 'all',
   duties: (input.duties || []).filter(name => DUTIES[name]),
-  custom: Object.fromEntries(Object.entries(input.custom || {}).filter(([, value]) => typeof value === 'boolean')),
+  custom: Object.fromEntries(Object.entries(input.custom || {}).filter(([key, value]) => typeof value === 'boolean' && !(isAdministrator(input) && isContentAbility(key)))),
 })
 
 export const invite = input => write(db => {

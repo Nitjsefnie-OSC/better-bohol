@@ -5,7 +5,7 @@ export const DUTIES = { caseworker: 'Case worker', datamanager: 'Data manager', 
 
 // What each role and duty is for, in the words of the site map.
 export const ABOUT = {
-  viewer: 'reads drafts', author: 'writes own content', reviewer: 'approves others’ work', editor: 'edits and publishes', admin: 'users and settings', superadmin: 'everything',
+  viewer: 'reads drafts', author: 'writes own content', reviewer: 'approves others’ work', editor: 'edits and publishes', admin: 'people and settings, no content', superadmin: 'all administration, no content',
   caseworker: 'answers reports', datamanager: 'checks outside data', portalmanager: 'runs town portals',
 }
 

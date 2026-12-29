@@ -14,42 +14,42 @@ const mine = (db, user) => (can(user, 'content.view') ? db.records.filter(record
 
 export function tasksFor(db, user, now = Date.now()) {
   const tasks = []
-  const add = (id, text, from, days, to, action) => tasks.push({ id, text, from, days, to, action })
+  const add = (kind, id, text, from, days, to, action) => tasks.push({ kind, id, text, from, days, to, action })
   for (const record of mine(db, user)) {
     const { title } = record.data
     const from = TYPES[record.type].label
     if (record.deleteRequest && can(user, 'content.delete-public') && record.deleteRequest.by !== user.id) {
-      add(`delete-${record.id}`, `Confirm deleting “${title}”`, from, 0, recordPath(record), 'Open')
+      add('delete', `delete-${record.id}`, `Confirm deleting “${title}”`, from, 0, recordPath(record), 'Open')
     }
     if (record.type === 'alerts') {
-      if (record.stage === 'in_review' && can(user, 'alert.manage') && !touchedBy(record, user)) add(record.id, `Confirm alert “${title}”`, from, 0, recordPath(record), 'Confirm')
+      if (record.stage === 'in_review' && can(user, 'alert.manage') && !touchedBy(record, user)) add('alert', record.id, `Confirm alert “${title}”`, from, 0, recordPath(record), 'Confirm')
       continue
     }
-    if (record.stage === 'in_review' && can(user, 'content.review', record)) add(record.id, `Review “${title}”`, from, 0, `${recordPath(record)}/review`, 'Review')
-    else if (record.stage === 'approved' && can(user, 'content.publish', record)) add(record.id, `Publish “${title}”`, from, 1, recordPath(record), 'Open')
-    else if (record.stage === 'draft' && record.ownerId === user.id && record.comments.some(comment => comment.open)) add(record.id, `Make the changes asked on “${title}”`, from, 0, recordPath(record), 'Open')
+    if (record.stage === 'in_review' && can(user, 'content.review', record)) add('review', record.id, `Review “${title}”`, from, 0, `${recordPath(record)}/review`, 'Review')
+    else if (record.stage === 'approved' && can(user, 'content.publish', record)) add('publish', record.id, `Publish “${title}”`, from, 1, recordPath(record), 'Open')
+    else if (record.stage === 'draft' && record.ownerId === user.id && record.comments.some(comment => comment.open)) add('changes', record.id, `Make the changes asked on “${title}”`, from, 0, recordPath(record), 'Open')
     const recheck = recheckDue(record, now)
-    if (recheck && recheck.days <= 14 && can(user, 'content.publish', record)) add(`check-${record.id}`, `Check “${title}” against its source`, from, recheck.days, recordPath(record), 'Check')
+    if (recheck && recheck.days <= 14 && can(user, 'content.publish', record)) add('recheck', `check-${record.id}`, `Check “${title}” against its source`, from, recheck.days, recordPath(record), 'Check')
   }
   if (can(user, 'reports')) {
     for (const report of db.reports) {
       if (!['new', 'in_progress'].includes(report.status)) continue
-      add(report.id, `Answer report ${report.id}, ${report.title.toLowerCase()}`, 'Reports', dueDays(report.dueAt, now), `/admin/reports/${report.id}`, 'Open')
+      add('report', report.id, `Answer report ${report.id}, ${report.title.toLowerCase()}`, 'Reports', dueDays(report.dueAt, now), `/admin/reports/${report.id}`, 'Open')
     }
   }
   if (can(user, 'connections')) {
     for (const source of db.connections) {
-      if (['failed', 'attention'].includes(source.status)) add(source.id, `Fix “${source.name}”`, 'Connections', 0, '/admin/connections', 'Open')
+      if (['failed', 'attention'].includes(source.status)) add('connection', source.id, `Fix “${source.name}”`, 'Connections', 0, '/admin/connections', 'Open')
     }
   }
   if (can(user, 'portals')) {
     for (const portal of db.portals) {
-      if (portal.status === 'requested') add(portal.id, `Check the portal request from ${portal.town}`, 'Portals', dueDays(portal.reviewOn, now), '/admin/portals', 'Open')
+      if (portal.status === 'requested') add('portal', portal.id, `Check the portal request from ${portal.town}`, 'Portals', dueDays(portal.reviewOn, now), '/admin/portals', 'Open')
     }
   }
   if (can(user, 'users')) {
     for (const person of db.users) {
-      if (person.pending && user.role === 'superadmin' && person.pending.by !== user.id) add(`access-${person.id}`, `Confirm new access for ${person.name}`, 'Users', 0, '/admin/users', 'Open')
+      if (person.pending && user.role === 'superadmin' && person.pending.by !== user.id) add('access', `access-${person.id}`, `Confirm new access for ${person.name}`, 'Users', 0, '/admin/users', 'Open')
     }
   }
   return tasks.sort((a, b) => a.days - b.days)
@@ -77,9 +77,9 @@ export function healthFor(db, now = Date.now()) {
   const translatable = db.records.filter(record => TYPES[record.type].translatable && record.live && record.stage !== 'archived')
   const translated = translatable.filter(record => Object.values(record.live.i18n || {}).some(text => text.checked))
   return [
-    { label: 'Services checked in 6 months', part: checked.length, whole: services.length },
-    { label: 'Reports answered on time', part: onTime.length, whole: answered.length },
-    { label: 'Pages with a translation', part: translated.length, whole: translatable.length },
+    { key: 'checked', label: 'Services checked in 6 months', part: checked.length, whole: services.length },
+    { key: 'reports', label: 'Reports answered on time', part: onTime.length, whole: answered.length },
+    { key: 'translated', label: 'Pages with a translation', part: translated.length, whole: translatable.length },
   ]
 }
 

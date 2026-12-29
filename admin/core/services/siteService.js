@@ -311,6 +311,7 @@ export const removeUser = id => write(db => {
   if (reason) throw forbidden(reason)
   checkStays(db, user)
   db.users = db.users.filter(entry => entry.id !== id)
+  delete db.dashboards.users[id]
   log(db, actor, 'removed a person', user.name)
   return user
 })

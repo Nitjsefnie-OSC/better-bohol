@@ -1,103 +1,70 @@
-// Home: work that needs this person first, then the numbers, then what happened.
-import { ChevronDown, ClipboardCheck, FilePen, Globe, MessageSquareWarning, Plug, Plus, RefreshCw } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { TYPES } from '../../core/contentTypes.js'
-import { can } from '../../core/permissions.js'
-import { dueLabel, recordPath } from '../../core/selectors.js'
+// Home: the widgets this person chose, or the ones their role starts with.
+import { ChevronDown, LayoutDashboard, Plus } from 'lucide-react'
+import { useState } from 'react'
+import * as service from '../../core/services/dashboardService.js'
+import { getDb, now } from '../../core/db.js'
 import Menu from '../../shared/Menu.jsx'
-import { Badge, date, dateTime, PageHeader } from '../../shared/ui.jsx'
-import { Health } from '../manage/Analytics.jsx'
-import { useDashboard } from './useDashboard.js'
+import { useQuery, useSession } from '../../shared/hooks.js'
+import { Empty, Failure, Loading, PageHeader } from '../../shared/ui.jsx'
+import { createActions } from '../shell/nav.js'
+import DashboardEditor from './DashboardEditor.jsx'
+import Widget from './Widget.jsx'
 import './Dashboard.css'
 
-function Panel({ title, count, link, children }) {
-  return (
-    <section className="card panel">
-      <div className="panel-head">
-        <h2>{title}{count > 0 && <span className="count">{count}</span>}</h2>
-        {link && <Link to={link.to}>{link.label}</Link>}
-      </div>
-      {children}
-    </section>
-  )
+const today = new Intl.DateTimeFormat('en-PH', { dateStyle: 'full', timeZone: 'Asia/Manila' })
+const greeting = hour => (hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening')
+
+const load = async () => {
+  const [mine, widgets] = await Promise.all([service.getDashboard(), service.listWidgets()])
+  return { ...mine, widgets }
 }
 
 export default function Dashboard() {
-  const home = useDashboard()
-  const { user, tasks, drafts, summary, activity, create } = home
-  const content = can(user, 'content.view')
-  const edits = can(user, 'content.create')
+  const user = useSession()
+  const [editing, setEditing] = useState(false)
+  const query = useQuery(load)
+  const edit = <button type="button" className="btn" disabled={!query.data} onClick={() => setEditing(true)}><LayoutDashboard size={18} aria-hidden="true" />Edit dashboard</button>
+  if (query.error) return <Failure error={query.error} />
 
-  const metrics = [
-    content && { label: 'Published', icon: Globe, value: summary.published, to: '/admin/content?tab=published' },
-    content && { label: 'Drafts', icon: FilePen, value: summary.drafts, to: '/admin/content?tab=draft' },
-    content && { label: 'In review', icon: ClipboardCheck, value: summary.review, attention: summary.review > 0, to: '/admin/review?tab=in_review' },
-    content && { label: 'To recheck', icon: RefreshCw, value: summary.recheck, to: '/admin/content?tab=recheck' },
-    can(user, 'reports') && { label: 'Late reports', icon: MessageSquareWarning, value: summary.late, attention: summary.late > 0, to: '/admin/reports?tab=late' },
-    can(user, 'connections') && { label: 'Data to fix', icon: Plug, value: summary.problems, attention: summary.problems > 0, to: '/admin/connections' },
-  ].filter(Boolean)
+  // Shows the answer at once instead of waiting for the next load.
+  const finish = async work => {
+    const answer = await work
+    query.replace({ ...query.data, ...answer })
+    setEditing(false)
+    return answer
+  }
 
+  if (editing) {
+    const { layout, customized, widgets } = query.data
+    return (
+      <>
+        <PageHeader title="Edit dashboard" text="Only you see these changes" />
+        <DashboardEditor live saved={layout} widgets={widgets}
+          save={next => finish(service.saveDashboard(next))}
+          cancel={() => setEditing(false)}
+          reset={{
+            off: !customized, label: 'Reset to default', title: 'Reset to default?', text: 'Your own layout is removed and you get the dashboard of your role again.',
+            run: () => finish(service.resetDashboard()),
+          }} />
+      </>
+    )
+  }
+
+  const shown = query.data?.layout.filter(item => !item.hidden)
   return (
     <>
-      <PageHeader title={`${home.greeting}, ${user.name.split(' ')[0]}`} text={home.today}>
+      <PageHeader title={`${greeting(new Date(now()).getHours())}, ${user.name.split(' ')[0]}`} text={`${today.format(now())}. Your work and what needs you.`}>
+        {edit}
         <Menu
           label="Create new"
           className="btn primary"
           trigger={<><Plus size={18} aria-hidden="true" />Create new<ChevronDown size={14} aria-hidden="true" /></>}
-          groups={[create]}
+          groups={[createActions(user, getDb())]}
         />
       </PageHeader>
-
-      <div className={`panels ${edits ? '' : 'single'}`}>
-        <Panel title="Your tasks" count={tasks.length} link={content && { to: '/admin/review', label: 'Open review queue' }}>
-          {tasks.length === 0 && <p className="panel-empty">Nothing is waiting for you.</p>}
-          <ul className="feed">
-            {home.shownTasks.map(task => (
-              <li key={task.id}>
-                <span><Link to={task.to}>{task.text}</Link><span className="help">{task.from}</span></span>
-                <Badge tone={task.days < 0 ? 'problem' : task.days === 0 ? 'waiting' : 'info'}>{dueLabel(task.days)}</Badge>
-              </li>
-            ))}
-          </ul>
-          {tasks.length > 6 && <button type="button" className="btn" aria-expanded={home.all} onClick={() => home.setAll(!home.all)}>{home.all ? 'Show fewer' : `Show all ${tasks.length}`}</button>}
-        </Panel>
-
-        {edits && (
-          <Panel title="Continue editing" count={drafts.length} link={{ to: '/admin/content?tab=draft', label: 'View all drafts' }}>
-            {drafts.length === 0 && <p className="panel-empty">No drafts in progress.</p>}
-            <ul className="feed">
-              {drafts.slice(0, 6).map(record => (
-                <li key={record.id}>
-                  <span><Link to={recordPath(record)}>{record.data.title}</Link><span className="help">{TYPES[record.type].label}, {record.office}</span></span>
-                  <time dateTime={record.updatedAt}>{date(record.updatedAt)}</time>
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        )}
-      </div>
-
-      {metrics.length > 0 && (
-        <div className="metrics card" role="group" aria-label="Overview">
-          {metrics.map(({ label, icon: Icon, value, to, attention }) => (
-            <Link key={label} to={to} data-attention={attention || undefined}><span><Icon size={16} aria-hidden="true" />{label}</span><strong>{value}</strong></Link>
-          ))}
-        </div>
-      )}
-
-      <div className="panels">
-        <Panel title="Recent activity" link={can(user, 'activity') && { to: '/admin/activity', label: 'View activity log' }}>
-          {activity.length === 0 && <p className="panel-empty">Nothing has happened yet.</p>}
-          <ul className="feed">
-            {activity.map(entry => (
-              <li key={entry.id}><span><strong>{entry.userName}</strong> {entry.action} {entry.target}</span><time dateTime={entry.at}>{dateTime(entry.at)}</time></li>
-            ))}
-          </ul>
-        </Panel>
-        <Panel title="Site health" link={can(user, 'analytics') && { to: '/admin/analytics', label: 'See all numbers' }}>
-          <Health rows={home.health} />
-        </Panel>
-      </div>
+      {!shown && <Loading />}
+      {shown?.length === 0 && <div className="card"><Empty title="Your dashboard is empty" text="Choose Edit dashboard, then Add widget." /></div>}
+      {shown && <div className="dash"><ul className="dash-grid">{shown.map(item => <Widget key={item.key} item={item} />)}</ul></div>}
     </>
   )
 }

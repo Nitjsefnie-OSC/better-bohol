@@ -37,6 +37,20 @@ The admin is part of every build. `/admin` asks for a Clerk sign-in, but anyone 
 
 To add a field to a content type, change `core/contentTypes.js`. The list, editor, validation, review and preview all read from it.
 
+## Home dashboard
+
+Home is made of widgets. Everyone starts with the default of their role, then **Edit dashboard** lets them add, move, resize, hide, set up and remove widgets. **Reset to default** brings the role's dashboard back. People who may change settings edit the defaults under **Default dashboards**, which never replaces a dashboard somebody made.
+
+Layouts are saved in this browser, like everything else here. They follow a person to other devices once the backend has [its addresses](../docs/api-reference.md#home-dashboard).
+
+To add a widget:
+
+1. In `core/dashboard.js`, add it to `WIDGETS` with the permissions it `needs`, and add a function with the same key to `DATA`. Return only what the person may see.
+2. In `features/dashboard/registry.js`, give it an icon and a component. `feed()` is enough for a list.
+3. Add it to `DEFAULTS` if a role should start with it. Others find it under **Add widget**.
+
+`tests/dashboard.test.js` then tries it with every setting, for every kind of person.
+
 ## Rules it follows
 
 - Draft, In review, Approved, Published, Archived. Alerts go live when a second person confirms them.

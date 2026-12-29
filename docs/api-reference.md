@@ -210,6 +210,39 @@ In `siteService.js`.
 
 `cannotManage` and `mustStay` explain in the browser why a button is missing. The server must refuse for the same reasons. The log is written by the server itself: there is no address to add, change or delete an entry. `deleteEverything` only clears the browser, and goes away.
 
+### Home dashboard
+
+In `dashboardService.js`. Each person arranges widgets on Home. The widgets, their permissions, the layout checks and what each widget shows are in [admin/core/dashboard.js](../admin/core/dashboard.js), without any React.
+
+| Function | Address | Send | Answer | Who |
+| --- | --- | --- | --- | --- |
+| `getDashboard` | `GET /dashboard` | | `{ item: { layout, customized } }` | Any staff, always their own |
+| `listWidgets` | `GET /dashboard/widgets` | | `{ items: [Widget] }`, only what this person may use | Any staff |
+| `getWidgetData` | `GET /dashboard/widgets/:key?rows=5` | The widget's settings, in the query | `{ item }`, different for each widget | `needs` of the widget |
+| `saveDashboard` | `PUT /dashboard` | `{ layout }` | `{ item: { layout, customized } }`, or 400 `invalid`, or 403 `forbidden` | Any staff, always their own |
+| `resetDashboard` | `DELETE /dashboard` | | `{ item: { layout, customized } }`, now the default of the role | Any staff, always their own |
+| `getRoleDashboard` | `GET /dashboard/roles/:role` | | `{ item: { layout, changed, widgets } }` | `settings` |
+| `saveRoleDashboard` | `PUT /dashboard/roles/:role` | `{ layout }` | `{ item: { layout, changed, widgets } }` | `settings` |
+| `resetRoleDashboard` | `DELETE /dashboard/roles/:role` | | `{ item: { layout, changed, widgets } }`, the built-in default | `settings` |
+| `checkServer` | `GET /api/health` (Live) | | `{ status }` | Anyone |
+
+- **A layout** is a list in reading order: `[{ key, width, hidden, settings }]`. `width` is 4, 6, 8 or 12 twelfths of the row, and only what the widget allows. Changing a widget's settings is part of saving the layout.
+- **A layout never gives access.** Check `needs` when a layout is saved, when it is read, and again for every widget's data. Someone who loses a permission loses the widget at once.
+- **Refuse, do not repair**: unknown widgets, widths, settings and duplicates answer `invalid`, and nothing is saved.
+- **No address takes the id of another person.** The owner always comes from the session.
+- **Role defaults** may only hold widgets that everybody with that role can use. Changing one reaches people without their own layout, and never changes a layout somebody made.
+
+Suggested tables:
+
+| Table | Columns |
+| --- | --- |
+| `dashboard_role_defaults` | `role` (unique), `layout` (JSONB), `updated_by`, `updated_at`. No row means the built-in default. |
+| `dashboard_user_preferences` | `user_id` (unique, deleted with the person), `layout` (JSONB), `updated_at`. No row means the default of the role. |
+
+The list of widgets stays in code, because each one needs code to show it. A `dashboard_widgets` table would only be needed to turn widgets off without a release.
+
+What the widgets cannot show yet, because nothing collects it: page views, and which notifications someone has read.
+
 ## Data
 
 Ids are text. An empty date is `""` in the browser; in the database, use `NULL`.
@@ -294,7 +327,7 @@ Most dashboard screens load through `useQuery` and need no change when the API a
 | File | Needs |
 | --- | --- |
 | `features/shell/useShell.js` | Settings, for the menu |
-| `features/dashboard/useDashboard.js` | Tasks, drafts, numbers and recent activity. One `GET /api/admin/home` would save many requests. |
+| `features/dashboard/Dashboard.jsx` | Settings, for the **Create new** menu |
 | `features/dashboard/SearchResults.jsx`, `features/shell/Palette.jsx` | `GET /api/admin/search?query=` |
 | `features/manage/Analytics.jsx` | Counts, searches with no result, and feedback |
 | `features/manage/Settings.jsx` | The published items to feature |

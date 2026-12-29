@@ -124,10 +124,13 @@ Each row shows its title, a smaller second line, and its status. Give a row one 
 
 ### Home
 
-1. Your tasks, latest first
-2. Drafts to continue
-3. A row of totals, each linking to its list
-4. Recent activity
+Home is a grid of widgets that each person can arrange. The default of a role puts totals and tasks first.
+
+- A widget is one card with an icon, a title and one kind of information. Use the shared list for anything that is a list, and show five rows with a button for the rest.
+- Widths are a third, half, two thirds or full. Below about 930px of room the grid has two columns, and below about 610px one.
+- Each widget has its own loading, empty and error state, and a way to try again.
+- Moving, resizing and removing only happen in edit mode, where cards have a dashed border. Everything a pointer can do there also works with the keyboard.
+- Charts use the brand color for one series, and write every value beside its bar.
 
 ### Risky actions
 

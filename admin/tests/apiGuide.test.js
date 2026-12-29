@@ -5,6 +5,7 @@ import { test } from 'node:test'
 import { ROLES } from '../core/constants.js'
 import { TYPES } from '../core/contentTypes.js'
 import * as content from '../core/services/contentService.js'
+import * as dashboard from '../core/services/dashboardService.js'
 import * as requests from '../core/services/requestService.js'
 import * as site from '../core/services/siteService.js'
 
@@ -13,7 +14,7 @@ const reference = await page('api-reference.md')
 const guide = await page('api.md')
 
 test('docs/api-reference.md names every service function, content type and role', () => {
-  const functions = [content, requests, site].flatMap(service => Object.entries(service)).filter(([, value]) => typeof value === 'function').map(([name]) => name)
+  const functions = [content, dashboard, requests, site].flatMap(service => Object.entries(service)).filter(([, value]) => typeof value === 'function').map(([name]) => name)
   assert.ok(functions.length > 50)
   const missing = [...functions, ...Object.keys(TYPES), ...Object.keys(ROLES)].filter(name => !reference.includes(`\`${name}\``))
   assert.deepEqual(missing, [])

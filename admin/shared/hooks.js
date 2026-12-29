@@ -14,10 +14,14 @@ export function useSession() {
 }
 
 // Loads through a service and loads again after any change. Works the same once services call an API.
+// retry loads once more; replace shows an answer that a change already gave.
 export function useQuery(load, deps = []) {
   const revision = useDb()
   const key = JSON.stringify(deps)
   const [state, setState] = useState({})
+  const [attempt, setAttempt] = useState(0)
+  const retry = () => { setState({}); setAttempt(count => count + 1) }
+  const replace = data => setState({ key, data })
 
   useEffect(() => {
     let alive = true
@@ -27,10 +31,10 @@ export function useQuery(load, deps = []) {
     )
     return () => { alive = false }
     // load is a new function on every render, so deps says when to run it.
-  }, [revision, key])
+  }, [revision, key, attempt])
 
-  if (state.key !== key) return { loading: true }
-  return { loading: false, data: state.data, error: state.error }
+  if (state.key !== key) return { loading: true, retry, replace }
+  return { loading: false, data: state.data, error: state.error, retry, replace }
 }
 
 // Runs a change: blocks double clicks, shows the result and keeps field errors.

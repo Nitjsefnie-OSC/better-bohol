@@ -15,6 +15,7 @@ import { AllContent, Archive, ReviewQueue } from './features/content/Queues.jsx'
 import Review from './features/content/Review.jsx'
 import SearchDetails from './features/content/SearchDetails.jsx'
 import Dashboard from './features/dashboard/Dashboard.jsx'
+import RoleDashboards from './features/dashboard/RoleDashboards.jsx'
 import SearchResults from './features/dashboard/SearchResults.jsx'
 import Connections from './features/data/Connections.jsx'
 import Portals from './features/data/Portals.jsx'
@@ -99,7 +100,10 @@ export default function AdminApp() {
             {guard('analytics', <Route path="analytics" element={<Analytics />} />)}
             {guard('users', <Route path="users" element={<Users />} />)}
             {guard('activity', <Route path="activity" element={<Activity />} />)}
-            {guard('settings', <Route path="settings" element={<Settings />} />)}
+            {guard('settings', <>
+              <Route path="settings" element={<Settings />} />
+              <Route path="dashboards" element={<RoleDashboards />} />
+            </>)}
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes></Gate>

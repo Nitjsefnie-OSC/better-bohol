@@ -20,6 +20,8 @@ export const createEmpty = () => ({
     modules: { news: true, services: true, offices: true, events: true, documents: true, alerts: true, reports: true, applications: false },
     retention: { reports: '1 year after closing', staff: '1 year after leaving' },
   },
+  // Home layouts, kept apart: what each person made, and what a role starts with when it is not the built-in one.
+  dashboards: { users: {}, roles: {} },
   // Counted by the public site once the API can receive them.
   searches: [], feedback: { yes: 0, no: 0 },
 })
@@ -93,9 +95,14 @@ export function getDb() {
       cache = env.start(env.now())
       persist(cache)
     }
+    // Added later. Raising VERSION would delete what people already wrote.
+    cache.dashboards ??= { users: {}, roles: {} }
   }
   return cache
 }
+
+// How full this browser's storage is. Browsers allow about 5 million characters for a site.
+export const storageUse = () => ({ used: (env.storage.getItem(KEY) || '').length, limit: 5_000_000 })
 
 // Another tab saved: read again.
 export function reload() {

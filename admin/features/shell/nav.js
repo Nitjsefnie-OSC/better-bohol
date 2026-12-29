@@ -1,6 +1,6 @@
 // Menu groups, icons and who sees them. The sidebar and Ctrl+K search read this.
 import {
-  Activity, Archive, CalendarDays, ChartColumn, ClipboardCheck, ClipboardList, FileText, House, Image, Landmark, ListChecks,
+  Activity, Archive, CalendarDays, ChartColumn, ClipboardCheck, ClipboardList, FileText, House, Image, Landmark, LayoutDashboard, ListChecks,
   MapPinned, MessageSquareWarning, Newspaper, Plug, Settings, Siren, Users,
 } from 'lucide-react'
 import { TYPES } from '../../core/contentTypes.js'
@@ -34,6 +34,7 @@ export function navigation(user, db) {
       { to: '/admin/analytics', label: 'Analytics', icon: ChartColumn, show: can(user, 'analytics') },
       { to: '/admin/users', label: 'Users and roles', icon: Users, show: can(user, 'users') },
       { to: '/admin/activity', label: 'Activity log', icon: Activity, show: can(user, 'activity') },
+      { to: '/admin/dashboards', label: 'Default dashboards', icon: LayoutDashboard, show: can(user, 'settings') },
       { to: '/admin/settings', label: 'Settings', icon: Settings, show: can(user, 'settings') },
     ] },
   ].map(group => ({ ...group, items: group.items.filter(item => item.show) })).filter(group => group.items.length)

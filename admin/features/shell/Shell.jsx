@@ -1,12 +1,11 @@
 // Sidebar, header and the space the screens sit in.
-import { UserButton } from '@clerk/react'
 import {
-  ChevronDown, Keyboard, Menu as MenuIcon, PanelLeftClose, PanelLeftOpen, Rows3, Search, Settings2, WifiOff, X,
+  ChevronDown, Keyboard, LogOut, Menu as MenuIcon, PanelLeftClose, PanelLeftOpen, Rows3, Search, UserCog, WifiOff, X,
 } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import logo from '../../../src/assets/logo.webp'
-import { signInAvailable } from '../../../src/session.jsx'
+import { signInAvailable, useAccountActions, useProfile } from '../../../src/session.jsx'
 import Menu from '../../shared/Menu.jsx'
 import Palette from './Palette.jsx'
 import { useShell } from './useShell.js'
@@ -29,6 +28,8 @@ function Shortcuts({ close }) {
 export default function Shell() {
   const shell = useShell()
   const { rail, user } = shell
+  const { user: account } = useProfile()
+  const clerk = useAccountActions()
 
   return (
     <div className="shell" data-rail={rail || undefined} data-compact={shell.compact || undefined}>
@@ -41,20 +42,22 @@ export default function Shell() {
         <button type="button" className="search-trigger" aria-keyshortcuts="Control+K Meta+K" onClick={() => shell.setSearching(true)}>
           <Search size={16} aria-hidden="true" /><span>Search<span className="visually-hidden"> content, reports, people</span></span><kbd aria-hidden="true">Ctrl K</kbd>
         </button>
-        {/* The account itself, with Sign out, is in Clerk's own menu next to this one. */}
+        {/* One menu for the account in Clerk and the choices kept in this browser. */}
         <Menu
-          label="Dashboard options"
-          trigger={<Settings2 size={20} aria-hidden="true" />}
-          heading={<><strong>{user.name}</strong><span className="help">{shell.role}</span><span className="help">{user.email}</span></>}
+          label="Account and options"
+          className="account"
+          trigger={account?.imageUrl ? <img src={account.imageUrl} alt="" width="34" height="34" /> : <span aria-hidden="true">{user.name.charAt(0).toUpperCase()}</span>}
+          heading={<><strong>{user.name}</strong><span className="help">{shell.role}</span>{user.email !== user.name && <span className="help">{user.email}</span>}</>}
           groups={[
+            [signInAvailable && { label: 'Manage account', icon: UserCog, onSelect: () => clerk.openUserProfile() }],
             [
               { label: 'Compact lists', icon: Rows3, checked: shell.compact, onSelect: shell.toggleCompact },
               import.meta.env.DEV && { label: 'Pretend to be offline', icon: WifiOff, checked: shell.offline, onSelect: shell.toggleOffline },
               { label: 'Keyboard shortcuts', icon: Keyboard, onSelect: () => shell.setHelping(true) },
             ],
+            [signInAvailable && { label: 'Sign out', icon: LogOut, onSelect: () => clerk.signOut({ redirectUrl: '/' }) }],
           ]}
         />
-        {signInAvailable && <UserButton />}
       </header>
 
       <aside id="admin-menu" className={`side ${shell.open ? 'open' : ''}`}>

@@ -1,20 +1,93 @@
-.adm .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; }
-.adm .panels.single { grid-template-columns: minmax(0, 1fr); }
-.adm .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: .5rem; }
-.adm .panel-head h2 { margin: 0; }
+/* The grid follows the space it has, not the window, so it also fits beside the narrow or wide menu. */
+.adm .dash { container-type: inline-size; }
+.adm .dash-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.adm .dash-grid > li { position: relative; min-width: 0; }
+@container (min-width: 38rem) {
+  .adm .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adm .dash-grid > :is([data-width='8'], [data-width='12']) { grid-column: 1 / -1; }
+}
+@container (min-width: 58rem) {
+  .adm .dash-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .adm .dash-grid > [data-width='4'] { grid-column: span 4; }
+  .adm .dash-grid > [data-width='6'] { grid-column: span 6; }
+  .adm .dash-grid > [data-width='8'] { grid-column: span 8; }
+}
+
+.adm .widget { position: relative; height: 100%; margin: 0; }
+.adm .widget-head { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin-bottom: .75rem; }
+.adm .widget-head h2 { display: flex; flex: 1; align-items: center; gap: .5rem; min-width: min(9rem, 100%); margin: 0; }
+.adm .widget-head h2 svg { flex: none; color: var(--brand); }
+.adm .widget-head .badge { margin: 0; }
+.adm .widget h3 { margin: 0 0 .35rem; font-size: 1rem; }
+.adm .widget-group + .widget-group { margin-top: 1rem; }
+.adm .widget-more { margin: .75rem 0 0; }
+.adm .widget-body > :last-child { margin-bottom: 0; }
+
 .adm .panel-empty { color: var(--muted); }
 .adm .feed { margin: 0 0 .75rem; padding: 0; list-style: none; }
-.adm .feed li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.adm .feed li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
 .adm .feed li:last-child { border-bottom: 0; }
-.adm .feed li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-.adm .feed .badge { flex: none; margin: 0; }
+.adm .feed li > span:first-child { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.adm .feed .badge { margin: 0; }
 .adm .feed a { display: inline-block; padding-block: .15rem; }
-.adm .feed time { flex: none; max-width: 45%; color: var(--muted); font-size: .9rem; text-align: right; }
-.adm .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr)); gap: 1px; padding: 0; overflow: hidden; background: var(--line); }
-.adm .metrics a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 3.5rem; padding: .5rem 1.1rem; background: #fff; color: var(--text); text-decoration: none; }
-.adm .metrics a:hover { background: var(--surface); }
+.adm .row-side { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .25rem .6rem; }
+.adm .feed time { color: var(--muted); font-size: .9rem; }
+
+.adm .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: .5rem; }
+.adm .metrics a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; min-height: 3.5rem; padding: .5rem .9rem; border-radius: .5rem; background: var(--surface); color: var(--text); text-decoration: none; }
+.adm .metrics a:hover { background: #e6ecfa; }
 .adm .metrics a[data-attention] { background: #e6ecfa; color: var(--brand); }
 .adm .metrics span { display: flex; align-items: center; gap: .5rem; }
+.adm .metrics svg { flex: none; }
 .adm .metrics strong { font-family: var(--heading-font); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
 
-@media (max-width: 64rem) { .adm .panels { grid-template-columns: minmax(0, 1fr); } }
+/* Charts: one series, so one color. Every value is written beside its bar. */
+.adm .amounts { margin: 0 0 .75rem; padding: 0; list-style: none; }
+.adm .amounts li { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding-block: .25rem; }
+.adm .amounts li > span:first-child { overflow-wrap: anywhere; }
+.adm .amount { display: block; border-left: 1px solid #7d8aa3; }
+.adm .amount i { display: block; height: 1rem; border-radius: 0 4px 4px 0; background: var(--brand); }
+.adm .amounts strong { min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.adm .months { display: flex; align-items: flex-end; margin: 0; padding: 0; list-style: none; }
+.adm .months li { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
+.adm .months i { display: block; width: min(1.5rem, 70%); border-radius: 4px 4px 0 0; background: var(--brand); }
+.adm .months .month { width: 100%; padding-top: .25rem; border-top: 1px solid #7d8aa3; color: var(--muted); font-size: .9rem; text-align: center; white-space: nowrap; }
+.adm .widget-body { container-type: inline-size; }
+@container (max-width: 28rem) { .adm .months[data-many] li:nth-child(even) .month { color: transparent; } }
+.adm .totals { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0 0 1rem; }
+.adm .totals dt { color: var(--muted); }
+.adm .totals dd { margin: 0; font-family: var(--heading-font); font-size: 1.4rem; font-weight: 700; }
+
+/* Editing */
+.adm .dash-bar { position: sticky; z-index: 20; top: var(--bar); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: .75rem; background: #fff; }
+.adm .dash-gap { flex: 1; }
+.adm #move-help { margin-bottom: .75rem; }
+/* Moving with the keyboard must not leave a widget under the bar. */
+.adm .editing > li { scroll-margin-block: 9rem 1rem; }
+.adm .editing .card { border: 2px dashed #7d8aa3; }
+.adm .editing .widget-head { margin-inline: -.5rem; }
+.adm .editing .widget-body { max-height: 9rem; overflow: hidden; opacity: .75; mask-image: linear-gradient(#000 65%, transparent); }
+.adm .editing > [data-hidden] .widget-body { display: none; }
+.adm .editing > [data-hidden] .card { background: var(--surface); }
+.adm .editing > [data-dragged] { opacity: .45; }
+.adm .editing > [data-dragged] .card { border-color: var(--brand); }
+.adm .widget-handle { cursor: grab; touch-action: none; }
+.adm [data-dragging], .adm [data-dragging] .widget-handle { cursor: grabbing; user-select: none; }
+.adm .widget-controls { display: flex; flex-wrap: wrap; align-items: center; margin-left: auto; }
+/* One column has only one width. */
+.adm .widget-width { display: none; align-items: center; gap: .35rem; }
+@container (min-width: 38rem) { .adm .widget-width { display: flex; } }
+.adm .widget-edge { position: absolute; top: 25%; right: -.55rem; bottom: 25%; display: none; width: 1rem; cursor: ew-resize; touch-action: none; }
+.adm .widget-edge::before { content: ''; position: absolute; inset: 0 .3rem; border-radius: 1rem; background: var(--brand); }
+@container (min-width: 58rem) { .adm .widget-edge { display: block; } }
+.adm .dash-grid > [data-drop]::before { content: ''; position: absolute; z-index: 5; top: 0; bottom: 0; left: -.8rem; width: 5px; border-radius: 1rem; background: var(--brand); }
+.adm .dash-grid > [data-drop^='after']::before { right: -.8rem; left: auto; }
+.adm .dash-grid > [data-drop$='wide']::before { top: -.8rem; right: 0; bottom: auto; left: 0; width: auto; height: 5px; }
+.adm .dash-grid > [data-drop='after wide']::before { top: auto; bottom: -.8rem; }
+.adm .drag-chip { position: fixed; z-index: 90; top: 0; left: 0; padding: .4rem .8rem; border-radius: .5rem; background: var(--brand); color: #fff; font-weight: 600; pointer-events: none; }
+.adm.library { width: min(42rem, calc(100vw - 2rem)); }
+.adm .library .rows li { flex-wrap: nowrap; }
+.adm .library .rows li > span { flex: 1; min-width: 0; }
+.adm .library .rows svg { flex: none; color: var(--brand); }
+.adm .library .btn svg { color: inherit; }
+@media (max-width: 40rem) { .adm .dash-bar { position: static; } }

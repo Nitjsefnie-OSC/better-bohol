@@ -197,6 +197,7 @@ A few screens read the browser's copy directly and need a little more work. They
 - [ ] **Content:** news, services, offices, events, documents and alerts
 - [ ] **Pictures**
 - [ ] **People and settings**
+- [ ] **Home dashboard:** [layouts and widgets](api-reference.md#home-dashboard). Until then a layout stays in one browser and does not follow the person to another device.
 - [ ] **Outside data and town portals**
 - [ ] **Reports and applications:** last, because they hold residents' personal details
 

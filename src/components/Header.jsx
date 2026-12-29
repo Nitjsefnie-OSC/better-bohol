@@ -1,10 +1,8 @@
-import { UserButton } from '@clerk/react'
 import { ArrowRight, ChevronDown, Menu, Search, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.webp'
-import { SignedIn, SignedOut } from '../session.jsx'
-import { useApi } from '../useApi.js'
+import { signInAvailable } from '../session.jsx'
 import { headerButton, menu, menuLinks, site } from '../site.js'
 import Accessibility from './Accessibility.jsx'
 import Clock from './Clock.jsx'
@@ -88,10 +86,10 @@ function Dropdown({ item, open, onToggle }) {
   )
 }
 
-// Shown only while signed in. The API adds the account to its database the first time this is asked.
-function Account() {
-  useApi('/api/me')
-  return <span className="header-account"><UserButton /></span>
+// The public site looks the same for everyone, signed in or not. The account menu is only in the
+// dashboard. For people already signed in, the login page goes straight there.
+function LoginButton({ className, children }) {
+  return signInAvailable && <Link translate="no" className={`${className} notranslate`} to={headerButton.to}>{headerButton.label}{children}</Link>
 }
 
 // The bar looks the same in every language, so Google Translate skips the parts marked
@@ -150,12 +148,7 @@ export default function Header() {
               <Search size=".95rem" aria-hidden="true" />
             </NavLink>
             {/* Small screens show the button here instead of in the bar. */}
-            <SignedOut>
-              <Link translate="no" className="nav-item nav-button notranslate" to={headerButton.to}>
-                {headerButton.label}
-                <ArrowRight size="1rem" aria-hidden="true" />
-              </Link>
-            </SignedOut>
+            <LoginButton className="nav-item nav-button"><ArrowRight size="1rem" aria-hidden="true" /></LoginButton>
           </nav>
           <div className="header-tools">
             {menuLinks.map(({ to, label }) => <Link key={to} translate="no" className="menu-link notranslate" to={to}>{label}</Link>)}
@@ -166,14 +159,8 @@ export default function Header() {
         <div className="header-info">
           <Weather />
           <Clock />
-          {/* The signed-in user's avatar replaces the Login button. */}
-          <SignedIn>
-            <Account />
-          </SignedIn>
         </div>
-        <SignedOut>
-          <Link translate="no" className="button notranslate" to={headerButton.to}>{headerButton.label}</Link>
-        </SignedOut>
+        <LoginButton className="button" />
       </div>
     </header>
   )

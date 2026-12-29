@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useSession as useClerkSession } from '../../../src/session.jsx'
-import { loginPath } from '../../../src/site.js'
 import { getDb, isSimulatingOffline, setOffline } from '../../core/db.js'
 import { describeUser } from '../../core/permissions.js'
 import * as auth from '../../core/services/authService.js'
@@ -26,7 +24,6 @@ function useStored(key, initial) {
 export function useShell() {
   useDb()
   const user = useSession()
-  const { signOut: clerkSignOut } = useClerkSession()
   const db = getDb()
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -92,9 +89,8 @@ export function useShell() {
     toggleGroup: (label, isOpen) => setClosed(isOpen ? closed.filter(item => item !== label) : [...new Set([...closed, label])]),
     toggleOffline: () => setOffline(!isSimulatingOffline()),
     viewAs: id => auth.viewAs(id),
+    // For the demo sign-in only. Clerk's menu signs out of a real account, and ClerkGate then ends the demo session.
     signOut: async () => {
-      // The demo session ends with it: see ClerkGate.
-      if (clerkSignOut) return clerkSignOut({ redirectUrl: loginPath })
       await auth.signOut()
       navigate('/admin/login')
     },

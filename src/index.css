@@ -69,7 +69,6 @@ time { color: var(--muted); font-size: .9rem; }
 .dropdown small { margin-top: .2rem; color: var(--muted); font-size: .76rem; }
 .dropdown-all { align-items: center; justify-content: end; gap: .5rem; margin-top: .6rem; padding: .75rem .6rem .4rem; border-top: 1px solid var(--line); font-size: .85rem; font-weight: 700; }
 .header-info { display: flex; align-items: center; white-space: nowrap; line-height: 1.35; }
-.header-account { display: flex; margin-left: 1rem; }
 .header-tools { display: flex; align-items: center; gap: var(--space); }
 .language { position: relative; display: flex; align-items: center; }
 .language select { width: 5.75rem; min-height: 2.25rem; padding: 0 1.5rem 0 .55rem; border: 1px solid #8ca2b7; border-radius: .25rem; background: #fff; color: var(--text); font: inherit; font-size: .82rem; text-overflow: ellipsis; appearance: none; cursor: pointer; }
@@ -120,8 +119,12 @@ time { color: var(--muted); font-size: .9rem; }
   .site-header { --tools: clamp(.9rem, 12vw - 8.6rem, 1.75rem); }
   .header-tools { gap: var(--tools); }
   .header-info, .site-header .button { margin-left: calc(var(--tools) - var(--space)); }
-  .header-account { margin-left: var(--tools); }
-  .weather { padding-right: calc(var(--tools) * .55); margin-right: calc(var(--tools) * .55); }
+  /* A long description of the weather is shortened when there is no room for it. */
+  .header-info { min-width: 0; }
+  .clock { flex: none; }
+  .weather { grid-template-columns: minmax(0, auto); min-width: 0; padding-right: calc(var(--tools) * .55); margin-right: calc(var(--tools) * .55); }
+  .weather-now { max-width: 100%; }
+  .weather-now span { overflow: hidden; text-overflow: ellipsis; }
 }
 
 /* Phones and tablets: the Menu button opens the menu, links, accessibility and language as one list. */

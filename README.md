@@ -77,7 +77,7 @@ To run both, start the backend with `npm run dev` in its folder, then start the 
 
 ## Sign-in
 
-[Clerk](https://clerk.com) handles accounts and passwords; this repository only shows its components. The header shows the **Login** button while signed out and the user's avatar once signed in; `/auth/v1/login` renders the sign-in page, and `/login` redirects there. After signing in, people go to `/admin`, or to the page on this site given in `sysparm_url`, as in `/auth/v1/login?sysparm_url=/admin/news`. Signed-in requests to the API carry the Clerk session as a bearer token, which the backend verifies.
+[Clerk](https://clerk.com) handles accounts and passwords; this repository only shows its components. The public site looks the same whether or not someone is signed in: the header always shows **Login**, which takes signed-in people straight to the dashboard. Clerk's account menu is only in the dashboard; `/auth/v1/login` renders the sign-in page, and `/login` redirects there. After signing in, people go to `/admin`, or to the page on this site given in `sysparm_url`, as in `/auth/v1/login?sysparm_url=/admin/news`. Signed-in requests to the API carry the Clerk session as a bearer token, which the backend verifies.
 
 The site needs the publishable key for sign-in. Without it, everything else still works. Set it in `.env`:
 

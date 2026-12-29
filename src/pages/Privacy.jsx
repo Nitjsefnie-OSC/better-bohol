@@ -47,7 +47,7 @@ const sections = [
     title: 'Changing or deleting your account',
     body: (
       <>
-        <p>To see or change your details, sign in, select your picture at the top of the page, then “Manage account”. You can delete your account there too, under “Security”.</p>
+        <p>To see or change your details, sign in to open the dashboard, select your picture at the top of the page, then “Manage account”. You can delete your account there too, under “Security”.</p>
         <p>This changes or deletes what Clerk holds. The copy on our server does not change by itself yet. We keep it until you ask us to correct or delete it. To ask, email <EmailLink>{emails.privacy.address}</EmailLink> from the address on your account.</p>
       </>
     ),

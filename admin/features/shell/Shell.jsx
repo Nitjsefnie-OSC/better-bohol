@@ -1,10 +1,12 @@
 // Sidebar, header and the space the screens sit in.
+import { UserButton } from '@clerk/react'
 import {
-  ChevronDown, Keyboard, LogOut, Menu as MenuIcon, PanelLeftClose, PanelLeftOpen, Rows3, Search, UserCog, WifiOff, X,
+  ChevronDown, Keyboard, LogOut, Menu as MenuIcon, PanelLeftClose, PanelLeftOpen, Rows3, Search, Settings2, UserCog, WifiOff, X,
 } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import logo from '../../../src/assets/logo.webp'
+import { signInAvailable } from '../../../src/session.jsx'
 import AccountDialog from '../account/AccountDialog.jsx'
 import Menu from '../../shared/Menu.jsx'
 import Palette from './Palette.jsx'
@@ -49,10 +51,11 @@ export default function Shell() {
             </select>
           </label>
         </div>
+        {/* With Clerk, its own menu next to this one has the real account and Sign out. */}
         <Menu
-          label={`Account menu for ${user.name}`}
-          className="account"
-          trigger={<><span className="avatar" aria-hidden="true">{user.name.charAt(0)}</span><ChevronDown size={14} aria-hidden="true" /></>}
+          label={signInAvailable ? 'Dashboard options' : `Account menu for ${user.name}`}
+          className={signInAvailable ? 'icon-btn' : 'account'}
+          trigger={signInAvailable ? <Settings2 size={20} aria-hidden="true" /> : <><span className="avatar" aria-hidden="true">{user.name.charAt(0)}</span><ChevronDown size={14} aria-hidden="true" /></>}
           heading={<><strong>{user.name}</strong><span className="help">{shell.role}</span><span className="help">{user.email}</span></>}
           groups={[
             [{ label: 'User settings', icon: UserCog, onSelect: () => shell.setEditingAccount(true) }],
@@ -61,9 +64,10 @@ export default function Shell() {
               { label: 'Pretend to be offline', icon: WifiOff, checked: shell.offline, onSelect: shell.toggleOffline },
               { label: 'Keyboard shortcuts', icon: Keyboard, onSelect: () => shell.setHelping(true) },
             ],
-            [{ label: 'Sign out', icon: LogOut, onSelect: shell.signOut }],
+            [!signInAvailable && { label: 'Sign out', icon: LogOut, onSelect: shell.signOut }],
           ]}
         />
+        {signInAvailable && <UserButton />}
       </header>
 
       <aside id="admin-menu" className={`side ${shell.open ? 'open' : ''}`}>

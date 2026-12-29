@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useAddressFilter } from '../addressFilter.js'
 import PageTitle from '../components/PageTitle.jsx'
 import TopicList from '../components/TopicList.jsx'
 import { serviceGroups } from '../data/services.js'
@@ -12,8 +13,9 @@ export default function Services() {
 
 function Directory() {
   const searchInput = useRef(null)
-  const [query, setQuery] = useState('')
-  const [category, setCategory] = useState('')
+  const [query, setQuery] = useAddressFilter('q')
+  const [wanted, setCategory] = useAddressFilter('category')
+  const category = serviceGroups.some(group => group.title === wanted) ? wanted : ''
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
   const groups = serviceGroups
     .filter(group => !category || group.title === category)
@@ -43,7 +45,7 @@ function Directory() {
         <label>Category
           <select value={category} onChange={event => setCategory(event.target.value)}>
             <option value="">All categories</option>
-            {serviceGroups.map(group => <option key={group.title}>{group.title}</option>)}
+            {serviceGroups.map(group => <option key={group.title} value={group.title}>{group.title}</option>)}
           </select>
         </label>
         {(words.length > 0 || category) && (

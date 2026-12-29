@@ -130,7 +130,7 @@ The codes the API can answer with are listed in the [backend README](https://git
 
 ### Working with the API
 
-The [API guide](docs/api.md) lists every address this website uses, those the admin still needs, and how to connect them.
+Start with the [API guide](docs/api.md). It explains in plain words how the website and the backend work together. The [API reference](docs/api-reference.md) lists every address, field and error.
 
 ## Deployment
 

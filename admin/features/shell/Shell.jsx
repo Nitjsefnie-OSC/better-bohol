@@ -41,7 +41,6 @@ export default function Shell() {
         <button type="button" className="search-trigger" aria-keyshortcuts="Control+K Meta+K" onClick={() => shell.setSearching(true)}>
           <Search size={16} aria-hidden="true" /><span>Search<span className="visually-hidden"> content, reports, people</span></span><kbd aria-hidden="true">Ctrl K</kbd>
         </button>
-        <span className="tag" title="Publishing here does not change the public website yet.">Saved only in this browser</span>
         {/* The account itself, with Sign out, is in Clerk's own menu next to this one. */}
         <Menu
           label="Dashboard options"

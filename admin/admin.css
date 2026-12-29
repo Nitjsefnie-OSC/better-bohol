@@ -51,7 +51,6 @@
 .adm .badge.info, .adm .banner.info { background: #e6ecfa; color: #003399; }
 .adm .badge.neutral { background: #eceff5; color: #3d465c; }
 .adm .badge.dot::before { content: ''; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; background: currentColor; }
-.adm .tag { flex: none; padding: .15rem .6rem; border-radius: .3rem; background: #fff1cc; color: #6b4100; font-size: .9rem; font-weight: 600; white-space: nowrap; }
 .adm .menu { position: fixed; inset: auto; min-width: 13rem; max-width: 20rem; max-height: calc(100dvh - 1rem); margin: 0; padding: .35rem; overflow-y: auto; border: 1px solid var(--line); border-radius: .75rem; background: #fff; box-shadow: 0 .75rem 2rem rgb(0 20 80 / .18); color: var(--text); text-align: left; }
 .adm .menu-heading { padding: .5rem .75rem .75rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .adm .menu-group + .menu-group { margin-top: .35rem; padding-top: .35rem; border-top: 1px solid var(--line); }

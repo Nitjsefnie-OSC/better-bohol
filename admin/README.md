@@ -51,6 +51,6 @@ The second-person rules for alerts, administrators and deletion are proposals an
 
 ## Connecting a real backend
 
-The [API guide](../docs/api.md) lists every address the admin needs, with its data, errors and permissions, and the steps to connect it. `npm test` fails when a service function is missing from the guide.
+The [API guide](../docs/api.md) explains the steps. The [API reference](../docs/api-reference.md) lists every address the admin needs, with its data, errors and permissions. `npm test` fails when a service function is missing from the reference.
 
 For layout, color and components, see the [admin design guide](../docs/design-system/design-system.md).

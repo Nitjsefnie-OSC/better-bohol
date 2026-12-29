@@ -26,7 +26,7 @@ import Transparency from './pages/Transparency.jsx'
 import Travel from './pages/Travel.jsx'
 import { loginPath } from './site.js'
 
-// The admin prototype is open to everyone: demo accounts, sample data kept in the visitor's browser.
+// The admin opens for anyone who signs in. What they write stays in their own browser until the API can save it.
 const AdminApp = lazy(() => import('../admin/AdminApp.jsx'))
 
 // Loaded only when opened, because it brings the figures of every barangay.

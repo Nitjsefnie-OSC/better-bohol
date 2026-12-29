@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { getDb, isSimulatingOffline, setOffline } from '../../core/db.js'
 import { describeUser } from '../../core/permissions.js'
-import * as auth from '../../core/services/authService.js'
 import { useDb, useSession } from '../../shared/hooks.js'
 import { createActions, navigation } from './nav.js'
 
@@ -25,12 +24,10 @@ export function useShell() {
   useDb()
   const user = useSession()
   const db = getDb()
-  const navigate = useNavigate()
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const [searching, setSearching] = useState(false)
   const [helping, setHelping] = useState(false)
-  const [editingAccount, setEditingAccount] = useState(false)
   const [rail, setRail] = useStored('bb-admin-rail', false)
   const [compact, setCompact] = useStored('bb-admin-compact', false)
   const [closed, setClosed] = useStored('bb-admin-nav-closed', [])
@@ -77,10 +74,9 @@ export function useShell() {
   }, [open])
 
   return {
-    user, role: describeUser(user), main, menu, open, searching, setSearching, helping, setHelping, editingAccount, setEditingAccount, rail, compact, closed,
+    user, role: describeUser(user), main, menu, open, searching, setSearching, helping, setHelping, rail, compact, closed,
     nav: navigation(user, db),
     create: createActions(user, db),
-    accounts: db.users.filter(item => item.status === 'active').map(item => ({ id: item.id, label: `${describeUser(item)} (${item.name.split(' ')[0]})` })),
     offline: isSimulatingOffline(),
     toggle: () => setOpen(current => !current),
     close: () => setOpen(false),
@@ -88,11 +84,5 @@ export function useShell() {
     toggleCompact: () => setCompact(!compact),
     toggleGroup: (label, isOpen) => setClosed(isOpen ? closed.filter(item => item !== label) : [...new Set([...closed, label])]),
     toggleOffline: () => setOffline(!isSimulatingOffline()),
-    viewAs: id => auth.viewAs(id),
-    // For the demo sign-in only. Clerk's menu signs out of a real account, and ClerkGate then ends the demo session.
-    signOut: async () => {
-      await auth.signOut()
-      navigate('/admin/login')
-    },
   }
 }

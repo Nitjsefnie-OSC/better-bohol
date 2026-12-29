@@ -1,4 +1,4 @@
-// The public site as a visitor would see it, built only from published sample content.
+// The public site as a visitor would see it, built only from published content.
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import logo from '../../../src/assets/logo.webp'
@@ -48,7 +48,7 @@ export default function SitePreview() {
       <PageHeader title="Public site preview" text="Only published content appears here" />
       <Tabs label="Width" tabs={[{ key: 'wide', label: 'Computer' }, { key: 'phone', label: 'Phone' }]} value={width} onChange={setWidth} />
       <Card className={width === 'phone' ? 'phone-frame' : ''}>
-        <p className="banner waiting">Sample data. Nothing here is an official announcement.</p>
+        <p className="banner waiting">Preview only. The public website does not show this content yet.</p>
         <p><img src={logo} alt="Better Bohol" width="180" /></p>
         <Tabs label="Public pages" tabs={[{ key: 'home', label: 'Home' }, ...on.map(type => ({ key: type, label: TYPES[type].label }))]} value={page} onChange={go} />
         {alerts.map(({ record, view }) => <AlertBanner key={record.id} data={view.data} />)}

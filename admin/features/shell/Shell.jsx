@@ -1,13 +1,12 @@
 // Sidebar, header and the space the screens sit in.
 import { UserButton } from '@clerk/react'
 import {
-  ChevronDown, Keyboard, LogOut, Menu as MenuIcon, PanelLeftClose, PanelLeftOpen, Rows3, Search, Settings2, UserCog, WifiOff, X,
+  ChevronDown, Keyboard, Menu as MenuIcon, PanelLeftClose, PanelLeftOpen, Rows3, Search, Settings2, WifiOff, X,
 } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import logo from '../../../src/assets/logo.webp'
 import { signInAvailable } from '../../../src/session.jsx'
-import AccountDialog from '../account/AccountDialog.jsx'
 import Menu from '../../shared/Menu.jsx'
 import Palette from './Palette.jsx'
 import { useShell } from './useShell.js'
@@ -42,29 +41,18 @@ export default function Shell() {
         <button type="button" className="search-trigger" aria-keyshortcuts="Control+K Meta+K" onClick={() => shell.setSearching(true)}>
           <Search size={16} aria-hidden="true" /><span>Search<span className="visually-hidden"> content, reports, people</span></span><kbd aria-hidden="true">Ctrl K</kbd>
         </button>
-        <div className="demo-tools">
-          <span className="tag">Prototype, sample data</span>
-          <label className="view-as">
-            <span>View as</span>
-            <select value={user.id} onChange={event => shell.viewAs(event.target.value)}>
-              {shell.accounts.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
-            </select>
-          </label>
-        </div>
-        {/* With Clerk, its own menu next to this one has the real account and Sign out. */}
+        <span className="tag" title="Publishing here does not change the public website yet.">Saved only in this browser</span>
+        {/* The account itself, with Sign out, is in Clerk's own menu next to this one. */}
         <Menu
-          label={signInAvailable ? 'Dashboard options' : `Account menu for ${user.name}`}
-          className={signInAvailable ? 'icon-btn' : 'account'}
-          trigger={signInAvailable ? <Settings2 size={20} aria-hidden="true" /> : <><span className="avatar" aria-hidden="true">{user.name.charAt(0)}</span><ChevronDown size={14} aria-hidden="true" /></>}
+          label="Dashboard options"
+          trigger={<Settings2 size={20} aria-hidden="true" />}
           heading={<><strong>{user.name}</strong><span className="help">{shell.role}</span><span className="help">{user.email}</span></>}
           groups={[
-            [{ label: 'User settings', icon: UserCog, onSelect: () => shell.setEditingAccount(true) }],
             [
               { label: 'Compact lists', icon: Rows3, checked: shell.compact, onSelect: shell.toggleCompact },
-              { label: 'Pretend to be offline', icon: WifiOff, checked: shell.offline, onSelect: shell.toggleOffline },
+              import.meta.env.DEV && { label: 'Pretend to be offline', icon: WifiOff, checked: shell.offline, onSelect: shell.toggleOffline },
               { label: 'Keyboard shortcuts', icon: Keyboard, onSelect: () => shell.setHelping(true) },
             ],
-            [!signInAvailable && { label: 'Sign out', icon: LogOut, onSelect: shell.signOut }],
           ]}
         />
         {signInAvailable && <UserButton />}
@@ -109,7 +97,6 @@ export default function Shell() {
 
       {shell.searching && <Palette nav={shell.nav} create={shell.create} close={() => shell.setSearching(false)} />}
       {shell.helping && <Shortcuts close={() => shell.setHelping(false)} />}
-      {shell.editingAccount && <AccountDialog close={() => shell.setEditingAccount(false)} />}
     </div>
   )
 }

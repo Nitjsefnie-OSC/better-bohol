@@ -15,7 +15,7 @@ export function useUsers() {
     if (!saved) return
     await action.run(async () => true, saved.pending
       ? 'Saved. A second Super Admin has to confirm the new access.'
-      : form.id ? 'Access saved' : 'Invited. No email is sent in this prototype.')
+      : form.id ? 'Access saved' : 'Added. No email is sent yet.')
     setForm(null)
   }
 

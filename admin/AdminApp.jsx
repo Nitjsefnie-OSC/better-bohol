@@ -1,15 +1,13 @@
-// Every /admin address. Signed-out visitors are sent to the site's login page, or to the
-// demo one at /admin/login when the site was built without a Clerk key.
+// Every /admin address. Signed-out visitors are sent to the site's login page.
 // First, so each screen's own styles can build on it.
 import './admin.css'
-import { Fragment, useEffect } from 'react'
-import { Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Navigate, Outlet, Route, Routes, useParams } from 'react-router-dom'
 import { signInAvailable } from '../src/session.jsx'
 import ClerkGate from './ClerkGate.jsx'
 import { reload, runSchedules } from './core/db.js'
 import { can } from './core/permissions.js'
 import { TYPES } from './core/contentTypes.js'
-import Login from './features/auth/Login.jsx'
 import ContentList from './features/content/ContentList.jsx'
 import Editor from './features/content/Editor.jsx'
 import History from './features/content/History.jsx'
@@ -30,21 +28,10 @@ import Applications from './features/requests/Applications.jsx'
 import Report from './features/requests/Report.jsx'
 import Reports from './features/requests/Reports.jsx'
 import Shell from './features/shell/Shell.jsx'
+import LocalGate from './LocalGate.jsx'
 import FeedbackProvider from './shared/Feedback.jsx'
 import { useSession } from './shared/hooks.js'
 import { NoAccess, NotFound } from './shared/ui.jsx'
-
-function SignedIn() {
-  const user = useSession()
-  const { pathname, search } = useLocation()
-  return user ? <Shell /> : <Navigate to="/admin/login" replace state={{ from: pathname + search }} />
-}
-
-function SignedOut() {
-  const user = useSession()
-  const { state } = useLocation()
-  return user ? <Navigate to={state?.from || '/admin'} replace /> : <Login />
-}
 
 function Needs({ ability }) {
   const user = useSession()
@@ -73,14 +60,15 @@ export default function AdminApp() {
     }
   }, [])
 
-  const Gate = signInAvailable ? ClerkGate : Fragment
+  const Gate = signInAvailable ? ClerkGate : LocalGate
   return (
     <FeedbackProvider>
       <div className="adm">
         <meta name="robots" content="noindex" />
         <Gate><Routes>
-          <Route path="login" element={<SignedOut />} />
-          <Route element={<SignedIn />}>
+          {/* The old address of the demo sign-in. */}
+          <Route path="login" element={<Navigate to="/admin" replace />} />
+          <Route element={<Shell />}>
             <Route index element={<Dashboard />} />
             <Route path="search" element={<SearchResults />} />
             <Route path="site" element={<SitePreview />} />

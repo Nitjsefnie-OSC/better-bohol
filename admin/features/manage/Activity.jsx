@@ -12,7 +12,7 @@ function download(rows) {
   const url = URL.createObjectURL(new Blob([lines.map(line => line.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = 'activity-log-sample.csv'
+  link.download = 'activity-log.csv'
   link.click()
   URL.revokeObjectURL(url)
 }

@@ -180,7 +180,7 @@ function Editor({ type, record, copy, media, user }) {
         <aside>
           {record?.deleteRequest && (
             <Card title="Delete for good?">
-              <p>{record.deleteRequest.name} asked for this. {record.deleteRequest.by === user.id && 'A second Super Admin has to confirm. Use View as to switch.'}</p>
+              <p>{record.deleteRequest.name} asked for this. {record.deleteRequest.by === user.id && 'A second Super Admin has to confirm.'}</p>
               {can(user, 'content.delete-public') && (
                 <div className="actions">
                   {record.deleteRequest.by !== user.id && <button type="button" className="btn danger" disabled={busy} onClick={actions.confirmDelete}>Confirm delete</button>}

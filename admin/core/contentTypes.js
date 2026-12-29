@@ -76,7 +76,7 @@ export const TYPES = {
     fields: [
       { ...title, translatable: false },
       { ...summary, translatable: false, label: 'Short description' },
-      { key: 'fileName', label: 'File', type: 'file', required: true, help: 'This prototype keeps only the file name.' },
+      { key: 'fileName', label: 'File', type: 'file', required: true, help: 'Only the file name is kept until uploads are ready.' },
       { key: 'referenceNo', label: 'Reference number', type: 'text', max: 60 },
       { key: 'issuedOn', label: 'Date issued', type: 'date', required: true },
       source('Source link'),

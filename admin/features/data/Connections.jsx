@@ -7,7 +7,7 @@ import Menu from '../../shared/Menu.jsx'
 import { Badge, Card, dateTime, Failure, Loading, PageHeader } from '../../shared/ui.jsx'
 
 const states = {
-  ok: ['good', 'Working'], attention: ['waiting', 'Needs a person'], failed: ['problem', 'Failed'], off: ['neutral', 'Off'],
+  ok: ['good', 'Working'], waiting: ['info', 'Not fetched yet'], attention: ['waiting', 'Needs a person'], failed: ['problem', 'Failed'], off: ['neutral', 'Off'],
 }
 
 export default function Connections() {

@@ -1,11 +1,7 @@
-// Sample data only. Nothing here is a real announcement, office record, fee or contact.
+// Sample data for the tests only: it is never part of the site. Nothing here is a real announcement, office record, fee or contact.
 // Phone numbers are zeros and links point to example.gov.ph on purpose.
-import { emptyData, slugify } from './contentTypes.js'
-
-// Raise this when the saved shape changes: browsers then start again from the sample data.
-export const VERSION = 2
-export const DEMO_PASSWORD = 'demo-only-2026'
-export const DEMO_CODE = '123456'
+import { emptyData, slugify } from '../core/contentTypes.js'
+import { VERSION } from '../core/db.js'
 
 const HOUR = 3600000
 const DAY = 24 * HOUR

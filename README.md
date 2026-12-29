@@ -90,7 +90,8 @@ Get it from the [Clerk Dashboard](https://dashboard.clerk.com/~/api-keys), or cr
 ## Project structure
 
 ```text
-├── docs/                 Guides
+├── admin/                Staff dashboard, with its own README
+├── docs/                 Guides: the API, subdomains and the design system
 ├── public/               Icons and robots.txt (rules for search engines)
 ├── src/
 │   ├── components/       Shared interface components
@@ -126,6 +127,10 @@ Get it from the [Clerk Dashboard](https://dashboard.clerk.com/~/api-keys), or cr
 Messages for 400, 401, 403, 404, 408, 410, 429, 500, 502, 503, 504 and lost connections are in `src/data/errors.js`. Show one with `<ErrorPage code={503} />`. A page that crashes shows the 500 message.
 
 The codes the API can answer with are listed in the [backend README](https://github.com/betterbohol/better-bohol-backend#api).
+
+### Working with the API
+
+The [API guide](docs/api.md) lists every address this website uses, those the admin still needs, and how to connect them.
 
 ## Deployment
 

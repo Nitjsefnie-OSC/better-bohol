@@ -1,4 +1,4 @@
-import { ClerkProvider, useAuth } from '@clerk/react'
+import { ClerkProvider, useAuth, useUser } from '@clerk/react'
 
 // Set when the site is built. Without it the public site still works, but nobody can sign in.
 const publishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
@@ -9,6 +9,7 @@ const nobody = {}
 
 // Clerk's hooks and components fail outside its provider, so use these instead of Clerk's own.
 export const useSession = signInAvailable ? useAuth : () => nobody
+export const useProfile = signInAvailable ? useUser : () => nobody
 
 export function SessionProvider({ children }) {
   if (!signInAvailable) return children

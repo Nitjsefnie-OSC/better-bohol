@@ -1,6 +1,8 @@
-# Better Bohol admin prototype
+# Better Bohol admin
 
-A working frontend prototype of the staff admin. There is no backend: all data is sample data, kept in the browser that opens it.
+The screens staff use to write, review and publish. They work, but they are not connected to the backend yet: everything is kept in the browser of the person using it, and starts empty. Publishing here does not change the public website.
+
+**Do not enter real people's details yet**, such as names, phone numbers or applications of residents.
 
 ## Run it
 
@@ -9,23 +11,25 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000/admin. With a Clerk key in `.env`, sign in with Clerk; you then start as the first demo person. Locally, use a `pk_test_` key, because Clerk accepts live keys only on the live site.
+Open http://localhost:3000/admin.
 
-Without a Clerk key, the demo sign-in opens instead. Use any demo account on that page, the password shown there, and the demo code shown on the next step. These accounts are public and protect nothing.
+- **Without a Clerk key**, it opens at once as "Local Developer". This works only with `npm run dev`: a built site without a key keeps the admin closed.
+- **With a Clerk key** in `.env`, sign in with Clerk. Locally, use a `pk_test_` key, because Clerk accepts live keys only on the live site.
 
-- **View as** in the header switches between demo people, to try each role.
-- **Settings, Reset sample data** puts everything back.
-- `npm test` checks the workflow and permission rules. `npm run lint` checks the code.
+You are Super Admin of your own browser. To try another role, add a person under **Users and roles** with the email address of a second Clerk account, then sign in with it in the same browser.
+
+- **Settings, Delete everything** clears what this browser holds.
+- `npm test` checks the workflow and permission rules, with invented data from `tests/sampleData.js`. `npm run lint` checks the code.
 
 ## In production
 
-The admin is part of every build. `/admin` asks for a Clerk sign-in, but anyone can create an account, and everyone gets the same demo people and roles. Changes stay in that visitor's browser. Before the admin handles real data, the backend must check who is asking and what they may do.
+The admin is part of every build. `/admin` asks for a Clerk sign-in, but anyone can create an account, so that does not limit who may open it. Each person sees only what they wrote in their own browser. Before the admin handles real data, the backend must check who is asking and what they may do.
 
 ## Where things are
 
 | Folder | What it holds |
 | --- | --- |
-| `core/` | Rules and data, with no React: content types, workflow, permissions, sample data |
+| `core/` | Rules and data, with no React: content types, workflow, permissions, and the store that stands in for the backend |
 | `core/services/` | The only way screens read or change data |
 | `shared/` | Pieces every screen uses: list, form field, editor, menu, dialogs, preview |
 | `features/` | One folder per area. `Name.jsx` is the view, `useName.js` the logic, `.css` the styles |
@@ -47,12 +51,6 @@ The second-person rules for alerts, administrators and deletion are proposals an
 
 ## Connecting a real backend
 
-Every function in `core/services/` already returns a promise, so each can become one API call without changing the screens. The backend must then also:
-
-- Check every permission in `core/permissions.js` itself. Hiding a button is not protection.
-- Handle sign-in, two-step sign-in and sessions. The demo sign-in is not secure.
-- Clean rich text before saving and before showing it. `shared/sanitize.js` only runs in the browser.
-- Store files. The prototype keeps pictures in the browser, and only the names of documents.
-- Run scheduled publishing and alert end times. Here they run only while the admin is open.
+The [API guide](../docs/api.md) lists every address the admin needs, with its data, errors and permissions, and the steps to connect it. `npm test` fails when a service function is missing from the guide.
 
 For layout, color and components, see the [admin design guide](../docs/design-system/design-system.md).

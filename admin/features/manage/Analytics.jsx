@@ -1,4 +1,4 @@
-// Counts only, worked out from the sample records. Searches and feedback are sample figures.
+// Counts only, worked out from the records. Searches and feedback stay empty until the API collects them.
 import { Link } from 'react-router-dom'
 import { TYPES } from '../../core/contentTypes.js'
 import { getDb } from '../../core/db.js'
@@ -32,7 +32,8 @@ export default function Analytics() {
       <PageHeader title="Analytics" text="What people still need. Counts only, no tracking of people." />
       <div className="split">
         <div>
-          <Card title="Searches with no result (sample figures)">
+          <Card title="Searches with no result">
+            {db.searches.length === 0 && <p>No searches are recorded yet.</p>}
             <ul className="rows">
               {db.searches.map(item => (
                 <li key={item.term}>
@@ -58,7 +59,7 @@ export default function Analytics() {
         </div>
         <aside>
           <Card title="Site health"><Health rows={healthFor(db)} /></Card>
-          <Card title="Did this page help? (sample figures)"><p>Yes: {db.feedback.yes} of {answered} answers.</p></Card>
+          <Card title="Did this page help?"><p>{answered ? `Yes: ${db.feedback.yes} of ${answered} answers.` : 'No answers yet.'}</p></Card>
         </aside>
       </div>
     </>

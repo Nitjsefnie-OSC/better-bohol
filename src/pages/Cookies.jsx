@@ -32,6 +32,7 @@ const sections = [
       <>
         <p>Your browser saves the language you choose and your accessibility settings, such as text size, so that they stay the same on your next visit.</p>
         <p>These are kept in your browser’s local storage. They are not cookies, do not identify you or your device, and are not sent to us. They stay until you clear this website’s data in your browser.</p>
+        <p>If you sign in and open the dashboard, your browser also saves your name, your email address and what you write there. This is not sent to us yet. You can delete it in the dashboard under “Settings”, or by clearing this website’s data.</p>
       </>
     ),
   },

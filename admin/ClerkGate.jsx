@@ -1,10 +1,10 @@
 // The admin opens only for people signed in with Clerk. This does not protect real data: the
-// backend must check each request. The people and roles inside are still the demo ones.
+// backend must check each request.
 import { ClerkFailed } from '@clerk/react'
 import { useEffect } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { loginUrl } from '../src/returnTo.js'
-import { useSession as useClerkSession } from '../src/session.jsx'
+import { useProfile, useSession as useClerkSession } from '../src/session.jsx'
 import { useApi } from '../src/useApi.js'
 import * as auth from './core/services/authService.js'
 import { useSession } from './shared/hooks.js'
@@ -17,19 +17,22 @@ function SaveAccount() {
 
 export default function ClerkGate({ children }) {
   const { isLoaded, isSignedIn } = useClerkSession()
-  const demoUser = useSession()
+  const { user: account } = useProfile()
+  const user = useSession()
   const { pathname, search } = useLocation()
   const login = <Navigate to={loginUrl(pathname + search)} replace />
 
-  // The demo session follows the Clerk one.
+  // Runs again when people change their details in Clerk.
   useEffect(() => {
     if (!isLoaded) return
-    if (isSignedIn && !demoUser) auth.startDemo()
-    if (!isSignedIn && demoUser) auth.signOut()
-  }, [isLoaded, isSignedIn, demoUser])
+    if (!isSignedIn) return auth.endSession()
+    if (!account) return
+    const email = account.primaryEmailAddress?.emailAddress ?? ''
+    auth.startSession({ id: account.id, name: account.fullName || account.username || email || 'No name', email, twoStep: Boolean(account.twoFactorEnabled) })
+  }, [isLoaded, isSignedIn, account])
 
   // The login page explains when Clerk cannot be reached.
   if (!isLoaded) return <><p role="status">Loading admin…</p><ClerkFailed>{login}</ClerkFailed></>
   if (!isSignedIn) return login
-  return <><SaveAccount />{demoUser && children}</>
+  return <><SaveAccount />{user && children}</>
 }

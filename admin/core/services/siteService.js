@@ -1,7 +1,7 @@
 // Pictures, outside data, town portals, people and settings. Each function is one future API call.
 import { DUTIES, ROLES } from '../constants.js'
 import { slugify, validUrl } from '../contentTypes.js'
-import { log, newId, nowIso, read, ServiceError, write } from '../db.js'
+import { getDb, log, newId, nowIso, read, ServiceError, write } from '../db.js'
 import { can, PERMISSIONS } from '../permissions.js'
 import { requireUser } from './authService.js'
 
@@ -95,27 +95,18 @@ export const toggleConnection = id => write(db => {
   const user = requireUser('connections')
   const item = find(db.connections, id)
   item.enabled = !item.enabled
-  item.status = item.enabled ? 'ok' : 'off'
+  item.status = !item.enabled ? 'off' : item.lastGoodAt ? 'ok' : 'waiting'
   item.message = ''
   log(db, user, item.enabled ? 'turned on a connection' : 'turned off a connection', item.name)
   return item
 })
 
-// A pretend fetch. The flood feed fails the first time, to show that the old copy stays.
-export const runConnection = id => write(db => {
-  const user = requireUser('connections')
-  const item = find(db.connections, id)
-  if (!item.enabled) throw new ServiceError('Turn this connection on first.', 'state')
-  const retried = item.status === 'failed'
-  item.lastRunAt = nowIso()
-  item.lastGoodAt = nowIso()
-  const waiting = db.matches.filter(match => match.sourceId === id && !match.resolved).length
-  item.status = waiting ? 'attention' : 'ok'
-  item.message = waiting ? needsMatch(waiting) : ''
-  if (!item.records || retried) item.records += 3
-  log(db, user, 'ran a connection', item.name)
-  return item
-})
+// Only a server can fetch from other websites, so this has to wait for the API.
+export const runConnection = async id => {
+  requireUser('connections')
+  if (!find(getDb().connections, id).enabled) throw new ServiceError('Turn this connection on first.', 'state')
+  throw new ServiceError('Data can be fetched once the backend is connected.', 'unavailable')
+}
 
 export const resolveMatch = (id, town) => write(db => {
   const user = requireUser('connections')

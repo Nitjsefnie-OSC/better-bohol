@@ -87,6 +87,7 @@ export default function Dashboard() {
 
       <div className="panels">
         <Panel title="Recent activity" link={can(user, 'activity') && { to: '/admin/activity', label: 'View activity log' }}>
+          {activity.length === 0 && <p className="panel-empty">Nothing has happened yet.</p>}
           <ul className="feed">
             {activity.map(entry => (
               <li key={entry.id}><span><strong>{entry.userName}</strong> {entry.action} {entry.target}</span><time dateTime={entry.at}>{dateTime(entry.at)}</time></li>

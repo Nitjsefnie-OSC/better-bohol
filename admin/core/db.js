@@ -1,9 +1,28 @@
-// The mock database. It lives in this browser only: nothing is sent to a server.
-// Replace the functions in services/ with API calls and this file goes away.
-import { createSeed, VERSION } from './seed.js'
+// Stands in for the backend. It lives in this browser only: nothing is sent to a server.
+// Replace the functions in services/ with API calls and this file goes away: see docs/api.md.
 import { applySchedules } from './workflow.js'
 
-const KEY = 'bb-admin-db'
+// Raise this when the saved shape changes: browsers then start again with nothing in them.
+export const VERSION = 3
+const KEY = 'bb-admin-db-3'
+const OLD_KEY = 'bb-admin-db' // Held the sample data. Removed by "Delete everything" in Settings.
+
+// What a new browser starts with: settings, and no content or people.
+export const createEmpty = () => ({
+  version: VERSION,
+  users: [], media: [], records: [], reports: [], applications: [], connections: [], matches: [], portals: [], activity: [],
+  settings: {
+    homepage: {
+      overview: 'News, services and information for Bohol.',
+      featured: [],
+      links: ['Province of Bohol | https://bohol.gov.ph', 'Open Data Philippines | https://data.gov.ph'],
+    },
+    modules: { news: true, services: true, offices: true, events: true, documents: true, alerts: true, reports: true, applications: false },
+    retention: { reports: '1 year after closing', staff: '1 year after leaving' },
+  },
+  // Counted by the public site once the API can receive them.
+  searches: [], feedback: { yes: 0, no: 0 },
+})
 
 export class ServiceError extends Error {
   constructor(message, code = 'error', fields = {}) {
@@ -23,6 +42,7 @@ const env = {
   latency: 120,
   now: () => Date.now(),
   offline: false,
+  start: createEmpty, // The tests start with sample data instead.
 }
 let cache = null
 let revision = 0
@@ -67,10 +87,10 @@ export function getDb() {
       const saved = JSON.parse(env.storage.getItem(KEY))
       if (saved?.version === VERSION) cache = saved
     } catch {
-      // Unreadable data is replaced with the sample data.
+      // Unreadable data cannot be used: start again.
     }
     if (!cache) {
-      cache = createSeed(env.now())
+      cache = env.start(env.now())
       persist(cache)
     }
   }
@@ -83,9 +103,12 @@ export function reload() {
   notify()
 }
 
-export function reset() {
-  env.storage.removeItem(KEY)
-  cache = null
+// Deletes everything except the people given.
+export function reset(users) {
+  env.storage.removeItem(OLD_KEY)
+  const db = { ...env.start(env.now()), users }
+  persist(db)
+  cache = db
   notify()
 }
 
@@ -102,17 +125,21 @@ export async function read(select) {
 }
 
 // All changes go through here: a failed change saves nothing.
-export async function write(change) {
-  await wait()
-  if (env.offline || globalThis.navigator?.onLine === false) {
-    throw new ServiceError('You are offline. Your text is kept on this device. Try again when the signal is back.', 'offline')
-  }
+export function commit(change) {
   const db = structuredClone(getDb())
   const result = change(db)
   persist(db)
   cache = db
   notify()
   return structuredClone(result ?? null)
+}
+
+export async function write(change) {
+  await wait()
+  if (env.offline || globalThis.navigator?.onLine === false) {
+    throw new ServiceError('You are offline. Your text is kept on this device. Try again when the signal is back.', 'offline')
+  }
+  return commit(change)
 }
 
 // Publishes and archives whatever fell due since the last look.

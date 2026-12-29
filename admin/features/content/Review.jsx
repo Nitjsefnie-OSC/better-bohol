@@ -28,7 +28,7 @@ function Review({ record, media }) {
   const ability = alert ? 'alert.manage' : 'content.review'
 
   const blocked = record.stage !== 'in_review' ? 'This is not waiting for review.'
-    : touchedBy(record, user) ? 'You wrote or sent this, so a second person has to check it. Use View as to switch.'
+    : touchedBy(record, user) ? 'You wrote or sent this, so a second person has to check it.'
       : !can(user, ability, record) ? `Approving needs ${whoCan(ability)}.` : ''
 
   return (

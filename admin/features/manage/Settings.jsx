@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { TYPES } from '../../core/contentTypes.js'
-import { getDb, reset } from '../../core/db.js'
+import { getDb } from '../../core/db.js'
+import { deleteEverything } from '../../core/services/authService.js'
 import * as site from '../../core/services/siteService.js'
 import { Field } from '../../shared/Field.jsx'
 import { useAction, useFeedback, useQuery } from '../../shared/hooks.js'
@@ -31,9 +32,9 @@ function Form({ initial }) {
   }
 
   async function wipe() {
-    const sure = await ask({ title: 'Reset all sample data?', text: 'Everything you added or changed in this browser is removed.', confirm: 'Reset data', danger: true })
+    const sure = await ask({ title: 'Delete everything in this browser?', text: 'All content, pictures, reports, people and settings saved here are removed. This cannot be undone.', confirm: 'Delete everything', danger: true })
     if (!sure) return
-    reset()
+    deleteEverything()
     setValues(structuredClone(getDb().settings))
     action.setErrors({})
   }
@@ -66,7 +67,7 @@ function Form({ initial }) {
         </Card>
         <div className="actions">
           <button type="submit" className="btn primary" disabled={action.busy || !dirty}>Save settings</button>
-          <button type="button" className="btn danger" onClick={wipe}>Reset sample data</button>
+          <button type="button" className="btn danger" onClick={wipe}>Delete everything</button>
         </div>
       </form>
     </>

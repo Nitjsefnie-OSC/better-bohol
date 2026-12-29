@@ -32,15 +32,17 @@ export const menu = [
   { to: '/news', label: 'News' },
 ]
 
+export const loginPath = '/auth/v1/login'
+
 // Small links under the menu on phones and tablets.
 export const menuLinks = [
   { to: '/bohol/hotlines', label: 'Hotlines' },
   { to: '/contact', label: 'Contact' },
   { to: '/about#better-bohol', label: 'About us' },
-  { to: '/login', label: 'Login' },
+  { to: loginPath, label: 'Login' },
 ]
 
-export const headerButton = { to: '/login', label: 'Login' }
+export const headerButton = { to: loginPath, label: 'Login' }
 
 export const repository = 'https://github.com/betterbohol/better-bohol'
 export const reportProblem = `${repository}/issues/new/choose`

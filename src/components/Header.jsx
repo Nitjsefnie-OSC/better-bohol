@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.webp'
 import { SignedIn, SignedOut } from '../session.jsx'
-import { headerButton, menu, menuLinks, site } from '../site.js'
+import { headerButton, loginPath, menu, menuLinks, site } from '../site.js'
 import Accessibility from './Accessibility.jsx'
 import Clock from './Clock.jsx'
 import { closeEvents } from './closeEvents.js'
@@ -98,7 +98,7 @@ export default function Header() {
   const [scrolledDown, setScrolledDown] = useState(false)
   // The login page carries its own call to action; the header button would
   // only point at the page you are already on.
-  const onLoginPage = location.pathname === '/login'
+  const onLoginPage = location.pathname === loginPath
 
   const toggle = name => open => setDropdown(current => open ? name : current === name ? null : current)
   const close = () => { setMenuOpen(false); setDropdown(null) }

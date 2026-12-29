@@ -24,6 +24,7 @@ import Sitemap from './pages/Sitemap.jsx'
 import Terms from './pages/Terms.jsx'
 import Transparency from './pages/Transparency.jsx'
 import Travel from './pages/Travel.jsx'
+import { loginPath } from './site.js'
 
 // The admin prototype is open to everyone: demo accounts, sample data kept in the visitor's browser.
 const AdminApp = lazy(() => import('../admin/AdminApp.jsx'))
@@ -59,7 +60,9 @@ export default function App() {
         <Route path="legal/terms" element={<Terms />} />
         <Route path="legal/privacy" element={<Privacy />} />
         <Route path="legal/cookies" element={<Cookies />} />
-        <Route path="login" element={<Login />} />
+        <Route path={loginPath} element={<Login />} />
+        {/* The old address, for bookmarks and links. */}
+        <Route path="login" element={<Navigate to={loginPath} replace />} />
         <Route path="*" element={<ErrorPage code={404} />} />
       </Route>
     </Routes>

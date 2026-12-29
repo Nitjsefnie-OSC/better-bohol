@@ -7,10 +7,12 @@ const browser = await chromium.launch({ channel: 'chrome' })
 let bad = 0
 const check = (name, got, wanted) => { const ok = JSON.stringify(got) === JSON.stringify(wanted); if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', name, JSON.stringify(got), ok ? '' : 'wanted ' + JSON.stringify(wanted)) }
 const serve = async (from, port) => {
+  let up = false
   const dir = `site-${port}`
   cpSync(from, dir, { recursive: true })
-  spawn('npx', ['vite', 'preview', '--outDir', dir, '--port', String(port), '--strictPort'], { stdio: 'ignore', detached: true }).unref()
-  for (let i = 0; i < 60; i++) { try { if ((await fetch(`http://localhost:${port}/about`)).ok) break } catch {} await new Promise(r => setTimeout(r, 500)) }
+  spawn('node', ['node_modules/vite/bin/vite.js', 'preview', '--outDir', dir, '--port', String(port), '--strictPort'], { stdio: 'ignore', detached: true }).unref()
+  for (let i = 0; i < 60; i++) { try { if ((await fetch(`http://localhost:${port}/about`)).ok) { up = true; break } } catch {} await new Promise(r => setTimeout(r, 500)) }
+  if (!up) throw new Error('no server on ' + port)
   return dir
 }
 const town = dir => readdirSync(dir + '/assets').filter(name => /^Town-.*\.js$/.test(name))

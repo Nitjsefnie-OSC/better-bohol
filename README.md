@@ -106,6 +106,7 @@ Get it from the [Clerk Dashboard](https://dashboard.clerk.com/~/api-keys), or cr
 │   ├── pages/            One component per page
 │   ├── App.jsx           Page routes
 │   ├── accessibility.js  Choices in the accessibility menu
+│   ├── addressFilter.js  Keeps search words and filters in the address
 │   ├── translate.js      Languages and Google Translate
 │   ├── index.css         Global styles
 │   ├── site.js           Site name, contact details, menu, and footer links

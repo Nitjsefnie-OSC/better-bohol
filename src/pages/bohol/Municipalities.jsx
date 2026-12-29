@@ -1,6 +1,7 @@
 import { Building2, Map, MapPin, Search } from 'lucide-react'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAddressFilter } from '../../addressFilter.js'
 import { site } from '../../site.js'
 import { allTowns } from '../../towns.js'
 
@@ -14,10 +15,10 @@ const layerNames = [
 ]
 
 export default function Municipalities() {
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useAddressFilter('q')
   const [focus, setFocus] = useState(null)
   const [layers, setLayers] = useState({ borders: true, markers: true, streets: false })
-  const [view, setView] = useState('map') // Small screens show the map or the list. Wide screens show both.
+  const [view, setView] = useState(query ? 'list' : 'map') // Small screens show the map or the list, which has the search. Wide screens show both.
   const list = useRef(null)
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)

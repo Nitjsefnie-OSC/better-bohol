@@ -27,6 +27,7 @@ export default function Login() {
     <main className="login-page">
       <title>{`Login | ${site.name}`}</title>
       <meta name="robots" content="noindex" />
+      <Link className="login-back" to="/"><ArrowLeft size="1rem" aria-hidden="true" />Back to {site.name}</Link>
       <img className="login-photo" src={photo} srcSet={`${smallPhoto} 960w, ${photo} 1920w`} sizes="100vw" alt="" />
       {!signInAvailable && <Message role="status"><p>Sign-in is not available right now. You can use the rest of the site without an account.</p></Message>}
       {signInAvailable && (
@@ -48,7 +49,6 @@ export default function Login() {
           />
         </>
       )}
-      <Link className="login-back" to="/"><ArrowLeft size="1rem" aria-hidden="true" />Back to {site.name}</Link>
     </main>
   )
 }

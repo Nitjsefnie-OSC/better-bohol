@@ -18,7 +18,7 @@ If you run your own copy, update it to the latest `main` to get security fixes.
 1. Open the repository's [Security tab](https://github.com/betterbohol/better-bohol/security).
 2. Select **Report a vulnerability** and fill in the form. Only the maintainers can see your report.
 
-If you do not see that button, [open an issue](https://github.com/betterbohol/better-bohol/issues/new/choose) that says only that you need a private way to report a security problem. Do not include any details.
+If you do not see that button, or do not use GitHub, email [security@betterbohol.org](mailto:security@betterbohol.org) instead.
 
 ### What to include
 

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
+import EmailLink from '../components/EmailLink.jsx'
 import LegalPage from '../components/LegalPage.jsx'
-import { site } from '../site.js'
+import { emails, site } from '../site.js'
 
 // Update this page before adding anything that stores data in the visitor's browser.
 const sections = [
@@ -68,7 +69,7 @@ const sections = [
   },
   {
     title: 'Changes and questions',
-    body: <p>If we add other features that need cookies, we will update this page first. For questions, see the <Link to="/contact">Contact page</Link>. See also our <Link to="/legal/privacy">Privacy Policy</Link>.</p>,
+    body: <p>If we add other features that need cookies, we will update this page first. For questions, email <EmailLink>{emails.privacy.address}</EmailLink>. See also our <Link to="/legal/privacy">Privacy Policy</Link>.</p>,
   },
 ]
 

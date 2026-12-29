@@ -112,7 +112,16 @@ time { color: var(--muted); font-size: .9rem; }
 @media (min-width: 79.01rem) and (max-width: 89rem) {
   .site-header { --space: .9rem; }
   .brand img { height: 1.95rem; }
-  .nav-item { padding-inline: .4rem; }
+  .nav-item { padding-inline: clamp(.4rem, 3vw - 2rem, .6rem); }
+}
+
+/* Gives the language, weather, time and Login button more room as the screen gets wider. */
+@media (min-width: 79.01rem) {
+  .site-header { --tools: clamp(.9rem, 12vw - 8.6rem, 1.75rem); }
+  .header-tools { gap: var(--tools); }
+  .header-info, .site-header .button { margin-left: calc(var(--tools) - var(--space)); }
+  .header-account { margin-left: var(--tools); }
+  .weather { padding-right: calc(var(--tools) * .55); margin-right: calc(var(--tools) * .55); }
 }
 
 /* Phones and tablets: the Menu button opens the menu, links, accessibility and language as one list. */
@@ -492,6 +501,10 @@ main:has(> .town-related) { padding-bottom: 0; }
 .legal-text { max-width: 60rem; color: #45506a; line-height: 1.75; }
 .legal-text p { margin: .8rem 0; }
 .legal-text ul { display: grid; gap: .45rem; margin: .8rem 0; padding-left: 1.4rem; }
+.contact-list { max-width: 52rem; margin: 1.5rem 0; border: 1px solid var(--line); border-radius: .75rem; background: #fff; }
+.contact-list div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; padding: .8rem 1.1rem; }
+.contact-list div + div { border-top: 1px solid var(--line); }
+.contact-list dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .legal-list { max-width: 28.75rem; margin: .9rem 0 0; border: 1px solid var(--line); border-radius: .4rem; background: #fff; }
 .legal-list div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem .95rem; }
 .legal-list div + div { border-top: 1px solid var(--line); }

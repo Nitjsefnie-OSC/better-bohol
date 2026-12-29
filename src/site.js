@@ -11,9 +11,21 @@ export const site = {
   tagline: 'News, services and information for Bohol.',
   about: 'An independent civic technology project that makes public information and services in Bohol easier to find. This is not an official government website.',
   place: 'Bohol, Philippines',
-  email: '', // shown on the Contact page and in the footer once filled in
+  email: 'info@betterbohol.org', // shown in the footer
   phone: '', // shown in the footer once filled in
   weatherPlace: 'Tagbilaran, Bohol', // the location is set in the backend, in server/weatherRoutes.js
+}
+
+// Shown on the Contact page. The legal pages use privacy and legal. SECURITY.md repeats security.
+export const emails = {
+  info: { label: 'General questions', address: site.email },
+  support: { label: 'Help with the website or your account', address: 'support@betterbohol.org' },
+  feedback: { label: 'Feedback and suggestions', address: 'feedback@betterbohol.org' },
+  privacy: { label: 'Privacy and your personal information', address: 'privacy@betterbohol.org' },
+  legal: { label: 'Terms of Use and legal questions', address: 'legal@betterbohol.org' },
+  security: { label: 'Security problems', address: 'security@betterbohol.org' },
+  partnerships: { label: 'Government offices and partners', address: 'partnerships@betterbohol.org' },
+  developers: { label: 'Developers and contributors', address: 'developers@betterbohol.org' },
 }
 
 // Links each topic to its own page, or to its place on the page at "path".

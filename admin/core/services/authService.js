@@ -100,6 +100,9 @@ export async function updateProfile(input) {
   })
 }
 
+// Someone signed in with Clerk starts as the first demo person, and can change it with "View as".
+export const startDemo = () => viewAs(getDb().users.find(user => user.status === 'active').id)
+
 // Demo only: the "View as" menu. A real system has no such thing.
 export async function viewAs(userId) {
   const remember = Boolean(storage().getItem(SESSION))

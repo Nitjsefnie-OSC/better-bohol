@@ -1,10 +1,11 @@
 import { ClerkFailed, ClerkLoading, SignIn } from '@clerk/react'
 import { ArrowLeft } from 'lucide-react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 // "Bohol's Chocolate Hills" by Rogel Tura, CC0, from Wikimedia Commons.
 import photo from '../assets/chocolate-hills-1920.webp'
 import smallPhoto from '../assets/chocolate-hills-960.webp'
 import logo from '../assets/logo.webp'
+import { returnTo } from '../returnTo.js'
 import { signInAvailable, useSession } from '../session.jsx'
 import { site } from '../site.js'
 
@@ -22,7 +23,9 @@ function Message({ children, ...props }) {
 // its choices: turn on passwords, Google and so on in the Clerk dashboard.
 export default function Login() {
   const { isSignedIn } = useSession()
-  if (isSignedIn) return <Navigate to="/" replace />
+  const { search } = useLocation()
+  const next = returnTo(search, window.location.origin)
+  if (isSignedIn) return <Navigate to={next} replace />
   return (
     <main className="login-page">
       <title>{`Login | ${site.name}`}</title>
@@ -43,8 +46,8 @@ export default function Login() {
           <SignIn
             routing="hash"
             withSignUp
-            fallbackRedirectUrl="/"
-            signUpFallbackRedirectUrl="/"
+            forceRedirectUrl={next}
+            signUpForceRedirectUrl={next}
             appearance={{ options: { logoImageUrl: logo, logoPlacement: 'inside', logoLinkUrl: '/' } }}
           />
         </>

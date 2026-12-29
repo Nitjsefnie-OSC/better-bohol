@@ -9,7 +9,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000/admin/login. Use any demo account on that page, the password shown there, and the demo code shown on the next step. These accounts are public and protect nothing.
+Open http://localhost:3000/admin. With a Clerk key in `.env`, sign in with Clerk; you then start as the first demo person. Locally, use a `pk_test_` key, because Clerk accepts live keys only on the live site.
+
+Without a Clerk key, the demo sign-in opens instead. Use any demo account on that page, the password shown there, and the demo code shown on the next step. These accounts are public and protect nothing.
 
 - **View as** in the header switches between demo people, to try each role.
 - **Settings, Reset sample data** puts everything back.
@@ -17,7 +19,7 @@ Open http://localhost:3000/admin/login. Use any demo account on that page, the p
 
 ## In production
 
-The admin is part of every build and open to everyone at `/admin`: anyone can sign in with the demo accounts. Changes stay in that visitor's browser. Before the admin handles real data, it needs real sign-in on the backend.
+The admin is part of every build. `/admin` asks for a Clerk sign-in, but anyone can create an account, and everyone gets the same demo people and roles. Changes stay in that visitor's browser. Before the admin handles real data, the backend must check who is asking and what they may do.
 
 ## Where things are
 

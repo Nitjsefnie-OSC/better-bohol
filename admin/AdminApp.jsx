@@ -1,8 +1,11 @@
-// Every /admin address. Signed-out visitors are sent to /admin/login.
+// Every /admin address. Signed-out visitors are sent to the site's login page, or to the
+// demo one at /admin/login when the site was built without a Clerk key.
 // First, so each screen's own styles can build on it.
 import './admin.css'
-import { useEffect } from 'react'
+import { Fragment, useEffect } from 'react'
 import { Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { signInAvailable } from '../src/session.jsx'
+import ClerkGate from './ClerkGate.jsx'
 import { reload, runSchedules } from './core/db.js'
 import { can } from './core/permissions.js'
 import { TYPES } from './core/contentTypes.js'
@@ -70,11 +73,12 @@ export default function AdminApp() {
     }
   }, [])
 
+  const Gate = signInAvailable ? ClerkGate : Fragment
   return (
     <FeedbackProvider>
       <div className="adm">
         <meta name="robots" content="noindex" />
-        <Routes>
+        <Gate><Routes>
           <Route path="login" element={<SignedOut />} />
           <Route element={<SignedIn />}>
             <Route index element={<Dashboard />} />
@@ -110,7 +114,7 @@ export default function AdminApp() {
             {guard('settings', <Route path="settings" element={<Settings />} />)}
             <Route path="*" element={<NotFound />} />
           </Route>
-        </Routes>
+        </Routes></Gate>
       </div>
     </FeedbackProvider>
   )

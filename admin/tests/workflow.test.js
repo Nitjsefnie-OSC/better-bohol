@@ -217,6 +217,10 @@ test('scheduled publishing and take-down happen on time', async () => {
 test('an alert needs a second person', async () => {
   await login('maria')
   const created = await content.create('alerts', { title: 'Test alert', summary: 'Stay in.', level: 'Watch: get ready', kind: 'Flood', area: 'Loon', sourceUrl: 'https://example.gov.ph/a', endsAt: new Date(clock + 86400000).toISOString(), office: 'Disaster office' })
+  const start = clock
+  clock += 86400000 // Its end time has come.
+  await assert.rejects(content.submit(created.id), { code: 'invalid' })
+  clock = start
   await content.submit(created.id)
   await assert.rejects(content.confirmAlert(created.id), { code: 'forbidden' })
   await viewAs('joel')

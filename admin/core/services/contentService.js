@@ -13,7 +13,7 @@ const find = (db, id) => {
 }
 
 const check = (type, data, stage, media) => {
-  const errors = validate(type, data, stage, media)
+  const errors = validate(type, data, stage, media, now())
   if (Object.keys(errors).length) throw new ServiceError('Fix the marked fields, then try again.', 'invalid', errors)
 }
 

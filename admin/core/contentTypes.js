@@ -118,7 +118,7 @@ export function isBlank(field, value) {
 export const validUrl = value => /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(value || '')
 
 // stage is 'draft' (only a title is needed) or 'send' (ready for review or publishing).
-export function validate(type, data, stage = 'draft', media = []) {
+export function validate(type, data, stage = 'draft', media = [], now = Date.now()) {
   const errors = {}
   for (const field of fieldsFor(type)) {
     const value = data[field.key]
@@ -132,7 +132,7 @@ export function validate(type, data, stage = 'draft', media = []) {
   }
   if (data.startsAt && data.endsAt && new Date(data.endsAt) <= new Date(data.startsAt)) errors.endsAt = 'The end must be after the start.'
   if (stage === 'send') {
-    if (type === 'alerts' && data.endsAt && new Date(data.endsAt) <= new Date()) errors.endsAt = 'Choose an end time in the future.'
+    if (type === 'alerts' && data.endsAt && new Date(data.endsAt).getTime() <= now) errors.endsAt = 'Choose an end time in the future.'
     if (type === 'services' && TRANSACTIONS[data.transaction] && Number(data.processingDays) > TRANSACTIONS[data.transaction]) {
       errors.processingDays = `A ${data.transaction.toLowerCase()} transaction can take at most ${TRANSACTIONS[data.transaction]} working days.`
     }

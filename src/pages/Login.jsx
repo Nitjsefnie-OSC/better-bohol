@@ -1,63 +1,54 @@
-import { ClerkFailed, ClerkLoading, UserButton } from '@clerk/react'
-import { useState } from 'react'
+import { ClerkFailed, ClerkLoading, SignIn } from '@clerk/react'
+import { ArrowLeft } from 'lucide-react'
+import { Link, Navigate } from 'react-router-dom'
 // "Bohol's Chocolate Hills" by Rogel Tura, CC0, from Wikimedia Commons.
 import photo from '../assets/chocolate-hills-1920.webp'
-import PageTitle from '../components/PageTitle.jsx'
-import SignInForm from '../components/SignInForm.jsx'
-import SignUpForm from '../components/SignUpForm.jsx'
+import smallPhoto from '../assets/chocolate-hills-960.webp'
+import logo from '../assets/logo.webp'
 import { signInAvailable, useSession } from '../session.jsx'
 import { site } from '../site.js'
 
-export default function Login() {
-  // Clerk loads in its own time; every state below gets an answer.
-  const { isLoaded, isSignedIn } = useSession()
-  const [mode, setMode] = useState('sign-in')
+// Shown in place of Clerk's form when there is no form to show.
+function Message({ children, ...props }) {
   return (
-    <>
+    <div className="login-message" {...props}>
+      <img src={logo} alt={site.name} width="1200" height="199" />
+      {children}
+    </div>
+  )
+}
+
+// A page of its own, without the site's header and footer. The form is Clerk's, and so are
+// its choices: turn on passwords, Google and so on in the Clerk dashboard.
+export default function Login() {
+  const { isSignedIn } = useSession()
+  if (isSignedIn) return <Navigate to="/" replace />
+  return (
+    <main className="login-page">
+      <title>{`Login | ${site.name}`}</title>
       <meta name="robots" content="noindex" />
-      <div className="login-page">
-        {/* Purely visual; the forms beside it carry the meaning. */}
-        <div className="login-panel" aria-hidden="true">
-          <img src={photo} alt="" width="1920" height="1279" />
-          <p className="login-panel-statement">{site.tagline}</p>
-          <p className="login-panel-caption">{site.place}</p>
-        </div>
-        <div className="login-main">
-          <PageTitle intro="Sign in or create a free account with just your email. No password — we send a code instead.">Login</PageTitle>
-          {!signInAvailable && <p className="notice" role="status">Sign-in is not available right now. You can use the rest of the site without an account.</p>}
-          {signInAvailable && (
-            <>
-              <ClerkLoading><p className="notice" role="status">Checking your account…</p></ClerkLoading>
-              <ClerkFailed>
-                <div className="notice" role="alert">
-                  <p>We could not connect to the sign-in service. Please try again in a few minutes. You can use the rest of the site without an account.</p>
-                  <button type="button" className="button" onClick={() => window.location.reload()}>Try again</button>
-                </div>
-              </ClerkFailed>
-            </>
-          )}
-          {isLoaded && !isSignedIn && (
-            <>
-              <div className="auth-switch" role="group" aria-label="Sign in or sign up">
-                <button type="button" aria-pressed={mode === 'sign-in'} onClick={() => setMode('sign-in')}>Sign in</button>
-                <button type="button" aria-pressed={mode === 'sign-up'} onClick={() => setMode('sign-up')}>Sign up</button>
-              </div>
-              {/* Both forms stay mounted, so switching tabs keeps the step you
-                  were on, what you typed, and the resend timer running. */}
-              <div className="auth-forms">
-                <div hidden={mode !== 'sign-in'}><SignInForm /></div>
-                <div hidden={mode !== 'sign-up'}><SignUpForm /></div>
-              </div>
-            </>
-          )}
-          {isLoaded && isSignedIn && (
-            <>
-              <p className="notice">You are signed in.</p>
-              <span className="login-account"><UserButton /></span>
-            </>
-          )}
-        </div>
-      </div>
-    </>
+      <img className="login-photo" src={photo} srcSet={`${smallPhoto} 960w, ${photo} 1920w`} sizes="100vw" alt="" />
+      {!signInAvailable && <Message role="status"><p>Sign-in is not available right now. You can use the rest of the site without an account.</p></Message>}
+      {signInAvailable && (
+        <>
+          <ClerkLoading><Message role="status"><p>Loading…</p></Message></ClerkLoading>
+          <ClerkFailed>
+            <Message role="alert">
+              <p>We could not connect to the sign-in service. Please try again in a few minutes. You can use the rest of the site without an account.</p>
+              <button type="button" className="button" onClick={() => window.location.reload()}>Try again</button>
+            </Message>
+          </ClerkFailed>
+          {/* Also signs people up. Without these addresses Clerk sends them to the one in its dashboard. */}
+          <SignIn
+            routing="hash"
+            withSignUp
+            fallbackRedirectUrl="/"
+            signUpFallbackRedirectUrl="/"
+            appearance={{ options: { logoImageUrl: logo, logoPlacement: 'inside', logoLinkUrl: '/' } }}
+          />
+        </>
+      )}
+      <Link className="login-back" to="/"><ArrowLeft size="1rem" aria-hidden="true" />Back to {site.name}</Link>
+    </main>
   )
 }

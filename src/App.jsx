@@ -36,6 +36,9 @@ export default function App() {
   return (
     <Routes>
       <Route path="admin/*" element={<Suspense fallback={<p role="status">Loading admin…</p>}><AdminApp /></Suspense>} />
+      <Route path={loginPath} element={<Login />} />
+      {/* The old address, for bookmarks and links. */}
+      <Route path="login" element={<Navigate to={loginPath} replace />} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
@@ -60,9 +63,6 @@ export default function App() {
         <Route path="legal/terms" element={<Terms />} />
         <Route path="legal/privacy" element={<Privacy />} />
         <Route path="legal/cookies" element={<Cookies />} />
-        <Route path={loginPath} element={<Login />} />
-        {/* The old address, for bookmarks and links. */}
-        <Route path="login" element={<Navigate to={loginPath} replace />} />
         <Route path="*" element={<ErrorPage code={404} />} />
       </Route>
     </Routes>

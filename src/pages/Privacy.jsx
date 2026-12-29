@@ -28,7 +28,7 @@ const sections = [
     title: 'Accounts',
     body: (
       <>
-        <p>An account is optional. Sign-in is run by <a href="https://clerk.com/legal/privacy">Clerk</a>. If you sign up or sign in, Clerk receives your email address, sends you a code, and keeps your account and a record of your sign-ins. While you are signed in, your browser also sends our own server a token that shows who you are.</p>
+        <p>An account is optional. Sign-in is run by <a href="https://clerk.com/legal/privacy">Clerk</a>. If you sign up or sign in, Clerk receives your email address, your password and your name if you give them, sends you a code, and keeps your account and a record of your sign-ins. While you are signed in, your browser also sends our own server a token that shows who you are. The first time, our server saves your email address and your name, if you gave one, with your account number from Clerk.</p>
         <p>Clerk’s sign-in software loads on every page, even if you have no account, so Clerk receives your IP address and browser details when you visit. Clerk may process information outside the Philippines, under its own privacy policy.</p>
       </>
     ),

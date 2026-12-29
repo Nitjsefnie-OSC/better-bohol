@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.webp'
 import { SignedIn, SignedOut } from '../session.jsx'
-import { headerButton, loginPath, menu, menuLinks, site } from '../site.js'
+import { useApi } from '../useApi.js'
+import { headerButton, menu, menuLinks, site } from '../site.js'
 import Accessibility from './Accessibility.jsx'
 import Clock from './Clock.jsx'
 import { closeEvents } from './closeEvents.js'
@@ -87,6 +88,12 @@ function Dropdown({ item, open, onToggle }) {
   )
 }
 
+// Shown only while signed in. The API adds the account to its database the first time this is asked.
+function Account() {
+  useApi('/api/me')
+  return <span className="header-account"><UserButton /></span>
+}
+
 // The bar looks the same in every language, so Google Translate skips the parts marked
 // "notranslate". The dropdowns are translated.
 export default function Header() {
@@ -96,9 +103,6 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [dropdown, setDropdown] = useState(null)
   const [scrolledDown, setScrolledDown] = useState(false)
-  // The login page carries its own call to action; the header button would
-  // only point at the page you are already on.
-  const onLoginPage = location.pathname === loginPath
 
   const toggle = name => open => setDropdown(current => open ? name : current === name ? null : current)
   const close = () => { setMenuOpen(false); setDropdown(null) }
@@ -146,14 +150,12 @@ export default function Header() {
               <Search size=".95rem" aria-hidden="true" />
             </NavLink>
             {/* Small screens show the button here instead of in the bar. */}
-            {!onLoginPage && (
-              <SignedOut>
-                <Link translate="no" className="nav-item nav-button notranslate" to={headerButton.to}>
-                  {headerButton.label}
-                  <ArrowRight size="1rem" aria-hidden="true" />
-                </Link>
-              </SignedOut>
-            )}
+            <SignedOut>
+              <Link translate="no" className="nav-item nav-button notranslate" to={headerButton.to}>
+                {headerButton.label}
+                <ArrowRight size="1rem" aria-hidden="true" />
+              </Link>
+            </SignedOut>
           </nav>
           <div className="header-tools">
             {menuLinks.map(({ to, label }) => <Link key={to} translate="no" className="menu-link notranslate" to={to}>{label}</Link>)}
@@ -166,14 +168,12 @@ export default function Header() {
           <Clock />
           {/* The signed-in user's avatar replaces the Login button. */}
           <SignedIn>
-            <span className="header-account"><UserButton /></span>
+            <Account />
           </SignedIn>
         </div>
-        {!onLoginPage && (
-          <SignedOut>
-            <Link translate="no" className="button notranslate" to={headerButton.to}>{headerButton.label}</Link>
-          </SignedOut>
-        )}
+        <SignedOut>
+          <Link translate="no" className="button notranslate" to={headerButton.to}>{headerButton.label}</Link>
+        </SignedOut>
       </div>
     </header>
   )
